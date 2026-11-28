@@ -53,6 +53,7 @@ ap.add_argument("--extra_taus", default="", help="matrix --compact: also record 
 ap.add_argument("--cal_taus", default="", help="matrix --compact: also record the self at these per-layer thresholds (enc0=0.3,...), column in_self_cal")
 ap.add_argument("--match_std", action="store_true", help="look-alike task neurons are also matched on how much the activity VARIES (standard deviation)")
 ap.add_argument("--compact", action="store_true", help="matrix: no figures; one small per-neuron file per transition (persistence + average activity + firing rate)")
+ap.add_argument("--curves", action="store_true", help="train: at EVERY evaluation step also record chrF on the test sentences, the training loss (average over the steps since the last evaluation) and chrF on 200 training sentences")
 ap.add_argument("--summarize", action="store_true")
 args = ap.parse_args()
 os.environ["CUDA_VISIBLE_DEVICES"] = str(args.gpu)
@@ -61,7 +62,7 @@ DEFAULT_OUT = {"sizes": "sizes", "matrix": "matrix", "static": "static", "train"
 OUT = os.path.join(REPO, "analysis", args.outroot, args.out or DEFAULT_OUT.get(args.part, "misc")); os.makedirs(OUT, exist_ok=True)
 import numpy as np, pandas as pd
 LAYERS = [f"enc{j}" for j in range(4)] + [f"dec{j}" for j in range(4)]
-EVAL_AT = [0, 50, 100, 200, 300, 500, 750, 1000, 1500, 2000]
+EVAL_AT = [0, 50, 100, 200, 300, 500, 750, 1000, 1500, 2000, 3000, 4000, 5000, 7500, 10000]
 
 def append_csv(path, rows):
     if len(rows):
@@ -553,14 +554,16 @@ def load_task(task):
         S = sp.encode([r["en"] for r in rows]); T = sp.encode([r["tgt"] for r in rows])
         tr = [(s_[:MAX_TOK - 1] + [EOS], [LANG_TAG[l]] + t[:MAX_TOK - 1], t[:MAX_TOK - 1] + [EOS]) for s_, t in zip(S, T)]
         test = [{"src": a, "tgt": b} for a, b in zip(read_flores("devtest", "en")[:200], read_flores("devtest", l)[:200])]
-        return {"train": tr, "val": load_pairs(P(f"data/en-{l}/val.jsonl"), l)[:1000], "test": test}
+        return {"train": tr, "val": load_pairs(P(f"data/en-{l}/val.jsonl"), l)[:1000], "test": test,
+                "train_text": [{"src": r["en"], "tgt": r["tgt"]} for r in rows[:200]]}
     def rd(split):
         with open(P(f"data/newtask/{task}/{split}.jsonl"), encoding="utf-8") as f:
             return [json.loads(l) for l in f]
     def tok(rows):
         S = sp.encode([r["src"] for r in rows]); T = sp.encode([r["tgt"] for r in rows])
         return [(s[:MAX_TOK - 1] + [EOS], [BOS] + t[:MAX_TOK - 1], t[:MAX_TOK - 1] + [EOS]) for s, t in zip(S, T)]
-    return {"train": tok(rd("train")[:300_000]), "val": tok(rd("val")), "test": rd("test")}
+    trows = rd("train")[:300_000]
+    return {"train": tok(trows), "val": tok(rd("val")), "test": rd("test"), "train_text": trows[:200]}
 
 @torch.no_grad()
 def greedy(model, srcs, max_new, bs=128):
@@ -605,7 +608,8 @@ def train_one(start_name, start_sd, cfg, task, data, mode, cond, seed, S, info, 
     evals = [s for s in EVAL_AT if s <= args.steps]
     if args.steps not in evals:
         evals.append(args.steps)
-    chrf_at = {0, args.steps}
+    chrf_at = set(evals) if args.curves else {0, args.steps}
+    recent = []                                                          # training losses since the last evaluation (--curves)
     nl = NEXT.get("lang") if task == "next" else None
     n_neu = sum(len(i) for _, i in S)
     rows, orows = [], []
@@ -614,6 +618,9 @@ def train_one(start_name, start_sd, cfg, task, data, mode, cond, seed, S, info, 
         sc = score(model, task, data["test"]) if step in chrf_at else np.nan
         rows.append({"family": FAMILY, "start": start_name, "task": task, "mode": mode, "cond": cond, "seed": seed, "step": step,
                      "val_loss": vl, "score": sc, "n_neurons": n_neu})
+        if args.curves:
+            rows[-1].update(train_loss=float(np.mean(recent)) if recent else np.nan, train_score=score(model, task, data["train_text"]))
+            recent.clear()
         model.train()
     before = {l: val_loss(model, ORIG[l], l, masked=True) for l in ORIG}
     evaluate(0)
@@ -633,6 +640,8 @@ def train_one(start_name, start_sd, cfg, task, data, mode, cond, seed, S, info, 
                     loss = masked_ce(logits.view(-1, logits.size(-1)), tout.view(-1), ALLOWED[nl])
             opt.zero_grad(set_to_none=True); loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0); opt.step()
+            if args.curves:
+                recent.append(loss.item())
             for fc, ii, w, b in frozen:                                  # freeze: put the incoming weights back after every step
                 fc.weight.data[ii] = w; fc.bias.data[ii] = b
             step += 1

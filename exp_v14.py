@@ -30,7 +30,7 @@ os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 PY = sys.executable
 LOGS = os.path.join(REPO, "logs"); os.makedirs(LOGS, exist_ok=True)
 CORE = ["prep", "test", "train", "verify", "analyze", "summary", "push"]          # --stage all
-ALL = CORE[:-1] + ["trials", "trials_summary", "push"]                              # trials = Adi's trials on the finished checkpoints (v15): only when asked for
+ALL = CORE[:-1] + ["trials", "trials_summary", "long", "long_summary", "push"]                              # trials = Adi's trials on the finished checkpoints (v15): only when asked for
 STAGES = CORE if args.stage == "all" else [s for s in args.stage.split(",") if s]
 assert all(s in ALL for s in STAGES), f"stages are: {ALL}"
 SEEDS = [int(s) for s in args.seeds.split(",")]
@@ -201,7 +201,7 @@ def stage_prep():
     free = shutil.disk_usage(REPO).free / 2 ** 30
     want = len(NEW) * (N + 1) * 0.27 + (N + 1) * 0.27 * len(OLD) + 8
     if "train" not in STAGES and "analyze" not in STAGES:      # trials only: just the checkpoints the trials start from
-        want = (len(NEW) + len(OLD)) * len(CFG.LESION_PHASES[::CFG.RETRAIN_EVERY]) * 0.27 + 8
+        want = (len(NEW) + len(OLD)) * len(CFG.LESION_PHASES[::CFG.RETRAIN_EVERY] if "trials" in STAGES else CFG.LONG_PHASES) * 0.27 + 8
     say(f"  disk free: {free:.0f} GB | needed: about {want:.0f} GB")
     if free < want and not os.environ.get("V14_SKIP_DISK"):
         say("STOP: not enough disk. Rent more disk, or set V14_SKIP_DISK=1 to go on anyway."); sys.exit(1)
@@ -537,15 +537,76 @@ def stage_trials_summary():
     if r.returncode != 0:
         print(r.stderr[-3000:], flush=True); problem("the trials summary stopped with an error (the tables of the single jobs are still in analysis/v15/)")
 
+# =============================================================================================== stage: long (v16, lesion then LONG training, full curves)
+L_ROOT = "v16"
+
+def long_jobs(mods, outroot, tiny=False):
+    """Every job = one start checkpoint x one trial (A: Indonesian, B: next language of the set, C: the language just trained).
+    Lesion only. core_v11 --curves records validation loss, training loss, chrF (test) and chrF (training sentences) at every evaluation step."""
+    jobs = []
+    for m in mods:
+        fam = CFG.FAMILIES[m["family"]]; lab, run = m["label"], m["run"]
+        starts = [p for p in CFG.LONG_PHASES if p in here(run)]
+        if tiny:
+            starts = starts[:1]
+        steps = "20" if tiny else str(CFG.LONG_STEPS)
+        base = [PY, "-u", "core_v11.py", "--outroot", outroot, "--family", m["family"], "--tau", str(CFG.TAU), "--seeds", CFG.TRAIN_SEEDS,
+                "--part", "train", "--mode", "lesion", "--curves", "--steps", steps, "--conds", "none,self@1.0,task@0.5" if tiny else CFG.LONG_CONDS] \
+            + (["--self_langs", fam["only"]] if fam["only"] else [])
+        log = os.path.join(LOGS, f"{outroot}_long_{lab}.log")
+        for p in starts:
+            plan = [("long A", "long_A", ["--task", CFG.HELDOUT, "--lr", CFG.HELDOUT_LR]),
+                    ("long C", "long_C", ["--task", "next", "--next_lang", CFG.trained_lang(m["family"], p)])]
+            if not fam["only"]:
+                plan.append(("long B", "long_B", ["--task", "next"]))
+            for name, sub, extra in plan:
+                d = os.path.join(REPO, "analysis", outroot, sub, lab, f"p{p:03d}")
+                jobs.append(dict(name=f"{name}, from phase {p} {lab}", env={"CML_LANGSET": fam["langset"]}, log=log,
+                                 cmd=base + ["--out", f"{sub}/{lab}/p{p:03d}", "--model", f"{lab}_p{p}={run}:{p}"] + extra,
+                                 need=CFG.NEED_GB["retrain"], ram=CFG.NEED_RAM["retrain"], done=os.path.join(d, ".done"), clean=None))
+    return jobs
+
+def stage_long():
+    import v14_hf as HF
+    mods = NEW + OLD
+    say(f"STAGE long: {len(mods)} runs, start checkpoints = phases {CFG.LONG_PHASES}, lesion then {CFG.LONG_STEPS} training steps, curves recorded")
+    for m in mods:
+        if not set(CFG.LONG_PHASES) <= here(m["run"]):
+            got = HF.download(m["run"], CFG.LONG_PHASES)
+            say(f"  {m['run']}: {len(got)} of {len(CFG.LONG_PHASES)} start checkpoints are on this machine")
+    troot = L_ROOT + "_test"
+    shutil.rmtree(f"analysis/{troot}", ignore_errors=True)
+    first = [next(m for m in mods if m["family"] == f) for f in FAMS if any(m["family"] == f for m in mods)]
+    tj = long_jobs(first, troot, tiny=True)
+    say(f"  tiny test: {len(tj)} jobs of 20 training steps. Nothing real starts until this passes.")
+    bad = run_jobs(tj)
+    if bad:
+        say(f"TEST FAILED at: {bad[0]}. Nothing else was run. Send these lines to Claude:")
+        print(tail(os.path.join(LOGS, f"{troot}_long_{bad[0].split()[-1]}.log"))); sys.exit(1)
+    shutil.rmtree(f"analysis/{troot}", ignore_errors=True)
+    for f in glob.glob(f"logs/{troot}_*"):
+        os.remove(f)
+    say("  TEST OK")
+    jobs = long_jobs(mods, L_ROOT)
+    say(f"  {len(jobs)} jobs. Progress per run: logs/{L_ROOT}_long_<run>.log")
+    run_jobs(jobs, retries=1)
+
+def stage_long_summary():
+    say("STAGE long_summary")
+    r = sh([PY, "curves_v16.py", "--src", "long"])
+    print(r.stdout, flush=True)
+    if r.returncode != 0:
+        print(r.stderr[-3000:], flush=True); problem("the curves summary stopped with an error (the tables of the single jobs are still in analysis/v16/)")
+
 # =============================================================================================== main
 say(f"exp_v14 | stages: {', '.join(STAGES)} | families: {', '.join(FAMS)} | seeds: {SEEDS} | phases: {N} | shard {SHARD_K}/{SHARD_N} | old runs: {len(OLD)}")
 RUNNERS = {"prep": stage_prep, "test": stage_test, "train": stage_train, "verify": stage_verify, "analyze": stage_analyze, "summary": stage_summary,
-           "trials": stage_trials, "trials_summary": stage_trials_summary}
+           "trials": stage_trials, "trials_summary": stage_trials_summary, "long": stage_long, "long_summary": stage_long_summary}
 for s in ALL:
     if s not in STAGES or s == "push":
         continue
     RUNNERS[s]()
-    if "push" in STAGES and s in ("verify", "analyze", "summary", "trials", "trials_summary"):
+    if "push" in STAGES and s in ("verify", "analyze", "summary", "trials", "trials_summary", "long", "long_summary"):
         push(f"v14 multi-seed pilot: after {s}" + (f" (shard {SHARD_K}/{SHARD_N})" if SHARD_N > 1 else ""))
 
 say("=" * 70)

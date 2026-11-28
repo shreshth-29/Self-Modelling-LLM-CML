@@ -122,6 +122,14 @@ HELDOUT_STEPS = 1500                              # as in the earlier Indonesian
 HELDOUT_LR = "1e-4"
 HELDOUT_REACH = 300                               # "time to catch up": steps a lesioned model needs to reach the loss the untouched one has at this step
 
+# ---------------------------------------------------------------- v16: long retraining with full learning curves (Adi, 28 Nov)
+# Lesion, then train MUCH longer than in the trials, and record at every evaluation step: validation loss, training loss,
+# chrF on test sentences and chrF on training sentences. Answers: does the damage go away with enough training,
+# and does a model with re-initialised task neurons end BETTER than the untouched one on a new language?
+LONG_PHASES = [int(x) for x in os.environ.get("V16_PHASES", "10,11,12").split(",")]   # start checkpoints: one per language of the cycle
+LONG_STEPS = int(os.environ.get("V16_STEPS", 5000))                                    # the trials used 1,000 (1,500 for Indonesian)
+LONG_CONDS = "none,self@1.0,task@1.0,self@0.5,task@0.5"
+
 # ---------------------------------------------------------------- GPU memory each kind of job needs (GB); the scheduler packs jobs by this
 NEED_GB = {"train": float(os.environ.get("V14_TRAIN_GB", 22.5)),      # one training run (16,000 tokens per batch)
            "retrain": float(os.environ.get("V14_RETRAIN_GB", 13.0)),  # lesion + 1,000 training steps (8,000 tokens per batch)
