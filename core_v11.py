@@ -34,7 +34,7 @@ ap.add_argument("--family", default="", help="label used to group results: dista
 ap.add_argument("--eval_langs", default="", help="static: comma list; default = all languages of the language set")
 ap.add_argument("--self_langs", default="", help="static / matrix / train: comma list of languages the self is found on; default = all languages of the language set")
 ap.add_argument("--task", default="next", choices=["next", "indonesian"])
-ap.add_argument("--mode", default="lesion", choices=["lesion", "silence", "freeze"])
+ap.add_argument("--mode", default="lesion", choices=["lesion", "silence", "freeze", "shuffle"])
 ap.add_argument("--conds", default="none,self@1.0,task@1.0,self@0.5,task@0.5,look@0.5")
 ap.add_argument("--seeds", default="0")
 ap.add_argument("--draws", default="0,1")
@@ -368,6 +368,17 @@ def reinit(model, S, seed):
     return saved
 
 @torch.no_grad()
+def shuffle_weights(model, S, seed):
+    """Adi's lesion: scramble the chosen neurons' weights but keep their numbers. Each neuron's incoming weights are put in a random
+    order, and so are its outgoing weights (each neuron on its own); the bias stays. Every neuron keeps exactly the same set of
+    weight values (same mean, spread, distribution, norm); what is destroyed is which weight belongs to which input / output."""
+    g = torch.Generator(device="cpu").manual_seed(20_000 + seed)
+    for L, ids in S:
+        m = mlp_mod(model, L); ii = torch.as_tensor(ids, device=DEVICE, dtype=torch.long)
+        W = m.fc.weight[ii]; m.fc.weight[ii] = torch.gather(W, 1, torch.rand(W.shape, generator=g).argsort(1).to(DEVICE))
+        Pw = m.proj.weight[:, ii]; m.proj.weight[:, ii] = torch.gather(Pw, 0, torch.rand(Pw.shape, generator=g).argsort(0).to(DEVICE))
+
+@torch.no_grad()
 def undo_reinit(saved):
     for m, ii, w, b, pw in saved:
         m.fc.weight[ii] = w; m.fc.bias[ii] = b; m.proj.weight[:, ii] = pw
@@ -600,6 +611,8 @@ def train_one(start_name, start_sd, cfg, task, data, mode, cond, seed, S, info, 
             hooks = silence_hooks(model, S, info)
         elif mode == "lesion":
             reinit(model, S, seed)
+        elif mode == "shuffle":
+            shuffle_weights(model, S, seed)
         elif mode == "freeze":
             for L, ids in S:
                 m = mlp_mod(model, L); ii = torch.as_tensor(ids, device=DEVICE, dtype=torch.long)
