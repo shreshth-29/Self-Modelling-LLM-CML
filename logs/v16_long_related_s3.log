@@ -1,0 +1,177 @@
+
+===== Sun 00:23 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v16 --family related --tau 0.2 --seeds 0 --part train --mode lesion --curves --steps 5000 --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out long_A/related_s3/p010 --model related_s3_p10=v14_related_s3:10 --task indonesian --lr 1e-4
+start model: related_s3_p10 = v14_related_s3 phase 10 (last trained on hi) | languages hi, gu, pa
+  enc0: working 2560, self 1449, task 1111 -> count-matched n_max 1111
+  enc1: working 2560, self 1175, task 1385 -> count-matched n_max 1175
+  enc2: working 2560, self 1239, task 1321 -> count-matched n_max 1239
+  enc3: working 2560, self 1448, task 1112 -> count-matched n_max 1112
+  dec0: working 2560, self 1666, task 894 -> count-matched n_max 894
+  dec1: working 2560, self 1188, task 1372 -> count-matched n_max 1188
+  dec2: working 2560, self 1277, task 1283 -> count-matched n_max 1277
+  dec3: working 2560, self 1932, task 628 -> count-matched n_max 628
+  self found in 8s
+runs to do in this call: 5 (mode lesion; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+
+===== Sun 00:23 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v16 --family related --tau 0.2 --seeds 0 --part train --mode lesion --curves --steps 5000 --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out long_C/related_s3/p010 --model related_s3_p10=v14_related_s3:10 --task next --next_lang hi
+start model: related_s3_p10 = v14_related_s3 phase 10 (last trained on hi) | languages hi, gu, pa
+  enc0: working 2560, self 1449, task 1111 -> count-matched n_max 1111
+  enc1: working 2560, self 1175, task 1385 -> count-matched n_max 1175
+  enc2: working 2560, self 1239, task 1321 -> count-matched n_max 1239
+  enc3: working 2560, self 1448, task 1112 -> count-matched n_max 1112
+  dec0: working 2560, self 1666, task 894 -> count-matched n_max 894
+  dec1: working 2560, self 1188, task 1372 -> count-matched n_max 1188
+  dec2: working 2560, self 1277, task 1283 -> count-matched n_max 1277
+  dec3: working 2560, self 1932, task 628 -> count-matched n_max 628
+  self found in 7s
+  next language = hi (phase 11 of the normal schedule)
+runs to do in this call: 5 (mode lesion; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+
+===== Sun 00:27 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v16 --family related --tau 0.2 --seeds 0 --part train --mode lesion --curves --steps 5000 --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out long_B/related_s3/p010 --model related_s3_p10=v14_related_s3:10 --task next
+start model: related_s3_p10 = v14_related_s3 phase 10 (last trained on hi) | languages hi, gu, pa
+  enc0: working 2560, self 1449, task 1111 -> count-matched n_max 1111
+  enc1: working 2560, self 1175, task 1385 -> count-matched n_max 1175
+  enc2: working 2560, self 1239, task 1321 -> count-matched n_max 1239
+  enc3: working 2560, self 1448, task 1112 -> count-matched n_max 1112
+  dec0: working 2560, self 1666, task 894 -> count-matched n_max 894
+  dec1: working 2560, self 1188, task 1372 -> count-matched n_max 1188
+  dec2: working 2560, self 1277, task 1283 -> count-matched n_max 1277
+  dec3: working 2560, self 1932, task 628 -> count-matched n_max 628
+  self found in 8s
+  next language = gu (phase 11 of the normal schedule)
+runs to do in this call: 5 (mode lesion; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  related_s3_p10 | indonesian | none    | none      | seed 0 | 0 neurons | loss 9.613 -> 1.098 | chrF 5.6 -> 54.5 | 573s | left in this call: 4 runs, about 38 min
+  related_s3_p10 | next | none    | none      | seed 0 | 0 neurons | loss 1.290 -> 1.506 | chrF 50.9 -> 47.5 | 701s | left in this call: 4 runs, about 47 min
+  related_s3_p10 | next | none    | none      | seed 0 | 0 neurons | loss 4.346 -> 2.246 | chrF 32.6 -> 41.9 | 733s | left in this call: 4 runs, about 49 min
+  related_s3_p10 | indonesian | lesion  | self@1.0  | seed 0 | 8624 neurons | loss 9.630 -> 1.118 | chrF 4.2 -> 52.3 | 573s | left in this call: 3 runs, about 29 min
+  related_s3_p10 | next | lesion  | self@1.0  | seed 0 | 8624 neurons | loss 3.696 -> 1.562 | chrF 9.5 -> 47.6 | 706s | left in this call: 3 runs, about 35 min
+  related_s3_p10 | indonesian | lesion  | task@1.0  | seed 0 | 8624 neurons | loss 10.607 -> 1.112 | chrF 4.3 -> 53.3 | 568s | left in this call: 2 runs, about 19 min
+  related_s3_p10 | next | lesion  | self@1.0  | seed 0 | 8624 neurons | loss 6.116 -> 2.285 | chrF 3.4 -> 39.7 | 733s | left in this call: 3 runs, about 37 min
+
+===== Sun 00:54 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v16 --family related --tau 0.2 --seeds 0 --part train --mode lesion --curves --steps 5000 --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out long_A/related_s3/p011 --model related_s3_p11=v14_related_s3:11 --task indonesian --lr 1e-4
+start model: related_s3_p11 = v14_related_s3 phase 11 (last trained on gu) | languages hi, gu, pa
+  enc0: working 2560, self 1376, task 1184 -> count-matched n_max 1184
+  enc1: working 2560, self 1166, task 1394 -> count-matched n_max 1166
+  enc2: working 2560, self 1139, task 1421 -> count-matched n_max 1139
+  enc3: working 2560, self 1321, task 1239 -> count-matched n_max 1239
+  dec0: working 2560, self 1728, task 832 -> count-matched n_max 832
+  dec1: working 2560, self 1200, task 1360 -> count-matched n_max 1200
+  dec2: working 2560, self 1232, task 1328 -> count-matched n_max 1232
+  dec3: working 2560, self 1759, task 801 -> count-matched n_max 801
+  self found in 9s
+runs to do in this call: 5 (mode lesion; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+
+===== Sun 00:58 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v16 --family related --tau 0.2 --seeds 0 --part train --mode lesion --curves --steps 5000 --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out long_C/related_s3/p011 --model related_s3_p11=v14_related_s3:11 --task next --next_lang gu
+start model: related_s3_p11 = v14_related_s3 phase 11 (last trained on gu) | languages hi, gu, pa
+  enc0: working 2560, self 1376, task 1184 -> count-matched n_max 1184
+  enc1: working 2560, self 1166, task 1394 -> count-matched n_max 1166
+  enc2: working 2560, self 1139, task 1421 -> count-matched n_max 1139
+  enc3: working 2560, self 1321, task 1239 -> count-matched n_max 1239
+  dec0: working 2560, self 1728, task 832 -> count-matched n_max 832
+  dec1: working 2560, self 1200, task 1360 -> count-matched n_max 1200
+  dec2: working 2560, self 1232, task 1328 -> count-matched n_max 1232
+  dec3: working 2560, self 1759, task 801 -> count-matched n_max 801
+  self found in 8s
+  next language = gu (phase 12 of the normal schedule)
+runs to do in this call: 5 (mode lesion; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  related_s3_p10 | next | lesion  | task@1.0  | seed 0 | 8624 neurons | loss 3.225 -> 1.556 | chrF 42.6 -> 47.1 | 708s | left in this call: 2 runs, about 24 min
+
+===== Sun 01:00 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v16 --family related --tau 0.2 --seeds 0 --part train --mode lesion --curves --steps 5000 --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out long_B/related_s3/p011 --model related_s3_p11=v14_related_s3:11 --task next
+start model: related_s3_p11 = v14_related_s3 phase 11 (last trained on gu) | languages hi, gu, pa
+  enc0: working 2560, self 1376, task 1184 -> count-matched n_max 1184
+  enc1: working 2560, self 1166, task 1394 -> count-matched n_max 1166
+  enc2: working 2560, self 1139, task 1421 -> count-matched n_max 1139
+  enc3: working 2560, self 1321, task 1239 -> count-matched n_max 1239
+  dec0: working 2560, self 1728, task 832 -> count-matched n_max 832
+  dec1: working 2560, self 1200, task 1360 -> count-matched n_max 1200
+  dec2: working 2560, self 1232, task 1328 -> count-matched n_max 1232
+  dec3: working 2560, self 1759, task 801 -> count-matched n_max 801
+  self found in 8s
+  next language = pa (phase 12 of the normal schedule)
+runs to do in this call: 5 (mode lesion; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+
+===== Sun 01:00 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v16 --family related --tau 0.2 --seeds 0 --part train --mode lesion --curves --steps 5000 --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out long_A/related_s3/p012 --model related_s3_p12=v14_related_s3:12 --task indonesian --lr 1e-4
+start model: related_s3_p12 = v14_related_s3 phase 12 (last trained on pa) | languages hi, gu, pa
+  enc0: working 2560, self 1435, task 1125 -> count-matched n_max 1125
+  enc1: working 2560, self 1185, task 1375 -> count-matched n_max 1185
+  enc2: working 2560, self 1251, task 1309 -> count-matched n_max 1251
+  enc3: working 2560, self 1421, task 1139 -> count-matched n_max 1139
+  dec0: working 2560, self 1687, task 873 -> count-matched n_max 873
+  dec1: working 2560, self 1228, task 1332 -> count-matched n_max 1228
+  dec2: working 2560, self 1281, task 1279 -> count-matched n_max 1279
+  dec3: working 2560, self 1934, task 626 -> count-matched n_max 626
+  self found in 9s
+runs to do in this call: 5 (mode lesion; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  related_s3_p10 | indonesian | lesion  | self@0.5  | seed 0 | 4313 neurons | loss 9.844 -> 1.111 | chrF 4.4 -> 53.0 | 576s | left in this call: 1 runs, about 10 min
+  related_s3_p11 | indonesian | none    | none      | seed 0 | 0 neurons | loss 10.142 -> 1.118 | chrF 6.1 -> 53.3 | 588s | left in this call: 4 runs, about 39 min
+  related_s3_p10 | next | lesion  | task@1.0  | seed 0 | 8624 neurons | loss 6.447 -> 2.279 | chrF 20.9 -> 42.2 | 710s | left in this call: 2 runs, about 24 min
+
+===== Sun 01:08 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v16 --family related --tau 0.2 --seeds 0 --part train --mode lesion --curves --steps 5000 --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out long_C/related_s3/p012 --model related_s3_p12=v14_related_s3:12 --task next --next_lang pa
+start model: related_s3_p12 = v14_related_s3 phase 12 (last trained on pa) | languages hi, gu, pa
+  enc0: working 2560, self 1435, task 1125 -> count-matched n_max 1125
+  enc1: working 2560, self 1185, task 1375 -> count-matched n_max 1185
+  enc2: working 2560, self 1251, task 1309 -> count-matched n_max 1251
+  enc3: working 2560, self 1421, task 1139 -> count-matched n_max 1139
+  dec0: working 2560, self 1687, task 873 -> count-matched n_max 873
+  dec1: working 2560, self 1228, task 1332 -> count-matched n_max 1228
+  dec2: working 2560, self 1281, task 1279 -> count-matched n_max 1279
+  dec3: working 2560, self 1934, task 626 -> count-matched n_max 626
+  self found in 8s
+  next language = pa (phase 13 of the normal schedule)
+runs to do in this call: 5 (mode lesion; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+
+===== Sun 01:09 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v16 --family related --tau 0.2 --seeds 0 --part train --mode lesion --curves --steps 5000 --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out long_B/related_s3/p012 --model related_s3_p12=v14_related_s3:12 --task next
+start model: related_s3_p12 = v14_related_s3 phase 12 (last trained on pa) | languages hi, gu, pa
+  enc0: working 2560, self 1435, task 1125 -> count-matched n_max 1125
+  enc1: working 2560, self 1185, task 1375 -> count-matched n_max 1185
+  enc2: working 2560, self 1251, task 1309 -> count-matched n_max 1251
+  enc3: working 2560, self 1421, task 1139 -> count-matched n_max 1139
+  dec0: working 2560, self 1687, task 873 -> count-matched n_max 873
+  dec1: working 2560, self 1228, task 1332 -> count-matched n_max 1228
+  dec2: working 2560, self 1281, task 1279 -> count-matched n_max 1279
+  dec3: working 2560, self 1934, task 626 -> count-matched n_max 626
+  self found in 8s
+  next language = hi (phase 13 of the normal schedule)
+runs to do in this call: 5 (mode lesion; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  related_s3_p11 | next | none    | none      | seed 0 | 0 neurons | loss 1.958 -> 2.243 | chrF 44.7 -> 39.0 | 679s | left in this call: 4 runs, about 45 min
+  related_s3_p12 | indonesian | none    | none      | seed 0 | 0 neurons | loss 10.091 -> 1.115 | chrF 5.4 -> 53.5 | 557s | left in this call: 4 runs, about 37 min
+  related_s3_p10 | next | lesion  | self@0.5  | seed 0 | 4313 neurons | loss 1.740 -> 1.519 | chrF 43.6 -> 47.1 | 704s | left in this call: 1 runs, about 12 min
+  related_s3_p10 | indonesian | lesion  | task@0.5  | seed 0 | 4313 neurons | loss 9.723 -> 1.102 | chrF 5.0 -> 54.2 | 575s | left in this call: 0 runs, about 0 min
+done
+  related_s3_p11 | next | none    | none      | seed 0 | 0 neurons | loss 3.805 -> 2.106 | chrF 30.1 -> 41.8 | 706s | left in this call: 4 runs, about 47 min
+  related_s3_p11 | indonesian | lesion  | self@1.0  | seed 0 | 8793 neurons | loss 10.111 -> 1.127 | chrF 3.9 -> 51.8 | 591s | left in this call: 3 runs, about 29 min
+  related_s3_p10 | next | lesion  | self@0.5  | seed 0 | 4313 neurons | loss 4.738 -> 2.252 | chrF 20.7 -> 40.3 | 731s | left in this call: 1 runs, about 12 min
+  related_s3_p12 | indonesian | lesion  | self@1.0  | seed 0 | 8706 neurons | loss 9.891 -> 1.127 | chrF 4.4 -> 52.3 | 578s | left in this call: 3 runs, about 28 min
+  related_s3_p12 | next | none    | none      | seed 0 | 0 neurons | loss 1.819 -> 2.093 | chrF 44.4 -> 41.7 | 696s | left in this call: 4 runs, about 46 min
+  related_s3_p12 | next | none    | none      | seed 0 | 0 neurons | loss 3.273 -> 1.555 | chrF 37.8 -> 48.9 | 714s | left in this call: 4 runs, about 48 min
+  related_s3_p11 | next | lesion  | self@1.0  | seed 0 | 8793 neurons | loss 3.584 -> 2.256 | chrF 12.9 -> 38.8 | 698s | left in this call: 3 runs, about 34 min
+  related_s3_p10 | next | lesion  | task@0.5  | seed 0 | 4313 neurons | loss 1.529 -> 1.526 | chrF 51.7 -> 47.0 | 692s | left in this call: 0 runs, about 0 min
+done
+  related_s3_p11 | next | lesion  | self@1.0  | seed 0 | 8793 neurons | loss 5.454 -> 2.142 | chrF 4.9 -> 42.1 | 687s | left in this call: 3 runs, about 35 min
+  related_s3_p11 | indonesian | lesion  | task@1.0  | seed 0 | 8793 neurons | loss 10.014 -> 1.123 | chrF 4.0 -> 52.9 | 591s | left in this call: 2 runs, about 20 min
+  related_s3_p10 | next | lesion  | task@0.5  | seed 0 | 4313 neurons | loss 4.521 -> 2.269 | chrF 32.9 -> 41.0 | 727s | left in this call: 0 runs, about 0 min
+done
+  related_s3_p12 | indonesian | lesion  | task@1.0  | seed 0 | 8706 neurons | loss 11.094 -> 1.120 | chrF 3.6 -> 53.8 | 575s | left in this call: 2 runs, about 19 min
+  related_s3_p12 | next | lesion  | self@1.0  | seed 0 | 8706 neurons | loss 3.409 -> 2.113 | chrF 14.0 -> 41.5 | 699s | left in this call: 3 runs, about 35 min
+  related_s3_p11 | next | lesion  | task@1.0  | seed 0 | 8793 neurons | loss 2.567 -> 2.263 | chrF 38.7 -> 38.8 | 691s | left in this call: 2 runs, about 23 min
+  related_s3_p11 | indonesian | lesion  | self@0.5  | seed 0 | 4397 neurons | loss 10.834 -> 1.114 | chrF 4.8 -> 52.3 | 573s | left in this call: 1 runs, about 10 min
+  related_s3_p12 | next | lesion  | self@1.0  | seed 0 | 8706 neurons | loss 5.286 -> 1.642 | chrF 5.6 -> 47.5 | 720s | left in this call: 3 runs, about 36 min
+  related_s3_p11 | next | lesion  | task@1.0  | seed 0 | 8793 neurons | loss 4.362 -> 2.129 | chrF 17.0 -> 43.4 | 709s | left in this call: 2 runs, about 23 min
+  related_s3_p12 | indonesian | lesion  | self@0.5  | seed 0 | 4353 neurons | loss 10.086 -> 1.117 | chrF 4.7 -> 52.8 | 571s | left in this call: 1 runs, about 10 min
+  related_s3_p11 | indonesian | lesion  | task@0.5  | seed 0 | 4397 neurons | loss 10.091 -> 1.114 | chrF 5.1 -> 52.5 | 592s | left in this call: 0 runs, about 0 min
+done
+  related_s3_p12 | next | lesion  | task@1.0  | seed 0 | 8706 neurons | loss 3.211 -> 2.116 | chrF 34.3 -> 42.3 | 701s | left in this call: 2 runs, about 23 min
+  related_s3_p11 | next | lesion  | self@0.5  | seed 0 | 4397 neurons | loss 2.347 -> 2.262 | chrF 40.3 -> 39.3 | 696s | left in this call: 1 runs, about 12 min
+  related_s3_p12 | next | lesion  | task@1.0  | seed 0 | 8706 neurons | loss 4.559 -> 1.613 | chrF 18.2 -> 48.1 | 715s | left in this call: 2 runs, about 24 min
+  related_s3_p11 | next | lesion  | self@0.5  | seed 0 | 4397 neurons | loss 4.303 -> 2.123 | chrF 19.9 -> 43.6 | 710s | left in this call: 1 runs, about 12 min
+  related_s3_p12 | indonesian | lesion  | task@0.5  | seed 0 | 4353 neurons | loss 9.890 -> 1.111 | chrF 5.0 -> 53.5 | 573s | left in this call: 0 runs, about 0 min
+done
+  related_s3_p12 | next | lesion  | self@0.5  | seed 0 | 4353 neurons | loss 2.182 -> 2.107 | chrF 39.3 -> 42.5 | 699s | left in this call: 1 runs, about 12 min
+  related_s3_p11 | next | lesion  | task@0.5  | seed 0 | 4397 neurons | loss 2.166 -> 2.262 | chrF 43.2 -> 39.0 | 688s | left in this call: 0 runs, about 0 min
+done
+  related_s3_p12 | next | lesion  | self@0.5  | seed 0 | 4353 neurons | loss 3.809 -> 1.601 | chrF 26.1 -> 46.7 | 692s | left in this call: 1 runs, about 12 min
+  related_s3_p11 | next | lesion  | task@0.5  | seed 0 | 4397 neurons | loss 4.027 -> 2.115 | chrF 25.3 -> 42.7 | 708s | left in this call: 0 runs, about 0 min
+done
+  related_s3_p12 | next | lesion  | task@0.5  | seed 0 | 4353 neurons | loss 1.985 -> 2.097 | chrF 44.4 -> 42.2 | 680s | left in this call: 0 runs, about 0 min
+done
+  related_s3_p12 | next | lesion  | task@0.5  | seed 0 | 4353 neurons | loss 3.464 -> 1.581 | chrF 36.0 -> 47.7 | 709s | left in this call: 0 runs, about 0 min
+done

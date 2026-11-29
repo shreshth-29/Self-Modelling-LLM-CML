@@ -1,0 +1,117 @@
+
+===== Sun 01:19 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v16 --family hindi --tau 0.2 --seeds 0 --part train --mode lesion --curves --steps 5000 --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --self_langs hi --out long_A/hindi_s2/p010 --model hindi_s2_p10=v14_hindi_s2:10 --task indonesian --lr 1e-4
+start model: hindi_s2_p10 = v14_hindi_s2 phase 10 (last trained on hi) | languages hi, zh, ar
+  enc0: working 2560, self 1475, task 1085 -> count-matched n_max 1085
+  enc1: working 2560, self 1174, task 1386 -> count-matched n_max 1174
+  enc2: working 2560, self 1141, task 1419 -> count-matched n_max 1141
+  enc3: working 2560, self 1358, task 1202 -> count-matched n_max 1202
+  dec0: working 2560, self 1486, task 1074 -> count-matched n_max 1074
+  dec1: working 2560, self 1161, task 1399 -> count-matched n_max 1161
+  dec2: working 2560, self 1218, task 1342 -> count-matched n_max 1218
+  dec3: working 2560, self 1728, task 832 -> count-matched n_max 832
+  self found in 5s
+runs to do in this call: 5 (mode lesion; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+
+===== Sun 01:20 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v16 --family hindi --tau 0.2 --seeds 0 --part train --mode lesion --curves --steps 5000 --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --self_langs hi --out long_C/hindi_s2/p010 --model hindi_s2_p10=v14_hindi_s2:10 --task next --next_lang hi
+start model: hindi_s2_p10 = v14_hindi_s2 phase 10 (last trained on hi) | languages hi, zh, ar
+  enc0: working 2560, self 1475, task 1085 -> count-matched n_max 1085
+  enc1: working 2560, self 1174, task 1386 -> count-matched n_max 1174
+  enc2: working 2560, self 1141, task 1419 -> count-matched n_max 1141
+  enc3: working 2560, self 1358, task 1202 -> count-matched n_max 1202
+  dec0: working 2560, self 1486, task 1074 -> count-matched n_max 1074
+  dec1: working 2560, self 1161, task 1399 -> count-matched n_max 1161
+  dec2: working 2560, self 1218, task 1342 -> count-matched n_max 1218
+  dec3: working 2560, self 1728, task 832 -> count-matched n_max 832
+  self found in 5s
+  next language = hi (phase 11 of the normal schedule)
+runs to do in this call: 5 (mode lesion; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+
+===== Sun 01:22 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v16 --family hindi --tau 0.2 --seeds 0 --part train --mode lesion --curves --steps 5000 --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --self_langs hi --out long_A/hindi_s2/p011 --model hindi_s2_p11=v14_hindi_s2:11 --task indonesian --lr 1e-4
+start model: hindi_s2_p11 = v14_hindi_s2 phase 11 (last trained on hi) | languages hi, zh, ar
+  enc0: working 2560, self 1440, task 1120 -> count-matched n_max 1120
+  enc1: working 2560, self 1143, task 1417 -> count-matched n_max 1143
+  enc2: working 2560, self 1112, task 1448 -> count-matched n_max 1112
+  enc3: working 2560, self 1324, task 1236 -> count-matched n_max 1236
+  dec0: working 2560, self 1485, task 1075 -> count-matched n_max 1075
+  dec1: working 2560, self 1123, task 1437 -> count-matched n_max 1123
+  dec2: working 2560, self 1195, task 1365 -> count-matched n_max 1195
+  dec3: working 2560, self 1722, task 838 -> count-matched n_max 838
+  self found in 4s
+runs to do in this call: 5 (mode lesion; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+
+===== Sun 01:28 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v16 --family hindi --tau 0.2 --seeds 0 --part train --mode lesion --curves --steps 5000 --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --self_langs hi --out long_C/hindi_s2/p011 --model hindi_s2_p11=v14_hindi_s2:11 --task next --next_lang hi
+start model: hindi_s2_p11 = v14_hindi_s2 phase 11 (last trained on hi) | languages hi, zh, ar
+  enc0: working 2560, self 1440, task 1120 -> count-matched n_max 1120
+  enc1: working 2560, self 1143, task 1417 -> count-matched n_max 1143
+  enc2: working 2560, self 1112, task 1448 -> count-matched n_max 1112
+  enc3: working 2560, self 1324, task 1236 -> count-matched n_max 1236
+  dec0: working 2560, self 1485, task 1075 -> count-matched n_max 1075
+  dec1: working 2560, self 1123, task 1437 -> count-matched n_max 1123
+  dec2: working 2560, self 1195, task 1365 -> count-matched n_max 1195
+  dec3: working 2560, self 1722, task 838 -> count-matched n_max 838
+  self found in 4s
+  next language = hi (phase 12 of the normal schedule)
+runs to do in this call: 5 (mode lesion; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  hindi_s2_p10 | indonesian | none    | none      | seed 0 | 0 neurons | loss 8.946 -> 1.094 | chrF 4.8 -> 52.6 | 570s | left in this call: 4 runs, about 38 min
+  hindi_s2_p10 | next | none    | none      | seed 0 | 0 neurons | loss 1.303 -> 1.470 | chrF 49.3 -> 45.4 | 696s | left in this call: 4 runs, about 46 min
+  hindi_s2_p11 | indonesian | none    | none      | seed 0 | 0 neurons | loss 9.024 -> 1.099 | chrF 4.8 -> 52.8 | 582s | left in this call: 4 runs, about 39 min
+  hindi_s2_p10 | indonesian | lesion  | self@1.0  | seed 0 | 8887 neurons | loss 9.350 -> 1.108 | chrF 4.7 -> 51.4 | 585s | left in this call: 3 runs, about 29 min
+  hindi_s2_p11 | next | none    | none      | seed 0 | 0 neurons | loss 1.301 -> 1.465 | chrF 48.7 -> 45.3 | 730s | left in this call: 4 runs, about 49 min
+  hindi_s2_p11 | indonesian | lesion  | self@1.0  | seed 0 | 8842 neurons | loss 9.491 -> 1.104 | chrF 3.4 -> 51.4 | 581s | left in this call: 3 runs, about 29 min
+
+===== Sun 01:43 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v16 --family hindi --tau 0.2 --seeds 0 --part train --mode lesion --curves --steps 5000 --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --self_langs hi --out long_A/hindi_s2/p012 --model hindi_s2_p12=v14_hindi_s2:12 --task indonesian --lr 1e-4
+start model: hindi_s2_p12 = v14_hindi_s2 phase 12 (last trained on hi) | languages hi, zh, ar
+  enc0: working 2560, self 1467, task 1093 -> count-matched n_max 1093
+  enc1: working 2560, self 1102, task 1458 -> count-matched n_max 1102
+  enc2: working 2560, self 1081, task 1479 -> count-matched n_max 1081
+  enc3: working 2560, self 1298, task 1262 -> count-matched n_max 1262
+  dec0: working 2560, self 1465, task 1095 -> count-matched n_max 1095
+  dec1: working 2560, self 1153, task 1407 -> count-matched n_max 1153
+  dec2: working 2560, self 1195, task 1365 -> count-matched n_max 1195
+  dec3: working 2560, self 1706, task 854 -> count-matched n_max 854
+  self found in 5s
+runs to do in this call: 5 (mode lesion; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  hindi_s2_p10 | next | lesion  | self@1.0  | seed 0 | 8887 neurons | loss 4.329 -> 1.536 | chrF 8.2 -> 44.7 | 700s | left in this call: 3 runs, about 35 min
+
+===== Sun 01:48 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v16 --family hindi --tau 0.2 --seeds 0 --part train --mode lesion --curves --steps 5000 --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --self_langs hi --out long_C/hindi_s2/p012 --model hindi_s2_p12=v14_hindi_s2:12 --task next --next_lang hi
+start model: hindi_s2_p12 = v14_hindi_s2 phase 12 (last trained on hi) | languages hi, zh, ar
+  enc0: working 2560, self 1467, task 1093 -> count-matched n_max 1093
+  enc1: working 2560, self 1102, task 1458 -> count-matched n_max 1102
+  enc2: working 2560, self 1081, task 1479 -> count-matched n_max 1081
+  enc3: working 2560, self 1298, task 1262 -> count-matched n_max 1262
+  dec0: working 2560, self 1465, task 1095 -> count-matched n_max 1095
+  dec1: working 2560, self 1153, task 1407 -> count-matched n_max 1153
+  dec2: working 2560, self 1195, task 1365 -> count-matched n_max 1195
+  dec3: working 2560, self 1706, task 854 -> count-matched n_max 854
+  self found in 4s
+  next language = hi (phase 13 of the normal schedule)
+runs to do in this call: 5 (mode lesion; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  hindi_s2_p10 | indonesian | lesion  | task@1.0  | seed 0 | 8887 neurons | loss 9.426 -> 1.106 | chrF 3.9 -> 53.2 | 584s | left in this call: 2 runs, about 19 min
+  hindi_s2_p11 | indonesian | lesion  | task@1.0  | seed 0 | 8842 neurons | loss 9.353 -> 1.107 | chrF 4.3 -> 52.2 | 588s | left in this call: 2 runs, about 19 min
+  hindi_s2_p11 | next | lesion  | self@1.0  | seed 0 | 8842 neurons | loss 4.790 -> 1.531 | chrF 4.2 -> 45.6 | 715s | left in this call: 3 runs, about 36 min
+  hindi_s2_p12 | indonesian | none    | none      | seed 0 | 0 neurons | loss 9.099 -> 1.094 | chrF 5.0 -> 53.3 | 599s | left in this call: 4 runs, about 40 min
+  hindi_s2_p10 | next | lesion  | task@1.0  | seed 0 | 8887 neurons | loss 2.254 -> 1.529 | chrF 40.3 -> 45.4 | 699s | left in this call: 2 runs, about 23 min
+  hindi_s2_p10 | indonesian | lesion  | self@0.5  | seed 0 | 4442 neurons | loss 9.027 -> 1.096 | chrF 5.5 -> 53.1 | 583s | left in this call: 1 runs, about 10 min
+  hindi_s2_p12 | next | none    | none      | seed 0 | 0 neurons | loss 1.297 -> 1.459 | chrF 49.5 -> 46.3 | 704s | left in this call: 4 runs, about 47 min
+  hindi_s2_p11 | indonesian | lesion  | self@0.5  | seed 0 | 4423 neurons | loss 8.984 -> 1.100 | chrF 5.7 -> 51.2 | 583s | left in this call: 1 runs, about 10 min
+  hindi_s2_p12 | indonesian | lesion  | self@1.0  | seed 0 | 8835 neurons | loss 9.586 -> 1.108 | chrF 4.1 -> 51.7 | 600s | left in this call: 3 runs, about 30 min
+  hindi_s2_p11 | next | lesion  | task@1.0  | seed 0 | 8842 neurons | loss 2.239 -> 1.521 | chrF 40.8 -> 46.1 | 729s | left in this call: 2 runs, about 24 min
+  hindi_s2_p10 | next | lesion  | self@0.5  | seed 0 | 4442 neurons | loss 1.952 -> 1.489 | chrF 40.0 -> 45.7 | 683s | left in this call: 1 runs, about 12 min
+  hindi_s2_p10 | indonesian | lesion  | task@0.5  | seed 0 | 4442 neurons | loss 9.146 -> 1.101 | chrF 5.2 -> 52.0 | 581s | left in this call: 0 runs, about 0 min
+done
+  hindi_s2_p11 | indonesian | lesion  | task@0.5  | seed 0 | 4423 neurons | loss 9.135 -> 1.104 | chrF 5.3 -> 52.4 | 567s | left in this call: 0 runs, about 0 min
+done
+  hindi_s2_p12 | next | lesion  | self@1.0  | seed 0 | 8835 neurons | loss 4.687 -> 1.528 | chrF 5.7 -> 44.4 | 690s | left in this call: 3 runs, about 35 min
+  hindi_s2_p12 | indonesian | lesion  | task@1.0  | seed 0 | 8835 neurons | loss 9.525 -> 1.104 | chrF 5.1 -> 50.7 | 597s | left in this call: 2 runs, about 20 min
+  hindi_s2_p11 | next | lesion  | self@0.5  | seed 0 | 4423 neurons | loss 1.927 -> 1.492 | chrF 37.9 -> 46.0 | 730s | left in this call: 1 runs, about 12 min
+  hindi_s2_p10 | next | lesion  | task@0.5  | seed 0 | 4442 neurons | loss 1.588 -> 1.503 | chrF 47.8 -> 45.9 | 692s | left in this call: 0 runs, about 0 min
+done
+  hindi_s2_p12 | indonesian | lesion  | self@0.5  | seed 0 | 4417 neurons | loss 9.365 -> 1.105 | chrF 5.1 -> 52.3 | 592s | left in this call: 1 runs, about 10 min
+  hindi_s2_p12 | next | lesion  | task@1.0  | seed 0 | 8835 neurons | loss 2.272 -> 1.519 | chrF 41.1 -> 46.2 | 706s | left in this call: 2 runs, about 23 min
+  hindi_s2_p11 | next | lesion  | task@0.5  | seed 0 | 4423 neurons | loss 1.555 -> 1.487 | chrF 47.7 -> 45.9 | 728s | left in this call: 0 runs, about 0 min
+done
+  hindi_s2_p12 | indonesian | lesion  | task@0.5  | seed 0 | 4417 neurons | loss 9.409 -> 1.105 | chrF 5.0 -> 52.1 | 577s | left in this call: 0 runs, about 0 min
+done
+  hindi_s2_p12 | next | lesion  | self@0.5  | seed 0 | 4417 neurons | loss 1.976 -> 1.492 | chrF 37.5 -> 46.1 | 708s | left in this call: 1 runs, about 12 min
+  hindi_s2_p12 | next | lesion  | task@0.5  | seed 0 | 4417 neurons | loss 1.563 -> 1.481 | chrF 48.1 -> 46.6 | 701s | left in this call: 0 runs, about 0 min
+done

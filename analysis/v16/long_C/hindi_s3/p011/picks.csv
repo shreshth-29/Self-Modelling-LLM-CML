@@ -1,0 +1,17 @@
+layer,n_self,n_task,n_max,dose,n,note,family,start,seed
+enc0,1460,1100,1100,1.0,1100,,hindi,hindi_s3_p11,0
+enc0,1460,1100,1100,0.5,550,,hindi,hindi_s3_p11,0
+enc1,1169,1391,1169,1.0,1169,,hindi,hindi_s3_p11,0
+enc1,1169,1391,1169,0.5,584,,hindi,hindi_s3_p11,0
+enc2,1130,1430,1130,1.0,1130,,hindi,hindi_s3_p11,0
+enc2,1130,1430,1130,0.5,565,,hindi,hindi_s3_p11,0
+enc3,1466,1094,1094,1.0,1094,,hindi,hindi_s3_p11,0
+enc3,1466,1094,1094,0.5,547,,hindi,hindi_s3_p11,0
+dec0,1491,1069,1069,1.0,1069,,hindi,hindi_s3_p11,0
+dec0,1491,1069,1069,0.5,534,,hindi,hindi_s3_p11,0
+dec1,1154,1406,1154,1.0,1154,,hindi,hindi_s3_p11,0
+dec1,1154,1406,1154,0.5,577,,hindi,hindi_s3_p11,0
+dec2,1219,1341,1219,1.0,1219,,hindi,hindi_s3_p11,0
+dec2,1219,1341,1219,0.5,610,,hindi,hindi_s3_p11,0
+dec3,1752,808,808,1.0,808,,hindi,hindi_s3_p11,0
+dec3,1752,808,808,0.5,404,,hindi,hindi_s3_p11,0

@@ -1,0 +1,17 @@
+layer,n_self,n_task,n_max,dose,n,note,family,start,seed
+enc0,1307,1253,1253,1.0,1253,,distant,distant_old0_p11,0
+enc0,1307,1253,1253,0.5,626,,distant,distant_old0_p11,0
+enc1,1137,1423,1137,1.0,1137,,distant,distant_old0_p11,0
+enc1,1137,1423,1137,0.5,568,,distant,distant_old0_p11,0
+enc2,1275,1285,1275,1.0,1275,,distant,distant_old0_p11,0
+enc2,1275,1285,1275,0.5,638,,distant,distant_old0_p11,0
+enc3,1562,998,998,1.0,998,,distant,distant_old0_p11,0
+enc3,1562,998,998,0.5,499,,distant,distant_old0_p11,0
+dec0,1359,1201,1201,1.0,1201,,distant,distant_old0_p11,0
+dec0,1359,1201,1201,0.5,600,,distant,distant_old0_p11,0
+dec1,1132,1428,1132,1.0,1132,,distant,distant_old0_p11,0
+dec1,1132,1428,1132,0.5,566,,distant,distant_old0_p11,0
+dec2,1084,1476,1084,1.0,1084,,distant,distant_old0_p11,0
+dec2,1084,1476,1084,0.5,542,,distant,distant_old0_p11,0
+dec3,1425,1135,1135,1.0,1135,,distant,distant_old0_p11,0
+dec3,1425,1135,1135,0.5,568,,distant,distant_old0_p11,0
