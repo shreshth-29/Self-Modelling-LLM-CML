@@ -8,7 +8,7 @@
 #   4. summary next to the re-initialise lesion (analysis/v17/summary)   5. commit + push (after 3 and after 4)
 # Start:   cd /workspace/shreshth && mkdir -p logs && nohup bash run_v17.sh > logs/run_v17.log 2>&1 &
 # Queue behind a run that is still going (starts by itself when run_v16.sh has ended):
-#   cd /workspace/shreshth && nohup bash -c 'while pgrep -f run_v16.sh > /dev/null; do sleep 60; done; git pull --rebase; bash run_v17.sh' > logs/run_v17.log 2>&1 &
+#   cd /workspace/shreshth && nohup bash -c 'while pgrep -f "run_v1[6].sh" > /dev/null; do sleep 60; done; git pull --rebase --autostash; bash run_v17.sh' > logs/run_v17.log 2>&1 &
 # Watch:   tail -f logs/run_v17.log        Stopped? Start it again with the same command: finished jobs are skipped.
 cd /workspace/shreshth || exit 1
 source /venv/main/bin/activate
