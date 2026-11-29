@@ -1,0 +1,826 @@
+
+===== Sun 09:07 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_A/distant_old0/p004 --model distant_old0_p4=v4b_continual_s0:4 --task indonesian --lr 1e-4 --steps 1500
+start model: distant_old0_p4 = v4b_continual_s0 phase 4 (last trained on hi) | languages hi, zh, ar
+
+===== Sun 09:07 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_C/distant_old0/p004 --model distant_old0_p4=v4b_continual_s0:4 --task next --steps 1000 --next_lang hi
+start model: distant_old0_p4 = v4b_continual_s0 phase 4 (last trained on hi) | languages hi, zh, ar
+  enc0: working 2560, self 1450, task 1110 -> count-matched n_max 1110
+  enc1: working 2560, self 1164, task 1396 -> count-matched n_max 1164
+  enc2: working 2560, self 1396, task 1164 -> count-matched n_max 1164
+  enc3: working 2560, self 1688, task 872 -> count-matched n_max 872
+  dec0: working 2560, self 1356, task 1204 -> count-matched n_max 1204
+  dec1: working 2560, self 1148, task 1412 -> count-matched n_max 1148
+  dec2: working 2560, self 1298, task 1262 -> count-matched n_max 1262
+  dec3: working 2560, self 1732, task 828 -> count-matched n_max 828
+  self found in 6s
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  enc0: working 2560, self 1450, task 1110 -> count-matched n_max 1110
+  enc1: working 2560, self 1164, task 1396 -> count-matched n_max 1164
+  enc2: working 2560, self 1396, task 1164 -> count-matched n_max 1164
+  enc3: working 2560, self 1688, task 872 -> count-matched n_max 872
+  dec0: working 2560, self 1356, task 1204 -> count-matched n_max 1204
+  dec1: working 2560, self 1148, task 1412 -> count-matched n_max 1148
+  dec2: working 2560, self 1298, task 1262 -> count-matched n_max 1262
+  dec3: working 2560, self 1732, task 828 -> count-matched n_max 828
+  self found in 7s
+  next language = hi (phase 5 of the normal schedule)
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+
+===== Sun 09:08 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_B/distant_old0/p004 --model distant_old0_p4=v4b_continual_s0:4 --task next --steps 1000
+start model: distant_old0_p4 = v4b_continual_s0 phase 4 (last trained on hi) | languages hi, zh, ar
+  enc0: working 2560, self 1450, task 1110 -> count-matched n_max 1110
+  enc1: working 2560, self 1164, task 1396 -> count-matched n_max 1164
+  enc2: working 2560, self 1396, task 1164 -> count-matched n_max 1164
+  enc3: working 2560, self 1688, task 872 -> count-matched n_max 872
+  dec0: working 2560, self 1356, task 1204 -> count-matched n_max 1204
+  dec1: working 2560, self 1148, task 1412 -> count-matched n_max 1148
+  dec2: working 2560, self 1298, task 1262 -> count-matched n_max 1262
+  dec3: working 2560, self 1732, task 828 -> count-matched n_max 828
+  self found in 8s
+  next language = zh (phase 5 of the normal schedule)
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+
+===== Sun 09:09 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_A/distant_old0/p006 --model distant_old0_p6=v4b_continual_s0:6 --task indonesian --lr 1e-4 --steps 1500
+start model: distant_old0_p6 = v4b_continual_s0 phase 6 (last trained on ar) | languages hi, zh, ar
+
+===== Sun 09:09 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_C/distant_old0/p006 --model distant_old0_p6=v4b_continual_s0:6 --task next --steps 1000 --next_lang ar
+  enc0: working 2560, self 1323, task 1237 -> count-matched n_max 1237
+  enc1: working 2560, self 1232, task 1328 -> count-matched n_max 1232
+  enc2: working 2560, self 1437, task 1123 -> count-matched n_max 1123
+  enc3: working 2560, self 1769, task 791 -> count-matched n_max 791
+  dec0: working 2560, self 1371, task 1189 -> count-matched n_max 1189
+  dec1: working 2560, self 1483, task 1077 -> count-matched n_max 1077
+  dec2: working 2560, self 1654, task 906 -> count-matched n_max 906
+  dec3: working 2560, self 2086, task 474 -> count-matched n_max 474
+  self found in 8s
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+start model: distant_old0_p6 = v4b_continual_s0 phase 6 (last trained on ar) | languages hi, zh, ar
+  enc0: working 2560, self 1323, task 1237 -> count-matched n_max 1237
+  enc1: working 2560, self 1232, task 1328 -> count-matched n_max 1232
+  enc2: working 2560, self 1437, task 1123 -> count-matched n_max 1123
+  enc3: working 2560, self 1769, task 791 -> count-matched n_max 791
+  dec0: working 2560, self 1371, task 1189 -> count-matched n_max 1189
+  dec1: working 2560, self 1483, task 1077 -> count-matched n_max 1077
+  dec2: working 2560, self 1654, task 906 -> count-matched n_max 906
+  dec3: working 2560, self 2086, task 474 -> count-matched n_max 474
+  self found in 7s
+  next language = ar (phase 7 of the normal schedule)
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  distant_old0_p4 | next | none    | none      | seed 0 | 0 neurons | loss 1.303 -> 1.382 | chrF 50.1 -> 48.8 | 139s | left in this call: 4 runs, about 9 min
+  distant_old0_p4 | indonesian | none    | none      | seed 0 | 0 neurons | loss 8.639 -> 1.238 | chrF 5.7 -> 48.5 | 152s | left in this call: 4 runs, about 10 min
+
+===== Sun 09:10 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_B/distant_old0/p006 --model distant_old0_p6=v4b_continual_s0:6 --task next --steps 1000
+start model: distant_old0_p6 = v4b_continual_s0 phase 6 (last trained on ar) | languages hi, zh, ar
+  enc0: working 2560, self 1323, task 1237 -> count-matched n_max 1237
+  enc1: working 2560, self 1232, task 1328 -> count-matched n_max 1232
+  enc2: working 2560, self 1437, task 1123 -> count-matched n_max 1123
+  enc3: working 2560, self 1769, task 791 -> count-matched n_max 791
+  dec0: working 2560, self 1371, task 1189 -> count-matched n_max 1189
+  dec1: working 2560, self 1483, task 1077 -> count-matched n_max 1077
+  dec2: working 2560, self 1654, task 906 -> count-matched n_max 906
+  dec3: working 2560, self 2086, task 474 -> count-matched n_max 474
+  self found in 7s
+  next language = hi (phase 7 of the normal schedule)
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  distant_old0_p4 | next | none    | none      | seed 0 | 0 neurons | loss 7.148 -> 2.492 | chrF 1.5 -> 21.2 | 134s | left in this call: 4 runs, about 9 min
+
+===== Sun 09:11 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_A/distant_old0/p008 --model distant_old0_p8=v4b_continual_s0:8 --task indonesian --lr 1e-4 --steps 1500
+start model: distant_old0_p8 = v4b_continual_s0 phase 8 (last trained on zh) | languages hi, zh, ar
+  enc0: working 2560, self 1333, task 1227 -> count-matched n_max 1227
+  enc1: working 2560, self 1124, task 1436 -> count-matched n_max 1124
+  enc2: working 2560, self 1368, task 1192 -> count-matched n_max 1192
+  enc3: working 2560, self 1614, task 946 -> count-matched n_max 946
+  dec0: working 2560, self 1368, task 1192 -> count-matched n_max 1192
+  dec1: working 2560, self 1179, task 1381 -> count-matched n_max 1179
+  dec2: working 2560, self 1162, task 1398 -> count-matched n_max 1162
+  dec3: working 2560, self 1507, task 1053 -> count-matched n_max 1053
+  self found in 8s
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+
+===== Sun 09:12 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_C/distant_old0/p008 --model distant_old0_p8=v4b_continual_s0:8 --task next --steps 1000 --next_lang zh
+start model: distant_old0_p8 = v4b_continual_s0 phase 8 (last trained on zh) | languages hi, zh, ar
+  enc0: working 2560, self 1333, task 1227 -> count-matched n_max 1227
+  enc1: working 2560, self 1124, task 1436 -> count-matched n_max 1124
+  enc2: working 2560, self 1368, task 1192 -> count-matched n_max 1192
+  enc3: working 2560, self 1614, task 946 -> count-matched n_max 946
+  dec0: working 2560, self 1368, task 1192 -> count-matched n_max 1192
+  dec1: working 2560, self 1179, task 1381 -> count-matched n_max 1179
+  dec2: working 2560, self 1162, task 1398 -> count-matched n_max 1162
+  dec3: working 2560, self 1507, task 1053 -> count-matched n_max 1053
+  self found in 8s
+  next language = zh (phase 9 of the normal schedule)
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  distant_old0_p6 | next | none    | none      | seed 0 | 0 neurons | loss 1.858 -> 1.981 | chrF 52.6 -> 50.8 | 139s | left in this call: 4 runs, about 9 min
+  distant_old0_p4 | next | shuffle | self@1.0  | seed 0 | 8752 neurons | loss 8.631 -> 1.584 | chrF 2.0 -> 46.8 | 138s | left in this call: 3 runs, about 7 min
+  distant_old0_p6 | indonesian | none    | none      | seed 0 | 0 neurons | loss 9.249 -> 1.210 | chrF 5.6 -> 49.8 | 160s | left in this call: 4 runs, about 11 min
+
+===== Sun 09:12 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_B/distant_old0/p008 --model distant_old0_p8=v4b_continual_s0:8 --task next --steps 1000
+  distant_old0_p4 | next | shuffle | self@1.0  | seed 0 | 8752 neurons | loss 9.413 -> 2.621 | chrF 0.1 -> 19.6 | 112s | left in this call: 3 runs, about 6 min
+  distant_old0_p4 | indonesian | shuffle | self@1.0  | seed 0 | 8752 neurons | loss 10.551 -> 1.328 | chrF 3.5 -> 44.9 | 158s | left in this call: 3 runs, about 8 min
+start model: distant_old0_p8 = v4b_continual_s0 phase 8 (last trained on zh) | languages hi, zh, ar
+  distant_old0_p6 | next | none    | none      | seed 0 | 0 neurons | loss 6.319 -> 1.893 | chrF 5.3 -> 45.2 | 118s | left in this call: 4 runs, about 8 min
+  enc0: working 2560, self 1333, task 1227 -> count-matched n_max 1227
+  enc1: working 2560, self 1124, task 1436 -> count-matched n_max 1124
+  enc2: working 2560, self 1368, task 1192 -> count-matched n_max 1192
+  enc3: working 2560, self 1614, task 946 -> count-matched n_max 946
+  dec0: working 2560, self 1368, task 1192 -> count-matched n_max 1192
+  dec1: working 2560, self 1179, task 1381 -> count-matched n_max 1179
+  dec2: working 2560, self 1162, task 1398 -> count-matched n_max 1162
+  dec3: working 2560, self 1507, task 1053 -> count-matched n_max 1053
+  self found in 8s
+  next language = ar (phase 9 of the normal schedule)
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+
+===== Sun 09:13 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_A/distant_old0/p010 --model distant_old0_p10=v4b_continual_s0:10 --task indonesian --lr 1e-4 --steps 1500
+start model: distant_old0_p10 = v4b_continual_s0 phase 10 (last trained on hi) | languages hi, zh, ar
+  enc0: working 2560, self 1313, task 1247 -> count-matched n_max 1247
+  enc1: working 2560, self 1133, task 1427 -> count-matched n_max 1133
+  enc2: working 2560, self 1273, task 1287 -> count-matched n_max 1273
+  enc3: working 2560, self 1552, task 1008 -> count-matched n_max 1008
+  dec0: working 2560, self 1331, task 1229 -> count-matched n_max 1229
+  dec1: working 2560, self 1039, task 1521 -> count-matched n_max 1039
+  dec2: working 2560, self 1108, task 1452 -> count-matched n_max 1108
+  dec3: working 2560, self 1663, task 897 -> count-matched n_max 897
+  self found in 8s
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  distant_old0_p8 | indonesian | none    | none      | seed 0 | 0 neurons | loss 9.670 -> 1.215 | chrF 5.6 -> 48.4 | 160s | left in this call: 4 runs, about 11 min
+  distant_old0_p8 | next | none    | none      | seed 0 | 0 neurons | loss 2.075 -> 2.221 | chrF 25.5 -> 23.5 | 130s | left in this call: 4 runs, about 9 min
+  distant_old0_p4 | next | shuffle | task@1.0  | seed 0 | 8752 neurons | loss 6.628 -> 1.561 | chrF 8.5 -> 47.6 | 137s | left in this call: 2 runs, about 5 min
+  distant_old0_p6 | next | shuffle | self@1.0  | seed 0 | 8029 neurons | loss 7.444 -> 2.054 | chrF 2.2 -> 49.0 | 140s | left in this call: 3 runs, about 7 min
+
+===== Sun 09:14 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_C/distant_old0/p010 --model distant_old0_p10=v4b_continual_s0:10 --task next --steps 1000 --next_lang hi
+start model: distant_old0_p10 = v4b_continual_s0 phase 10 (last trained on hi) | languages hi, zh, ar
+  distant_old0_p6 | indonesian | shuffle | self@1.0  | seed 0 | 8029 neurons | loss 10.467 -> 1.286 | chrF 5.5 -> 46.6 | 139s | left in this call: 3 runs, about 7 min
+  enc0: working 2560, self 1313, task 1247 -> count-matched n_max 1247
+  enc1: working 2560, self 1133, task 1427 -> count-matched n_max 1133
+  enc2: working 2560, self 1273, task 1287 -> count-matched n_max 1273
+  enc3: working 2560, self 1552, task 1008 -> count-matched n_max 1008
+  dec0: working 2560, self 1331, task 1229 -> count-matched n_max 1229
+  dec1: working 2560, self 1039, task 1521 -> count-matched n_max 1039
+  dec2: working 2560, self 1108, task 1452 -> count-matched n_max 1108
+  dec3: working 2560, self 1663, task 897 -> count-matched n_max 897
+  self found in 7s
+  next language = hi (phase 11 of the normal schedule)
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  distant_old0_p4 | next | shuffle | task@1.0  | seed 0 | 8752 neurons | loss 8.856 -> 2.576 | chrF 0.4 -> 20.1 | 132s | left in this call: 2 runs, about 4 min
+  distant_old0_p6 | next | shuffle | self@1.0  | seed 0 | 8029 neurons | loss 8.096 -> 2.076 | chrF 0.0 -> 43.6 | 139s | left in this call: 3 runs, about 6 min
+  distant_old0_p8 | next | none    | none      | seed 0 | 0 neurons | loss 6.187 -> 2.209 | chrF 12.3 -> 47.0 | 142s | left in this call: 4 runs, about 9 min
+  distant_old0_p4 | indonesian | shuffle | task@1.0  | seed 0 | 8752 neurons | loss 10.443 -> 1.282 | chrF 9.1 -> 46.5 | 157s | left in this call: 2 runs, about 5 min
+  distant_old0_p10 | indonesian | none    | none      | seed 0 | 0 neurons | loss 9.295 -> 1.213 | chrF 5.2 -> 49.6 | 141s | left in this call: 4 runs, about 9 min
+
+===== Sun 09:16 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_B/distant_old0/p010 --model distant_old0_p10=v4b_continual_s0:10 --task next --steps 1000
+
+===== Sun 09:16 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_A/distant_old0/p012 --model distant_old0_p12=v4b_continual_s0:12 --task indonesian --lr 1e-4 --steps 1500
+start model: distant_old0_p12 = v4b_continual_s0 phase 12 (last trained on ar) | languages hi, zh, ar
+start model: distant_old0_p10 = v4b_continual_s0 phase 10 (last trained on hi) | languages hi, zh, ar
+  enc0: working 2560, self 1265, task 1295 -> count-matched n_max 1265
+  enc1: working 2560, self 1197, task 1363 -> count-matched n_max 1197
+  enc2: working 2560, self 1318, task 1242 -> count-matched n_max 1242
+  enc3: working 2560, self 1635, task 925 -> count-matched n_max 925
+  dec0: working 2560, self 1410, task 1150 -> count-matched n_max 1150
+  dec1: working 2560, self 1399, task 1161 -> count-matched n_max 1161
+  dec2: working 2560, self 1478, task 1082 -> count-matched n_max 1082
+  dec3: working 2560, self 2056, task 504 -> count-matched n_max 504
+  self found in 8s
+  enc0: working 2560, self 1313, task 1247 -> count-matched n_max 1247
+  enc1: working 2560, self 1133, task 1427 -> count-matched n_max 1133
+  enc2: working 2560, self 1273, task 1287 -> count-matched n_max 1273
+  enc3: working 2560, self 1552, task 1008 -> count-matched n_max 1008
+  dec0: working 2560, self 1331, task 1229 -> count-matched n_max 1229
+  dec1: working 2560, self 1039, task 1521 -> count-matched n_max 1039
+  dec2: working 2560, self 1108, task 1452 -> count-matched n_max 1108
+  dec3: working 2560, self 1663, task 897 -> count-matched n_max 897
+  self found in 9s
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  next language = zh (phase 11 of the normal schedule)
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  distant_old0_p8 | next | shuffle | self@1.0  | seed 0 | 9075 neurons | loss 8.371 -> 2.294 | chrF 0.2 -> 22.0 | 132s | left in this call: 3 runs, about 7 min
+  distant_old0_p6 | next | shuffle | task@1.0  | seed 0 | 8029 neurons | loss 6.648 -> 2.059 | chrF 8.0 -> 49.7 | 119s | left in this call: 2 runs, about 4 min
+  distant_old0_p8 | indonesian | shuffle | self@1.0  | seed 0 | 9075 neurons | loss 12.180 -> 1.318 | chrF 3.1 -> 44.7 | 159s | left in this call: 3 runs, about 8 min
+  distant_old0_p4 | next | shuffle | self@0.5  | seed 0 | 4376 neurons | loss 5.931 -> 1.445 | chrF 7.1 -> 47.4 | 137s | left in this call: 1 runs, about 2 min
+
+===== Sun 09:17 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_C/distant_old0/p012 --model distant_old0_p12=v4b_continual_s0:12 --task next --steps 1000 --next_lang ar
+start model: distant_old0_p12 = v4b_continual_s0 phase 12 (last trained on ar) | languages hi, zh, ar
+  distant_old0_p4 | next | shuffle | self@0.5  | seed 0 | 4376 neurons | loss 8.646 -> 2.532 | chrF 0.2 -> 20.5 | 132s | left in this call: 1 runs, about 2 min
+  enc0: working 2560, self 1265, task 1295 -> count-matched n_max 1265
+  enc1: working 2560, self 1197, task 1363 -> count-matched n_max 1197
+  enc2: working 2560, self 1318, task 1242 -> count-matched n_max 1242
+  enc3: working 2560, self 1635, task 925 -> count-matched n_max 925
+  dec0: working 2560, self 1410, task 1150 -> count-matched n_max 1150
+  dec1: working 2560, self 1399, task 1161 -> count-matched n_max 1161
+  dec2: working 2560, self 1478, task 1082 -> count-matched n_max 1082
+  dec3: working 2560, self 2056, task 504 -> count-matched n_max 504
+  self found in 8s
+  next language = ar (phase 13 of the normal schedule)
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  distant_old0_p10 | next | none    | none      | seed 0 | 0 neurons | loss 1.269 -> 1.359 | chrF 51.4 -> 49.3 | 138s | left in this call: 4 runs, about 9 min
+  distant_old0_p6 | indonesian | shuffle | task@1.0  | seed 0 | 8029 neurons | loss 11.280 -> 1.247 | chrF 6.8 -> 48.0 | 157s | left in this call: 2 runs, about 5 min
+  distant_old0_p6 | next | shuffle | task@1.0  | seed 0 | 8029 neurons | loss 8.034 -> 2.045 | chrF 3.4 -> 43.7 | 138s | left in this call: 2 runs, about 4 min
+
+===== Sun 09:17 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_B/distant_old0/p012 --model distant_old0_p12=v4b_continual_s0:12 --task next --steps 1000
+  distant_old0_p8 | next | shuffle | self@1.0  | seed 0 | 9075 neurons | loss 8.492 -> 2.379 | chrF 1.0 -> 43.9 | 140s | left in this call: 3 runs, about 7 min
+start model: distant_old0_p12 = v4b_continual_s0 phase 12 (last trained on ar) | languages hi, zh, ar
+  enc0: working 2560, self 1265, task 1295 -> count-matched n_max 1265
+  enc1: working 2560, self 1197, task 1363 -> count-matched n_max 1197
+  enc2: working 2560, self 1318, task 1242 -> count-matched n_max 1242
+  enc3: working 2560, self 1635, task 925 -> count-matched n_max 925
+  dec0: working 2560, self 1410, task 1150 -> count-matched n_max 1150
+  dec1: working 2560, self 1399, task 1161 -> count-matched n_max 1161
+  dec2: working 2560, self 1478, task 1082 -> count-matched n_max 1082
+  dec3: working 2560, self 2056, task 504 -> count-matched n_max 504
+  self found in 8s
+  next language = hi (phase 13 of the normal schedule)
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  distant_old0_p4 | indonesian | shuffle | self@0.5  | seed 0 | 4376 neurons | loss 9.794 -> 1.263 | chrF 5.8 -> 47.6 | 157s | left in this call: 1 runs, about 3 min
+  distant_old0_p10 | indonesian | shuffle | self@1.0  | seed 0 | 8934 neurons | loss 11.291 -> 1.329 | chrF 6.0 -> 44.3 | 158s | left in this call: 3 runs, about 7 min
+  distant_old0_p8 | next | shuffle | task@1.0  | seed 0 | 9075 neurons | loss 7.428 -> 2.275 | chrF 0.3 -> 22.5 | 132s | left in this call: 2 runs, about 4 min
+  distant_old0_p10 | next | none    | none      | seed 0 | 0 neurons | loss 6.419 -> 2.360 | chrF 2.5 -> 22.0 | 140s | left in this call: 4 runs, about 9 min
+  distant_old0_p6 | next | shuffle | self@0.5  | seed 0 | 4014 neurons | loss 5.391 -> 2.005 | chrF 5.5 -> 49.6 | 143s | left in this call: 1 runs, about 2 min
+  distant_old0_p12 | indonesian | none    | none      | seed 0 | 0 neurons | loss 10.031 -> 1.188 | chrF 5.3 -> 49.8 | 158s | left in this call: 4 runs, about 11 min
+  distant_old0_p4 | next | shuffle | task@0.5  | seed 0 | 4376 neurons | loss 3.602 -> 1.450 | chrF 18.1 -> 48.5 | 138s | left in this call: 0 runs, about 0 min
+done
+  distant_old0_p12 | next | none    | none      | seed 0 | 0 neurons | loss 1.838 -> 1.965 | chrF 52.5 -> 50.8 | 121s | left in this call: 4 runs, about 8 min
+
+===== Sun 09:19 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_A/distant_old0/p014 --model distant_old0_p14=v4b_continual_s0:14 --task indonesian --lr 1e-4 --steps 1500
+  distant_old0_p4 | next | shuffle | task@0.5  | seed 0 | 4376 neurons | loss 8.255 -> 2.533 | chrF 0.1 -> 21.0 | 132s | left in this call: 0 runs, about 0 min
+done
+  distant_old0_p8 | indonesian | shuffle | task@1.0  | seed 0 | 9075 neurons | loss 11.445 -> 1.278 | chrF 6.1 -> 46.0 | 159s | left in this call: 2 runs, about 5 min
+start model: distant_old0_p14 = v4b_continual_s0 phase 14 (last trained on zh) | languages hi, zh, ar
+
+===== Sun 09:19 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_C/distant_old0/p014 --model distant_old0_p14=v4b_continual_s0:14 --task next --steps 1000 --next_lang zh
+start model: distant_old0_p14 = v4b_continual_s0 phase 14 (last trained on zh) | languages hi, zh, ar
+  enc0: working 2560, self 1241, task 1319 -> count-matched n_max 1241
+  enc1: working 2560, self 1136, task 1424 -> count-matched n_max 1136
+  enc2: working 2560, self 1218, task 1342 -> count-matched n_max 1218
+  enc3: working 2560, self 1499, task 1061 -> count-matched n_max 1061
+  dec0: working 2560, self 1373, task 1187 -> count-matched n_max 1187
+  dec1: working 2560, self 1043, task 1517 -> count-matched n_max 1043
+  dec2: working 2560, self 1020, task 1540 -> count-matched n_max 1020
+  dec3: working 2560, self 1449, task 1111 -> count-matched n_max 1111
+  self found in 7s
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+
+===== Sun 09:19 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_B/distant_old0/p014 --model distant_old0_p14=v4b_continual_s0:14 --task next --steps 1000
+  enc0: working 2560, self 1241, task 1319 -> count-matched n_max 1241
+  enc1: working 2560, self 1136, task 1424 -> count-matched n_max 1136
+  enc2: working 2560, self 1218, task 1342 -> count-matched n_max 1218
+  enc3: working 2560, self 1499, task 1061 -> count-matched n_max 1061
+  dec0: working 2560, self 1373, task 1187 -> count-matched n_max 1187
+  dec1: working 2560, self 1043, task 1517 -> count-matched n_max 1043
+  dec2: working 2560, self 1020, task 1540 -> count-matched n_max 1020
+  dec3: working 2560, self 1449, task 1111 -> count-matched n_max 1111
+  self found in 8s
+  next language = zh (phase 15 of the normal schedule)
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+start model: distant_old0_p14 = v4b_continual_s0 phase 14 (last trained on zh) | languages hi, zh, ar
+  distant_old0_p10 | next | shuffle | self@1.0  | seed 0 | 8934 neurons | loss 8.651 -> 1.563 | chrF 4.1 -> 46.1 | 140s | left in this call: 3 runs, about 7 min
+  enc0: working 2560, self 1241, task 1319 -> count-matched n_max 1241
+  enc1: working 2560, self 1136, task 1424 -> count-matched n_max 1136
+  enc2: working 2560, self 1218, task 1342 -> count-matched n_max 1218
+  enc3: working 2560, self 1499, task 1061 -> count-matched n_max 1061
+  dec0: working 2560, self 1373, task 1187 -> count-matched n_max 1187
+  dec1: working 2560, self 1043, task 1517 -> count-matched n_max 1043
+  dec2: working 2560, self 1020, task 1540 -> count-matched n_max 1020
+  dec3: working 2560, self 1449, task 1111 -> count-matched n_max 1111
+  self found in 8s
+  next language = ar (phase 15 of the normal schedule)
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  distant_old0_p6 | next | shuffle | self@0.5  | seed 0 | 4014 neurons | loss 7.588 -> 1.965 | chrF 3.2 -> 45.2 | 138s | left in this call: 1 runs, about 2 min
+  distant_old0_p6 | indonesian | shuffle | self@0.5  | seed 0 | 4014 neurons | loss 10.078 -> 1.228 | chrF 4.7 -> 49.1 | 157s | left in this call: 1 runs, about 3 min
+  distant_old0_p8 | next | shuffle | task@1.0  | seed 0 | 9075 neurons | loss 8.239 -> 2.339 | chrF 4.6 -> 45.2 | 142s | left in this call: 2 runs, about 5 min
+  distant_old0_p12 | next | none    | none      | seed 0 | 0 neurons | loss 5.998 -> 1.779 | chrF 7.1 -> 46.1 | 141s | left in this call: 4 runs, about 9 min
+  distant_old0_p4 | indonesian | shuffle | task@0.5  | seed 0 | 4376 neurons | loss 9.228 -> 1.255 | chrF 7.9 -> 47.4 | 137s | left in this call: 0 runs, about 0 min
+done
+
+===== Sun 09:20 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_A/distant_old0/p016 --model distant_old0_p16=v4b_continual_s0:16 --task indonesian --lr 1e-4 --steps 1500
+start model: distant_old0_p16 = v4b_continual_s0 phase 16 (last trained on hi) | languages hi, zh, ar
+  enc0: working 2560, self 1267, task 1293 -> count-matched n_max 1267
+  enc1: working 2560, self 1103, task 1457 -> count-matched n_max 1103
+  enc2: working 2560, self 1226, task 1334 -> count-matched n_max 1226
+  enc3: working 2560, self 1498, task 1062 -> count-matched n_max 1062
+  dec0: working 2560, self 1314, task 1246 -> count-matched n_max 1246
+  dec1: working 2560, self 1010, task 1550 -> count-matched n_max 1010
+  dec2: working 2560, self 1068, task 1492 -> count-matched n_max 1068
+  dec3: working 2560, self 1652, task 908 -> count-matched n_max 908
+  self found in 8s
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  distant_old0_p8 | next | shuffle | self@0.5  | seed 0 | 4538 neurons | loss 6.205 -> 2.236 | chrF 0.6 -> 22.3 | 113s | left in this call: 1 runs, about 2 min
+  distant_old0_p10 | next | shuffle | self@1.0  | seed 0 | 8934 neurons | loss 9.183 -> 2.518 | chrF 0.1 -> 20.4 | 118s | left in this call: 3 runs, about 6 min
+  distant_old0_p10 | indonesian | shuffle | task@1.0  | seed 0 | 8934 neurons | loss 11.646 -> 1.282 | chrF 2.2 -> 46.2 | 158s | left in this call: 2 runs, about 5 min
+  distant_old0_p6 | next | shuffle | task@0.5  | seed 0 | 4014 neurons | loss 3.804 -> 2.008 | chrF 8.8 -> 50.4 | 141s | left in this call: 0 runs, about 0 min
+done
+
+===== Sun 09:21 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_C/distant_old0/p016 --model distant_old0_p16=v4b_continual_s0:16 --task next --steps 1000 --next_lang hi
+start model: distant_old0_p16 = v4b_continual_s0 phase 16 (last trained on hi) | languages hi, zh, ar
+  distant_old0_p12 | indonesian | shuffle | self@1.0  | seed 0 | 8526 neurons | loss 11.738 -> 1.291 | chrF 3.5 -> 45.1 | 148s | left in this call: 3 runs, about 8 min
+  distant_old0_p12 | next | shuffle | self@1.0  | seed 0 | 8526 neurons | loss 7.871 -> 2.052 | chrF 2.0 -> 48.2 | 142s | left in this call: 3 runs, about 7 min
+  enc0: working 2560, self 1267, task 1293 -> count-matched n_max 1267
+  enc1: working 2560, self 1103, task 1457 -> count-matched n_max 1103
+  enc2: working 2560, self 1226, task 1334 -> count-matched n_max 1226
+  enc3: working 2560, self 1498, task 1062 -> count-matched n_max 1062
+  dec0: working 2560, self 1314, task 1246 -> count-matched n_max 1246
+  dec1: working 2560, self 1010, task 1550 -> count-matched n_max 1010
+  dec2: working 2560, self 1068, task 1492 -> count-matched n_max 1068
+  dec3: working 2560, self 1652, task 908 -> count-matched n_max 908
+  self found in 7s
+  next language = hi (phase 17 of the normal schedule)
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  distant_old0_p14 | indonesian | none    | none      | seed 0 | 0 neurons | loss 10.454 -> 1.214 | chrF 5.5 -> 48.1 | 136s | left in this call: 4 runs, about 9 min
+  distant_old0_p14 | next | none    | none      | seed 0 | 0 neurons | loss 2.084 -> 2.215 | chrF 25.7 -> 23.5 | 132s | left in this call: 4 runs, about 9 min
+  distant_old0_p10 | next | shuffle | task@1.0  | seed 0 | 8934 neurons | loss 9.039 -> 1.527 | chrF 1.8 -> 47.9 | 140s | left in this call: 2 runs, about 5 min
+  distant_old0_p8 | indonesian | shuffle | self@0.5  | seed 0 | 4538 neurons | loss 11.306 -> 1.255 | chrF 5.7 -> 46.9 | 159s | left in this call: 1 runs, about 3 min
+  distant_old0_p6 | next | shuffle | task@0.5  | seed 0 | 4014 neurons | loss 7.339 -> 1.962 | chrF 0.4 -> 44.7 | 139s | left in this call: 0 runs, about 0 min
+done
+
+===== Sun 09:22 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_B/distant_old0/p016 --model distant_old0_p16=v4b_continual_s0:16 --task next --steps 1000
+start model: distant_old0_p16 = v4b_continual_s0 phase 16 (last trained on hi) | languages hi, zh, ar
+  distant_old0_p14 | next | none    | none      | seed 0 | 0 neurons | loss 5.990 -> 2.154 | chrF 16.4 -> 47.9 | 143s | left in this call: 4 runs, about 10 min
+  enc0: working 2560, self 1267, task 1293 -> count-matched n_max 1267
+  enc1: working 2560, self 1103, task 1457 -> count-matched n_max 1103
+  enc2: working 2560, self 1226, task 1334 -> count-matched n_max 1226
+  enc3: working 2560, self 1498, task 1062 -> count-matched n_max 1062
+  dec0: working 2560, self 1314, task 1246 -> count-matched n_max 1246
+  dec1: working 2560, self 1010, task 1550 -> count-matched n_max 1010
+  dec2: working 2560, self 1068, task 1492 -> count-matched n_max 1068
+  dec3: working 2560, self 1652, task 908 -> count-matched n_max 908
+  self found in 8s
+  next language = zh (phase 17 of the normal schedule)
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  distant_old0_p8 | next | shuffle | self@0.5  | seed 0 | 4538 neurons | loss 7.938 -> 2.270 | chrF 4.1 -> 46.1 | 142s | left in this call: 1 runs, about 2 min
+  distant_old0_p12 | next | shuffle | self@1.0  | seed 0 | 8526 neurons | loss 8.554 -> 2.035 | chrF 0.3 -> 43.5 | 140s | left in this call: 3 runs, about 7 min
+  distant_old0_p6 | indonesian | shuffle | task@0.5  | seed 0 | 4014 neurons | loss 9.582 -> 1.215 | chrF 3.3 -> 49.0 | 155s | left in this call: 0 runs, about 0 min
+done
+
+===== Sun 09:22 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_A/distant_old0/p018 --model distant_old0_p18=v4b_continual_s0:18 --task indonesian --lr 1e-4 --steps 1500
+start model: distant_old0_p18 = v4b_continual_s0 phase 18 (last trained on ar) | languages hi, zh, ar
+  distant_old0_p8 | next | shuffle | task@0.5  | seed 0 | 4538 neurons | loss 6.347 -> 2.236 | chrF 0.7 -> 22.9 | 133s | left in this call: 0 runs, about 0 min
+done
+
+===== Sun 09:23 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_C/distant_old0/p018 --model distant_old0_p18=v4b_continual_s0:18 --task next --steps 1000 --next_lang ar
+  enc0: working 2560, self 1273, task 1287 -> count-matched n_max 1273
+  enc1: working 2560, self 1193, task 1367 -> count-matched n_max 1193
+  enc2: working 2560, self 1295, task 1265 -> count-matched n_max 1265
+  enc3: working 2560, self 1581, task 979 -> count-matched n_max 979
+  dec0: working 2560, self 1410, task 1150 -> count-matched n_max 1150
+  dec1: working 2560, self 1376, task 1184 -> count-matched n_max 1184
+  dec2: working 2560, self 1439, task 1121 -> count-matched n_max 1121
+  dec3: working 2560, self 2086, task 474 -> count-matched n_max 474
+  self found in 8s
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+start model: distant_old0_p18 = v4b_continual_s0 phase 18 (last trained on ar) | languages hi, zh, ar
+  enc0: working 2560, self 1273, task 1287 -> count-matched n_max 1273
+  enc1: working 2560, self 1193, task 1367 -> count-matched n_max 1193
+  enc2: working 2560, self 1295, task 1265 -> count-matched n_max 1265
+  enc3: working 2560, self 1581, task 979 -> count-matched n_max 979
+  dec0: working 2560, self 1410, task 1150 -> count-matched n_max 1150
+  dec1: working 2560, self 1376, task 1184 -> count-matched n_max 1184
+  dec2: working 2560, self 1439, task 1121 -> count-matched n_max 1121
+  dec3: working 2560, self 2086, task 474 -> count-matched n_max 474
+  self found in 8s
+  next language = ar (phase 19 of the normal schedule)
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  distant_old0_p10 | next | shuffle | task@1.0  | seed 0 | 8934 neurons | loss 8.913 -> 2.468 | chrF 0.0 -> 20.6 | 137s | left in this call: 2 runs, about 4 min
+  distant_old0_p16 | indonesian | none    | none      | seed 0 | 0 neurons | loss 9.266 -> 1.207 | chrF 4.4 -> 49.9 | 159s | left in this call: 4 runs, about 11 min
+  distant_old0_p14 | next | shuffle | self@1.0  | seed 0 | 9017 neurons | loss 8.946 -> 2.297 | chrF 0.2 -> 21.5 | 113s | left in this call: 3 runs, about 6 min
+  distant_old0_p12 | next | shuffle | task@1.0  | seed 0 | 8526 neurons | loss 7.769 -> 2.047 | chrF 6.1 -> 49.4 | 140s | left in this call: 2 runs, about 4 min
+  distant_old0_p10 | indonesian | shuffle | self@0.5  | seed 0 | 4466 neurons | loss 11.225 -> 1.251 | chrF 5.2 -> 47.6 | 159s | left in this call: 1 runs, about 3 min
+  distant_old0_p16 | next | none    | none      | seed 0 | 0 neurons | loss 1.255 -> 1.344 | chrF 51.1 -> 48.6 | 140s | left in this call: 4 runs, about 9 min
+  distant_old0_p12 | indonesian | shuffle | task@1.0  | seed 0 | 8526 neurons | loss 11.991 -> 1.253 | chrF 4.6 -> 47.7 | 150s | left in this call: 2 runs, about 5 min
+  distant_old0_p10 | next | shuffle | self@0.5  | seed 0 | 4466 neurons | loss 6.444 -> 1.428 | chrF 4.2 -> 48.1 | 139s | left in this call: 1 runs, about 2 min
+  distant_old0_p8 | indonesian | shuffle | task@0.5  | seed 0 | 4538 neurons | loss 10.978 -> 1.245 | chrF 2.9 -> 47.9 | 140s | left in this call: 0 runs, about 0 min
+done
+  distant_old0_p8 | next | shuffle | task@0.5  | seed 0 | 4538 neurons | loss 7.819 -> 2.261 | chrF 1.5 -> 46.6 | 117s | left in this call: 0 runs, about 0 min
+done
+
+===== Sun 09:24 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_B/distant_old0/p018 --model distant_old0_p18=v4b_continual_s0:18 --task next --steps 1000
+  distant_old0_p14 | indonesian | shuffle | self@1.0  | seed 0 | 9017 neurons | loss 12.214 -> 1.334 | chrF 1.5 -> 42.8 | 156s | left in this call: 3 runs, about 7 min
+start model: distant_old0_p18 = v4b_continual_s0 phase 18 (last trained on ar) | languages hi, zh, ar
+
+===== Sun 09:24 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_A/distant_old0/p020 --model distant_old0_p20=v4b_continual_s0:20 --task indonesian --lr 1e-4 --steps 1500
+  distant_old0_p16 | next | none    | none      | seed 0 | 0 neurons | loss 6.256 -> 2.333 | chrF 2.8 -> 22.6 | 127s | left in this call: 4 runs, about 8 min
+start model: distant_old0_p20 = v4b_continual_s0 phase 20 (last trained on zh) | languages hi, zh, ar
+  enc0: working 2560, self 1273, task 1287 -> count-matched n_max 1273
+  enc1: working 2560, self 1193, task 1367 -> count-matched n_max 1193
+  enc2: working 2560, self 1295, task 1265 -> count-matched n_max 1265
+  enc3: working 2560, self 1581, task 979 -> count-matched n_max 979
+  dec0: working 2560, self 1410, task 1150 -> count-matched n_max 1150
+  dec1: working 2560, self 1376, task 1184 -> count-matched n_max 1184
+  dec2: working 2560, self 1439, task 1121 -> count-matched n_max 1121
+  dec3: working 2560, self 2086, task 474 -> count-matched n_max 474
+  self found in 7s
+  distant_old0_p14 | next | shuffle | self@1.0  | seed 0 | 9017 neurons | loss 8.854 -> 2.332 | chrF 0.5 -> 44.3 | 142s | left in this call: 3 runs, about 7 min
+  next language = hi (phase 19 of the normal schedule)
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  enc0: working 2560, self 1201, task 1359 -> count-matched n_max 1201
+  enc1: working 2560, self 1116, task 1444 -> count-matched n_max 1116
+  enc2: working 2560, self 1151, task 1409 -> count-matched n_max 1151
+  enc3: working 2560, self 1464, task 1096 -> count-matched n_max 1096
+  dec0: working 2560, self 1410, task 1150 -> count-matched n_max 1150
+  dec1: working 2560, self 1033, task 1527 -> count-matched n_max 1033
+  dec2: working 2560, self 1044, task 1516 -> count-matched n_max 1044
+  dec3: working 2560, self 1409, task 1151 -> count-matched n_max 1151
+  self found in 8s
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  distant_old0_p12 | next | shuffle | task@1.0  | seed 0 | 8526 neurons | loss 8.415 -> 1.982 | chrF 2.5 -> 45.7 | 140s | left in this call: 2 runs, about 5 min
+  distant_old0_p18 | indonesian | none    | none      | seed 0 | 0 neurons | loss 10.359 -> 1.189 | chrF 5.3 -> 50.2 | 140s | left in this call: 4 runs, about 9 min
+  distant_old0_p10 | next | shuffle | self@0.5  | seed 0 | 4466 neurons | loss 8.390 -> 2.414 | chrF 0.1 -> 21.3 | 137s | left in this call: 1 runs, about 2 min
+  distant_old0_p18 | next | none    | none      | seed 0 | 0 neurons | loss 1.821 -> 1.953 | chrF 53.0 -> 50.6 | 136s | left in this call: 4 runs, about 9 min
+  distant_old0_p16 | indonesian | shuffle | self@1.0  | seed 0 | 8890 neurons | loss 11.859 -> 1.331 | chrF 4.1 -> 44.9 | 157s | left in this call: 3 runs, about 8 min
+  distant_old0_p14 | next | shuffle | task@1.0  | seed 0 | 9017 neurons | loss 8.687 -> 2.265 | chrF 0.1 -> 22.3 | 133s | left in this call: 2 runs, about 4 min
+  distant_old0_p12 | next | shuffle | self@0.5  | seed 0 | 4261 neurons | loss 5.956 -> 1.986 | chrF 7.4 -> 49.3 | 141s | left in this call: 1 runs, about 2 min
+  distant_old0_p16 | next | shuffle | self@1.0  | seed 0 | 8890 neurons | loss 8.032 -> 1.542 | chrF 2.0 -> 45.9 | 140s | left in this call: 3 runs, about 7 min
+  distant_old0_p16 | next | shuffle | self@1.0  | seed 0 | 8890 neurons | loss 8.831 -> 2.489 | chrF 0.0 -> 20.2 | 125s | left in this call: 3 runs, about 6 min
+  distant_old0_p10 | indonesian | shuffle | task@0.5  | seed 0 | 4466 neurons | loss 10.518 -> 1.238 | chrF 7.0 -> 48.5 | 158s | left in this call: 0 runs, about 0 min
+done
+  distant_old0_p10 | next | shuffle | task@0.5  | seed 0 | 4466 neurons | loss 4.654 -> 1.414 | chrF 9.8 -> 49.0 | 141s | left in this call: 0 runs, about 0 min
+done
+  distant_old0_p12 | indonesian | shuffle | self@0.5  | seed 0 | 4261 neurons | loss 11.037 -> 1.228 | chrF 4.3 -> 48.4 | 158s | left in this call: 1 runs, about 3 min
+
+===== Sun 09:26 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_C/distant_old0/p020 --model distant_old0_p20=v4b_continual_s0:20 --task next --steps 1000 --next_lang zh
+
+===== Sun 09:26 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_B/distant_old0/p020 --model distant_old0_p20=v4b_continual_s0:20 --task next --steps 1000
+start model: distant_old0_p20 = v4b_continual_s0 phase 20 (last trained on zh) | languages hi, zh, ar
+start model: distant_old0_p20 = v4b_continual_s0 phase 20 (last trained on zh) | languages hi, zh, ar
+  enc0: working 2560, self 1201, task 1359 -> count-matched n_max 1201
+  enc1: working 2560, self 1116, task 1444 -> count-matched n_max 1116
+  enc2: working 2560, self 1151, task 1409 -> count-matched n_max 1151
+  enc3: working 2560, self 1464, task 1096 -> count-matched n_max 1096
+  dec0: working 2560, self 1410, task 1150 -> count-matched n_max 1150
+  dec1: working 2560, self 1033, task 1527 -> count-matched n_max 1033
+  dec2: working 2560, self 1044, task 1516 -> count-matched n_max 1044
+  dec3: working 2560, self 1409, task 1151 -> count-matched n_max 1151
+  self found in 8s
+  enc0: working 2560, self 1201, task 1359 -> count-matched n_max 1201
+  enc1: working 2560, self 1116, task 1444 -> count-matched n_max 1116
+  enc2: working 2560, self 1151, task 1409 -> count-matched n_max 1151
+  enc3: working 2560, self 1464, task 1096 -> count-matched n_max 1096
+  dec0: working 2560, self 1410, task 1150 -> count-matched n_max 1150
+  dec1: working 2560, self 1033, task 1527 -> count-matched n_max 1033
+  dec2: working 2560, self 1044, task 1516 -> count-matched n_max 1044
+  dec3: working 2560, self 1409, task 1151 -> count-matched n_max 1151
+  self found in 8s
+  next language = ar (phase 21 of the normal schedule)
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  next language = zh (phase 21 of the normal schedule)
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  distant_old0_p14 | next | shuffle | task@1.0  | seed 0 | 9017 neurons | loss 8.525 -> 2.305 | chrF 0.3 -> 46.5 | 141s | left in this call: 2 runs, about 5 min
+  distant_old0_p18 | next | none    | none      | seed 0 | 0 neurons | loss 5.732 -> 1.712 | chrF 9.9 -> 46.4 | 139s | left in this call: 4 runs, about 9 min
+  distant_old0_p14 | indonesian | shuffle | task@1.0  | seed 0 | 9017 neurons | loss 14.589 -> 1.279 | chrF 3.1 -> 47.0 | 157s | left in this call: 2 runs, about 5 min
+  distant_old0_p12 | next | shuffle | self@0.5  | seed 0 | 4261 neurons | loss 7.863 -> 1.883 | chrF 1.8 -> 45.2 | 140s | left in this call: 1 runs, about 2 min
+  distant_old0_p20 | indonesian | none    | none      | seed 0 | 0 neurons | loss 10.670 -> 1.211 | chrF 5.2 -> 48.7 | 159s | left in this call: 4 runs, about 11 min
+  distant_old0_p10 | next | shuffle | task@0.5  | seed 0 | 4466 neurons | loss 8.037 -> 2.402 | chrF 0.0 -> 20.4 | 139s | left in this call: 0 runs, about 0 min
+done
+  distant_old0_p18 | next | shuffle | self@1.0  | seed 0 | 8639 neurons | loss 8.606 -> 2.055 | chrF 1.9 -> 48.0 | 137s | left in this call: 3 runs, about 7 min
+
+===== Sun 09:27 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_A/distant_old0/p022 --model distant_old0_p22=v4b_continual_s0:22 --task indonesian --lr 1e-4 --steps 1500
+start model: distant_old0_p22 = v4b_continual_s0 phase 22 (last trained on hi) | languages hi, zh, ar
+  distant_old0_p18 | indonesian | shuffle | self@1.0  | seed 0 | 8639 neurons | loss 12.531 -> 1.314 | chrF 2.3 -> 43.6 | 160s | left in this call: 3 runs, about 8 min
+  enc0: working 2560, self 1210, task 1350 -> count-matched n_max 1210
+  enc1: working 2560, self 1041, task 1519 -> count-matched n_max 1041
+  enc2: working 2560, self 1163, task 1397 -> count-matched n_max 1163
+  enc3: working 2560, self 1446, task 1114 -> count-matched n_max 1114
+  dec0: working 2560, self 1304, task 1256 -> count-matched n_max 1256
+  dec1: working 2560, self 1043, task 1517 -> count-matched n_max 1043
+  dec2: working 2560, self 1033, task 1527 -> count-matched n_max 1033
+  dec3: working 2560, self 1620, task 940 -> count-matched n_max 940
+  self found in 8s
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  distant_old0_p14 | next | shuffle | self@0.5  | seed 0 | 4509 neurons | loss 6.847 -> 2.242 | chrF 0.2 -> 23.4 | 133s | left in this call: 1 runs, about 2 min
+  distant_old0_p16 | indonesian | shuffle | task@1.0  | seed 0 | 8890 neurons | loss 12.789 -> 1.291 | chrF 2.5 -> 46.0 | 157s | left in this call: 2 runs, about 5 min
+  distant_old0_p12 | next | shuffle | task@0.5  | seed 0 | 4261 neurons | loss 5.873 -> 1.986 | chrF 2.5 -> 49.6 | 141s | left in this call: 0 runs, about 0 min
+done
+  distant_old0_p16 | next | shuffle | task@1.0  | seed 0 | 8890 neurons | loss 9.147 -> 1.513 | chrF 1.7 -> 48.7 | 139s | left in this call: 2 runs, about 5 min
+
+===== Sun 09:28 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_C/distant_old0/p022 --model distant_old0_p22=v4b_continual_s0:22 --task next --steps 1000 --next_lang hi
+start model: distant_old0_p22 = v4b_continual_s0 phase 22 (last trained on hi) | languages hi, zh, ar
+  distant_old0_p16 | next | shuffle | task@1.0  | seed 0 | 8890 neurons | loss 9.056 -> 2.444 | chrF 0.3 -> 21.0 | 135s | left in this call: 2 runs, about 4 min
+  enc0: working 2560, self 1210, task 1350 -> count-matched n_max 1210
+  enc1: working 2560, self 1041, task 1519 -> count-matched n_max 1041
+  enc2: working 2560, self 1163, task 1397 -> count-matched n_max 1163
+  enc3: working 2560, self 1446, task 1114 -> count-matched n_max 1114
+  dec0: working 2560, self 1304, task 1256 -> count-matched n_max 1256
+  dec1: working 2560, self 1043, task 1517 -> count-matched n_max 1043
+  dec2: working 2560, self 1033, task 1527 -> count-matched n_max 1033
+  dec3: working 2560, self 1620, task 940 -> count-matched n_max 940
+  self found in 8s
+  next language = hi (phase 23 of the normal schedule)
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  distant_old0_p14 | next | shuffle | self@0.5  | seed 0 | 4509 neurons | loss 8.014 -> 2.218 | chrF 0.1 -> 46.7 | 121s | left in this call: 1 runs, about 2 min
+  distant_old0_p20 | next | none    | none      | seed 0 | 0 neurons | loss 2.079 -> 2.224 | chrF 26.5 -> 23.4 | 133s | left in this call: 4 runs, about 9 min
+  distant_old0_p12 | next | shuffle | task@0.5  | seed 0 | 4261 neurons | loss 7.603 -> 1.870 | chrF 0.2 -> 45.6 | 120s | left in this call: 0 runs, about 0 min
+done
+  distant_old0_p18 | next | shuffle | self@1.0  | seed 0 | 8639 neurons | loss 8.634 -> 1.999 | chrF 1.2 -> 42.9 | 137s | left in this call: 3 runs, about 7 min
+  distant_old0_p20 | next | none    | none      | seed 0 | 0 neurons | loss 5.999 -> 2.132 | chrF 16.8 -> 48.4 | 139s | left in this call: 4 runs, about 9 min
+
+===== Sun 09:29 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_B/distant_old0/p022 --model distant_old0_p22=v4b_continual_s0:22 --task next --steps 1000
+  distant_old0_p12 | indonesian | shuffle | task@0.5  | seed 0 | 4261 neurons | loss 11.061 -> 1.214 | chrF 5.1 -> 49.3 | 158s | left in this call: 0 runs, about 0 min
+done
+start model: distant_old0_p22 = v4b_continual_s0 phase 22 (last trained on hi) | languages hi, zh, ar
+
+===== Sun 09:29 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_A/distant_old0/p024 --model distant_old0_p24=v4b_continual_s0:24 --task indonesian --lr 1e-4 --steps 1500
+start model: distant_old0_p24 = v4b_continual_s0 phase 24 (last trained on ar) | languages hi, zh, ar
+  enc0: working 2560, self 1210, task 1350 -> count-matched n_max 1210
+  enc1: working 2560, self 1041, task 1519 -> count-matched n_max 1041
+  enc2: working 2560, self 1163, task 1397 -> count-matched n_max 1163
+  enc3: working 2560, self 1446, task 1114 -> count-matched n_max 1114
+  dec0: working 2560, self 1304, task 1256 -> count-matched n_max 1256
+  dec1: working 2560, self 1043, task 1517 -> count-matched n_max 1043
+  dec2: working 2560, self 1033, task 1527 -> count-matched n_max 1033
+  dec3: working 2560, self 1620, task 940 -> count-matched n_max 940
+  self found in 8s
+  next language = zh (phase 23 of the normal schedule)
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  enc0: working 2560, self 1211, task 1349 -> count-matched n_max 1211
+  enc1: working 2560, self 1206, task 1354 -> count-matched n_max 1206
+  enc2: working 2560, self 1267, task 1293 -> count-matched n_max 1267
+  enc3: working 2560, self 1538, task 1022 -> count-matched n_max 1022
+  dec0: working 2560, self 1463, task 1097 -> count-matched n_max 1097
+  dec1: working 2560, self 1322, task 1238 -> count-matched n_max 1238
+  dec2: working 2560, self 1429, task 1131 -> count-matched n_max 1131
+  dec3: working 2560, self 2055, task 505 -> count-matched n_max 505
+  self found in 8s
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  distant_old0_p14 | indonesian | shuffle | self@0.5  | seed 0 | 4509 neurons | loss 12.344 -> 1.247 | chrF 3.4 -> 46.7 | 156s | left in this call: 1 runs, about 3 min
+  distant_old0_p18 | next | shuffle | task@1.0  | seed 0 | 8639 neurons | loss 7.286 -> 2.037 | chrF 8.2 -> 48.9 | 137s | left in this call: 2 runs, about 5 min
+  distant_old0_p20 | indonesian | shuffle | self@1.0  | seed 0 | 8942 neurons | loss 13.276 -> 1.329 | chrF 4.9 -> 43.0 | 157s | left in this call: 3 runs, about 8 min
+  distant_old0_p14 | next | shuffle | task@0.5  | seed 0 | 4509 neurons | loss 6.978 -> 2.221 | chrF 0.6 -> 22.8 | 133s | left in this call: 0 runs, about 0 min
+done
+
+===== Sun 09:30 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_C/distant_old0/p024 --model distant_old0_p24=v4b_continual_s0:24 --task next --steps 1000 --next_lang ar
+start model: distant_old0_p24 = v4b_continual_s0 phase 24 (last trained on ar) | languages hi, zh, ar
+  distant_old0_p18 | indonesian | shuffle | task@1.0  | seed 0 | 8639 neurons | loss 10.840 -> 1.261 | chrF 4.9 -> 48.5 | 160s | left in this call: 2 runs, about 5 min
+  enc0: working 2560, self 1211, task 1349 -> count-matched n_max 1211
+  enc1: working 2560, self 1206, task 1354 -> count-matched n_max 1206
+  enc2: working 2560, self 1267, task 1293 -> count-matched n_max 1267
+  enc3: working 2560, self 1538, task 1022 -> count-matched n_max 1022
+  dec0: working 2560, self 1463, task 1097 -> count-matched n_max 1097
+  dec1: working 2560, self 1322, task 1238 -> count-matched n_max 1238
+  dec2: working 2560, self 1429, task 1131 -> count-matched n_max 1131
+  dec3: working 2560, self 2055, task 505 -> count-matched n_max 505
+  self found in 8s
+  next language = ar (phase 25 of the normal schedule)
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  distant_old0_p16 | next | shuffle | self@0.5  | seed 0 | 4446 neurons | loss 6.720 -> 1.407 | chrF 5.5 -> 47.3 | 121s | left in this call: 1 runs, about 2 min
+  distant_old0_p22 | indonesian | none    | none      | seed 0 | 0 neurons | loss 9.951 -> 1.201 | chrF 4.5 -> 50.3 | 162s | left in this call: 4 runs, about 11 min
+  distant_old0_p22 | next | none    | none      | seed 0 | 0 neurons | loss 1.246 -> 1.330 | chrF 50.8 -> 48.5 | 119s | left in this call: 4 runs, about 8 min
+  distant_old0_p16 | next | shuffle | self@0.5  | seed 0 | 4446 neurons | loss 8.506 -> 2.381 | chrF 0.1 -> 21.7 | 135s | left in this call: 1 runs, about 2 min
+  distant_old0_p16 | indonesian | shuffle | self@0.5  | seed 0 | 4446 neurons | loss 12.117 -> 1.259 | chrF 5.2 -> 47.6 | 156s | left in this call: 1 runs, about 3 min
+  distant_old0_p14 | next | shuffle | task@0.5  | seed 0 | 4509 neurons | loss 8.361 -> 2.205 | chrF 3.6 -> 47.1 | 143s | left in this call: 0 runs, about 0 min
+done
+
+===== Sun 09:31 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_B/distant_old0/p024 --model distant_old0_p24=v4b_continual_s0:24 --task next --steps 1000
+  distant_old0_p20 | next | shuffle | self@1.0  | seed 0 | 8942 neurons | loss 8.699 -> 2.293 | chrF 0.7 -> 21.2 | 134s | left in this call: 3 runs, about 7 min
+start model: distant_old0_p24 = v4b_continual_s0 phase 24 (last trained on ar) | languages hi, zh, ar
+  enc0: working 2560, self 1211, task 1349 -> count-matched n_max 1211
+  enc1: working 2560, self 1206, task 1354 -> count-matched n_max 1206
+  enc2: working 2560, self 1267, task 1293 -> count-matched n_max 1267
+  enc3: working 2560, self 1538, task 1022 -> count-matched n_max 1022
+  dec0: working 2560, self 1463, task 1097 -> count-matched n_max 1097
+  dec1: working 2560, self 1322, task 1238 -> count-matched n_max 1238
+  dec2: working 2560, self 1429, task 1131 -> count-matched n_max 1131
+  dec3: working 2560, self 2055, task 505 -> count-matched n_max 505
+  self found in 8s
+  distant_old0_p18 | next | shuffle | task@1.0  | seed 0 | 8639 neurons | loss 8.031 -> 1.929 | chrF 0.8 -> 45.5 | 137s | left in this call: 2 runs, about 5 min
+  next language = hi (phase 25 of the normal schedule)
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  distant_old0_p20 | next | shuffle | self@1.0  | seed 0 | 8942 neurons | loss 8.742 -> 2.331 | chrF 0.1 -> 44.7 | 139s | left in this call: 3 runs, about 7 min
+  distant_old0_p22 | next | none    | none      | seed 0 | 0 neurons | loss 6.071 -> 2.321 | chrF 2.8 -> 22.9 | 138s | left in this call: 4 runs, about 9 min
+  distant_old0_p18 | next | shuffle | self@0.5  | seed 0 | 4318 neurons | loss 6.256 -> 1.978 | chrF 3.3 -> 50.3 | 116s | left in this call: 1 runs, about 2 min
+  distant_old0_p14 | indonesian | shuffle | task@0.5  | seed 0 | 4509 neurons | loss 12.113 -> 1.239 | chrF 3.8 -> 47.8 | 157s | left in this call: 0 runs, about 0 min
+done
+
+===== Sun 09:32 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_A/distant_old0/p026 --model distant_old0_p26=v4b_continual_s0:26 --task indonesian --lr 1e-4 --steps 1500
+  distant_old0_p24 | indonesian | none    | none      | seed 0 | 0 neurons | loss 10.347 -> 1.186 | chrF 5.1 -> 50.9 | 159s | left in this call: 4 runs, about 11 min
+start model: distant_old0_p26 = v4b_continual_s0 phase 26 (last trained on zh) | languages hi, zh, ar
+  enc0: working 2560, self 1261, task 1299 -> count-matched n_max 1261
+  enc1: working 2560, self 1108, task 1452 -> count-matched n_max 1108
+  enc2: working 2560, self 1117, task 1443 -> count-matched n_max 1117
+  enc3: working 2560, self 1355, task 1205 -> count-matched n_max 1205
+  dec0: working 2560, self 1377, task 1183 -> count-matched n_max 1183
+  dec1: working 2560, self 1015, task 1545 -> count-matched n_max 1015
+  dec2: working 2560, self 1000, task 1560 -> count-matched n_max 1000
+  dec3: working 2560, self 1346, task 1214 -> count-matched n_max 1214
+  self found in 7s
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  distant_old0_p20 | indonesian | shuffle | task@1.0  | seed 0 | 8942 neurons | loss 14.050 -> 1.280 | chrF 3.9 -> 45.7 | 157s | left in this call: 2 runs, about 5 min
+  distant_old0_p24 | next | none    | none      | seed 0 | 0 neurons | loss 1.816 -> 1.944 | chrF 53.8 -> 51.1 | 137s | left in this call: 4 runs, about 9 min
+  distant_old0_p16 | next | shuffle | task@0.5  | seed 0 | 4446 neurons | loss 6.529 -> 1.397 | chrF 6.7 -> 48.2 | 140s | left in this call: 0 runs, about 0 min
+done
+  distant_old0_p22 | indonesian | shuffle | self@1.0  | seed 0 | 8800 neurons | loss 12.384 -> 1.324 | chrF 6.2 -> 43.7 | 142s | left in this call: 3 runs, about 8 min
+
+===== Sun 09:33 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_C/distant_old0/p026 --model distant_old0_p26=v4b_continual_s0:26 --task next --steps 1000 --next_lang zh
+start model: distant_old0_p26 = v4b_continual_s0 phase 26 (last trained on zh) | languages hi, zh, ar
+  distant_old0_p22 | next | shuffle | self@1.0  | seed 0 | 8800 neurons | loss 8.832 -> 1.538 | chrF 4.4 -> 47.0 | 140s | left in this call: 3 runs, about 6 min
+  distant_old0_p18 | indonesian | shuffle | self@0.5  | seed 0 | 4318 neurons | loss 11.895 -> 1.228 | chrF 3.7 -> 48.8 | 161s | left in this call: 1 runs, about 3 min
+  enc0: working 2560, self 1261, task 1299 -> count-matched n_max 1261
+  enc1: working 2560, self 1108, task 1452 -> count-matched n_max 1108
+  enc2: working 2560, self 1117, task 1443 -> count-matched n_max 1117
+  enc3: working 2560, self 1355, task 1205 -> count-matched n_max 1205
+  dec0: working 2560, self 1377, task 1183 -> count-matched n_max 1183
+  dec1: working 2560, self 1015, task 1545 -> count-matched n_max 1015
+  dec2: working 2560, self 1000, task 1560 -> count-matched n_max 1000
+  dec3: working 2560, self 1346, task 1214 -> count-matched n_max 1214
+  self found in 8s
+  next language = zh (phase 27 of the normal schedule)
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  distant_old0_p16 | next | shuffle | task@0.5  | seed 0 | 4446 neurons | loss 8.179 -> 2.369 | chrF 0.4 -> 21.5 | 135s | left in this call: 0 runs, about 0 min
+done
+  distant_old0_p16 | indonesian | shuffle | task@0.5  | seed 0 | 4446 neurons | loss 11.360 -> 1.244 | chrF 4.7 -> 49.2 | 140s | left in this call: 0 runs, about 0 min
+done
+
+===== Sun 09:33 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_B/distant_old0/p026 --model distant_old0_p26=v4b_continual_s0:26 --task next --steps 1000
+start model: distant_old0_p26 = v4b_continual_s0 phase 26 (last trained on zh) | languages hi, zh, ar
+
+===== Sun 09:33 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_A/distant_old0/p028 --model distant_old0_p28=v4b_continual_s0:28 --task indonesian --lr 1e-4 --steps 1500
+start model: distant_old0_p28 = v4b_continual_s0 phase 28 (last trained on hi) | languages hi, zh, ar
+  distant_old0_p18 | next | shuffle | self@0.5  | seed 0 | 4318 neurons | loss 7.783 -> 1.822 | chrF 0.6 -> 45.4 | 124s | left in this call: 1 runs, about 2 min
+  enc0: working 2560, self 1261, task 1299 -> count-matched n_max 1261
+  enc1: working 2560, self 1108, task 1452 -> count-matched n_max 1108
+  enc2: working 2560, self 1117, task 1443 -> count-matched n_max 1117
+  enc3: working 2560, self 1355, task 1205 -> count-matched n_max 1205
+  dec0: working 2560, self 1377, task 1183 -> count-matched n_max 1183
+  dec1: working 2560, self 1015, task 1545 -> count-matched n_max 1015
+  dec2: working 2560, self 1000, task 1560 -> count-matched n_max 1000
+  dec3: working 2560, self 1346, task 1214 -> count-matched n_max 1214
+  self found in 8s
+  next language = ar (phase 27 of the normal schedule)
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  distant_old0_p20 | next | shuffle | task@1.0  | seed 0 | 8942 neurons | loss 8.511 -> 2.268 | chrF 0.3 -> 21.9 | 135s | left in this call: 2 runs, about 4 min
+  enc0: working 2560, self 1253, task 1307 -> count-matched n_max 1253
+  enc1: working 2560, self 1096, task 1464 -> count-matched n_max 1096
+  enc2: working 2560, self 1073, task 1487 -> count-matched n_max 1073
+  enc3: working 2560, self 1365, task 1195 -> count-matched n_max 1195
+  dec0: working 2560, self 1304, task 1256 -> count-matched n_max 1256
+  dec1: working 2560, self 1022, task 1538 -> count-matched n_max 1022
+  dec2: working 2560, self 995, task 1565 -> count-matched n_max 995
+  dec3: working 2560, self 1609, task 951 -> count-matched n_max 951
+  self found in 8s
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  distant_old0_p20 | next | shuffle | task@1.0  | seed 0 | 8942 neurons | loss 8.771 -> 2.283 | chrF 4.7 -> 45.6 | 139s | left in this call: 2 runs, about 5 min
+  distant_old0_p24 | next | none    | none      | seed 0 | 0 neurons | loss 5.602 -> 1.663 | chrF 11.2 -> 46.7 | 145s | left in this call: 4 runs, about 10 min
+  distant_old0_p22 | next | shuffle | self@1.0  | seed 0 | 8800 neurons | loss 9.391 -> 2.476 | chrF 0.4 -> 20.0 | 136s | left in this call: 3 runs, about 7 min
+  distant_old0_p18 | next | shuffle | task@0.5  | seed 0 | 4318 neurons | loss 5.817 -> 1.974 | chrF 10.1 -> 49.4 | 137s | left in this call: 0 runs, about 0 min
+done
+
+===== Sun 09:34 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_C/distant_old0/p028 --model distant_old0_p28=v4b_continual_s0:28 --task next --steps 1000 --next_lang hi
+start model: distant_old0_p28 = v4b_continual_s0 phase 28 (last trained on hi) | languages hi, zh, ar
+  enc0: working 2560, self 1253, task 1307 -> count-matched n_max 1253
+  enc1: working 2560, self 1096, task 1464 -> count-matched n_max 1096
+  enc2: working 2560, self 1073, task 1487 -> count-matched n_max 1073
+  enc3: working 2560, self 1365, task 1195 -> count-matched n_max 1195
+  dec0: working 2560, self 1304, task 1256 -> count-matched n_max 1256
+  dec1: working 2560, self 1022, task 1538 -> count-matched n_max 1022
+  dec2: working 2560, self 995, task 1565 -> count-matched n_max 995
+  dec3: working 2560, self 1609, task 951 -> count-matched n_max 951
+  self found in 7s
+  next language = hi (phase 29 of the normal schedule)
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  distant_old0_p24 | indonesian | shuffle | self@1.0  | seed 0 | 8677 neurons | loss 13.886 -> 1.304 | chrF 4.7 -> 44.7 | 139s | left in this call: 3 runs, about 7 min
+  distant_old0_p26 | indonesian | none    | none      | seed 0 | 0 neurons | loss 10.902 -> 1.213 | chrF 5.0 -> 48.6 | 138s | left in this call: 4 runs, about 9 min
+  distant_old0_p24 | next | shuffle | self@1.0  | seed 0 | 8677 neurons | loss 7.995 -> 2.048 | chrF 2.0 -> 48.7 | 116s | left in this call: 3 runs, about 6 min
+  distant_old0_p20 | indonesian | shuffle | self@0.5  | seed 0 | 4471 neurons | loss 12.837 -> 1.253 | chrF 3.9 -> 46.2 | 157s | left in this call: 1 runs, about 3 min
+  distant_old0_p26 | next | none    | none      | seed 0 | 0 neurons | loss 2.071 -> 2.223 | chrF 26.1 -> 24.1 | 134s | left in this call: 4 runs, about 9 min
+  distant_old0_p22 | next | shuffle | task@1.0  | seed 0 | 8800 neurons | loss 8.670 -> 1.501 | chrF 4.3 -> 48.4 | 140s | left in this call: 2 runs, about 4 min
+  distant_old0_p22 | indonesian | shuffle | task@1.0  | seed 0 | 8800 neurons | loss 13.249 -> 1.279 | chrF 3.9 -> 47.4 | 162s | left in this call: 2 runs, about 5 min
+  distant_old0_p18 | next | shuffle | task@0.5  | seed 0 | 4318 neurons | loss 7.375 -> 1.807 | chrF 6.2 -> 45.9 | 131s | left in this call: 0 runs, about 0 min
+done
+
+===== Sun 09:36 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_B/distant_old0/p028 --model distant_old0_p28=v4b_continual_s0:28 --task next --steps 1000
+  distant_old0_p20 | next | shuffle | self@0.5  | seed 0 | 4471 neurons | loss 7.277 -> 2.235 | chrF 0.3 -> 23.2 | 133s | left in this call: 1 runs, about 2 min
+start model: distant_old0_p28 = v4b_continual_s0 phase 28 (last trained on hi) | languages hi, zh, ar
+  distant_old0_p26 | next | none    | none      | seed 0 | 0 neurons | loss 5.865 -> 2.111 | chrF 17.4 -> 48.1 | 134s | left in this call: 4 runs, about 9 min
+  distant_old0_p18 | indonesian | shuffle | task@0.5  | seed 0 | 4318 neurons | loss 12.241 -> 1.219 | chrF 4.0 -> 50.0 | 160s | left in this call: 0 runs, about 0 min
+done
+
+===== Sun 09:36 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_A/distant_old0/p030 --model distant_old0_p30=v4b_continual_s0:30 --task indonesian --lr 1e-4 --steps 1500
+  enc0: working 2560, self 1253, task 1307 -> count-matched n_max 1253
+  enc1: working 2560, self 1096, task 1464 -> count-matched n_max 1096
+  enc2: working 2560, self 1073, task 1487 -> count-matched n_max 1073
+  enc3: working 2560, self 1365, task 1195 -> count-matched n_max 1195
+  dec0: working 2560, self 1304, task 1256 -> count-matched n_max 1256
+  dec1: working 2560, self 1022, task 1538 -> count-matched n_max 1022
+  dec2: working 2560, self 995, task 1565 -> count-matched n_max 995
+  dec3: working 2560, self 1609, task 951 -> count-matched n_max 951
+  self found in 7s
+  next language = zh (phase 29 of the normal schedule)
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+start model: distant_old0_p30 = v4b_continual_s0 phase 30 (last trained on ar) | languages hi, zh, ar
+  distant_old0_p20 | next | shuffle | self@0.5  | seed 0 | 4471 neurons | loss 8.011 -> 2.209 | chrF 2.8 -> 47.0 | 138s | left in this call: 1 runs, about 2 min
+  enc0: working 2560, self 1234, task 1326 -> count-matched n_max 1234
+  enc1: working 2560, self 1189, task 1371 -> count-matched n_max 1189
+  enc2: working 2560, self 1224, task 1336 -> count-matched n_max 1224
+  enc3: working 2560, self 1538, task 1022 -> count-matched n_max 1022
+  dec0: working 2560, self 1482, task 1078 -> count-matched n_max 1078
+  dec1: working 2560, self 1325, task 1235 -> count-matched n_max 1235
+  dec2: working 2560, self 1394, task 1166 -> count-matched n_max 1166
+  dec3: working 2560, self 2049, task 511 -> count-matched n_max 511
+  self found in 7s
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  distant_old0_p22 | next | shuffle | task@1.0  | seed 0 | 8800 neurons | loss 9.031 -> 2.423 | chrF 0.1 -> 21.1 | 136s | left in this call: 2 runs, about 5 min
+  distant_old0_p28 | indonesian | none    | none      | seed 0 | 0 neurons | loss 9.890 -> 1.206 | chrF 4.6 -> 50.6 | 158s | left in this call: 4 runs, about 11 min
+  distant_old0_p24 | next | shuffle | self@1.0  | seed 0 | 8677 neurons | loss 8.458 -> 1.961 | chrF 0.5 -> 43.9 | 144s | left in this call: 3 runs, about 7 min
+  distant_old0_p28 | next | none    | none      | seed 0 | 0 neurons | loss 1.233 -> 1.328 | chrF 50.7 -> 49.0 | 135s | left in this call: 4 runs, about 9 min
+  distant_old0_p24 | next | shuffle | task@1.0  | seed 0 | 8677 neurons | loss 8.255 -> 2.037 | chrF 0.7 -> 49.7 | 138s | left in this call: 2 runs, about 4 min
+  distant_old0_p24 | indonesian | shuffle | task@1.0  | seed 0 | 8677 neurons | loss 12.417 -> 1.257 | chrF 2.7 -> 47.8 | 157s | left in this call: 2 runs, about 5 min
+  distant_old0_p26 | indonesian | shuffle | self@1.0  | seed 0 | 9103 neurons | loss 14.215 -> 1.345 | chrF 2.4 -> 42.4 | 157s | left in this call: 3 runs, about 7 min
+  distant_old0_p20 | indonesian | shuffle | task@0.5  | seed 0 | 4471 neurons | loss 13.100 -> 1.237 | chrF 3.4 -> 47.6 | 140s | left in this call: 0 runs, about 0 min
+done
+
+===== Sun 09:37 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_C/distant_old0/p030 --model distant_old0_p30=v4b_continual_s0:30 --task next --steps 1000 --next_lang ar
+start model: distant_old0_p30 = v4b_continual_s0 phase 30 (last trained on ar) | languages hi, zh, ar
+  enc0: working 2560, self 1234, task 1326 -> count-matched n_max 1234
+  enc1: working 2560, self 1189, task 1371 -> count-matched n_max 1189
+  enc2: working 2560, self 1224, task 1336 -> count-matched n_max 1224
+  enc3: working 2560, self 1538, task 1022 -> count-matched n_max 1022
+  dec0: working 2560, self 1482, task 1078 -> count-matched n_max 1078
+  dec1: working 2560, self 1325, task 1235 -> count-matched n_max 1235
+  dec2: working 2560, self 1394, task 1166 -> count-matched n_max 1166
+  dec3: working 2560, self 2049, task 511 -> count-matched n_max 511
+  self found in 8s
+  next language = ar (phase 31 of the normal schedule)
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  distant_old0_p26 | next | shuffle | self@1.0  | seed 0 | 9103 neurons | loss 9.157 -> 2.307 | chrF 0.1 -> 21.2 | 136s | left in this call: 3 runs, about 7 min
+  distant_old0_p22 | next | shuffle | self@0.5  | seed 0 | 4400 neurons | loss 6.867 -> 1.397 | chrF 7.1 -> 47.5 | 139s | left in this call: 1 runs, about 2 min
+  distant_old0_p20 | next | shuffle | task@0.5  | seed 0 | 4471 neurons | loss 6.164 -> 2.236 | chrF 1.3 -> 23.0 | 133s | left in this call: 0 runs, about 0 min
+done
+  distant_old0_p26 | next | shuffle | self@1.0  | seed 0 | 9103 neurons | loss 8.787 -> 2.321 | chrF 0.6 -> 44.5 | 131s | left in this call: 3 runs, about 7 min
+
+===== Sun 09:38 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v17 --family distant --tau 0.2 --seeds 0 --part train --mode shuffle --conds none,self@1.0,task@1.0,self@0.5,task@0.5 --out shuffle_B/distant_old0/p030 --model distant_old0_p30=v4b_continual_s0:30 --task next --steps 1000
+start model: distant_old0_p30 = v4b_continual_s0 phase 30 (last trained on ar) | languages hi, zh, ar
+  distant_old0_p20 | next | shuffle | task@0.5  | seed 0 | 4471 neurons | loss 7.941 -> 2.203 | chrF 1.5 -> 47.0 | 129s | left in this call: 0 runs, about 0 min
+done
+  distant_old0_p28 | next | none    | none      | seed 0 | 0 neurons | loss 5.995 -> 2.320 | chrF 3.6 -> 22.7 | 136s | left in this call: 4 runs, about 9 min
+  enc0: working 2560, self 1234, task 1326 -> count-matched n_max 1234
+  enc1: working 2560, self 1189, task 1371 -> count-matched n_max 1189
+  enc2: working 2560, self 1224, task 1336 -> count-matched n_max 1224
+  enc3: working 2560, self 1538, task 1022 -> count-matched n_max 1022
+  dec0: working 2560, self 1482, task 1078 -> count-matched n_max 1078
+  dec1: working 2560, self 1325, task 1235 -> count-matched n_max 1235
+  dec2: working 2560, self 1394, task 1166 -> count-matched n_max 1166
+  dec3: working 2560, self 2049, task 511 -> count-matched n_max 511
+  self found in 7s
+  next language = hi (phase 31 of the normal schedule)
+runs to do in this call: 5 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'self@0.5', 'task@0.5']; seeds [0]; finished runs are skipped)
+  distant_old0_p22 | indonesian | shuffle | self@0.5  | seed 0 | 4400 neurons | loss 11.966 -> 1.252 | chrF 5.3 -> 48.5 | 162s | left in this call: 1 runs, about 3 min
+  distant_old0_p30 | indonesian | none    | none      | seed 0 | 0 neurons | loss 10.540 -> 1.183 | chrF 5.0 -> 52.1 | 141s | left in this call: 4 runs, about 9 min
+  distant_old0_p22 | next | shuffle | self@0.5  | seed 0 | 4400 neurons | loss 8.679 -> 2.370 | chrF 0.2 -> 21.8 | 137s | left in this call: 1 runs, about 2 min
+  distant_old0_p24 | next | shuffle | task@1.0  | seed 0 | 8677 neurons | loss 8.543 -> 1.907 | chrF 0.2 -> 45.7 | 144s | left in this call: 2 runs, about 5 min
+  distant_old0_p28 | indonesian | shuffle | self@1.0  | seed 0 | 8841 neurons | loss 12.267 -> 1.320 | chrF 5.7 -> 43.6 | 156s | left in this call: 3 runs, about 8 min
+  distant_old0_p28 | next | shuffle | self@1.0  | seed 0 | 8841 neurons | loss 8.425 -> 1.528 | chrF 4.1 -> 46.7 | 136s | left in this call: 3 runs, about 7 min
+  distant_old0_p24 | next | shuffle | self@0.5  | seed 0 | 4339 neurons | loss 6.168 -> 1.973 | chrF 2.8 -> 49.9 | 138s | left in this call: 1 runs, about 2 min
+  distant_old0_p24 | indonesian | shuffle | self@0.5  | seed 0 | 4339 neurons | loss 12.184 -> 1.228 | chrF 3.0 -> 48.3 | 157s | left in this call: 1 runs, about 3 min
+  distant_old0_p26 | indonesian | shuffle | task@1.0  | seed 0 | 9103 neurons | loss 13.593 -> 1.276 | chrF 4.1 -> 46.6 | 157s | left in this call: 2 runs, about 5 min
+  distant_old0_p26 | next | shuffle | task@1.0  | seed 0 | 9103 neurons | loss 8.218 -> 2.266 | chrF 0.1 -> 22.1 | 136s | left in this call: 2 runs, about 5 min
+  distant_old0_p30 | next | none    | none      | seed 0 | 0 neurons | loss 1.824 -> 1.959 | chrF 52.9 -> 50.7 | 139s | left in this call: 4 runs, about 9 min
+  distant_old0_p22 | next | shuffle | task@0.5  | seed 0 | 4400 neurons | loss 6.675 -> 1.391 | chrF 9.8 -> 48.5 | 140s | left in this call: 0 runs, about 0 min
+done
+  distant_old0_p26 | next | shuffle | task@1.0  | seed 0 | 9103 neurons | loss 8.578 -> 2.268 | chrF 3.7 -> 46.0 | 138s | left in this call: 2 runs, about 4 min
+  distant_old0_p28 | next | shuffle | self@1.0  | seed 0 | 8841 neurons | loss 8.696 -> 2.479 | chrF 0.1 -> 19.7 | 134s | left in this call: 3 runs, about 7 min
+  distant_old0_p30 | next | none    | none      | seed 0 | 0 neurons | loss 5.595 -> 1.644 | chrF 9.4 -> 47.4 | 131s | left in this call: 4 runs, about 9 min
+  distant_old0_p22 | next | shuffle | task@0.5  | seed 0 | 4400 neurons | loss 8.940 -> 2.359 | chrF 0.7 -> 22.0 | 118s | left in this call: 0 runs, about 0 min
+done
+  distant_old0_p22 | indonesian | shuffle | task@0.5  | seed 0 | 4400 neurons | loss 12.698 -> 1.232 | chrF 4.8 -> 49.2 | 162s | left in this call: 0 runs, about 0 min
+done
+  distant_old0_p24 | next | shuffle | self@0.5  | seed 0 | 4339 neurons | loss 7.764 -> 1.783 | chrF 0.2 -> 46.8 | 143s | left in this call: 1 runs, about 2 min
+  distant_old0_p30 | indonesian | shuffle | self@1.0  | seed 0 | 8659 neurons | loss 11.437 -> 1.305 | chrF 4.4 -> 44.7 | 157s | left in this call: 3 runs, about 7 min
+  distant_old0_p28 | next | shuffle | task@1.0  | seed 0 | 8841 neurons | loss 8.270 -> 1.504 | chrF 2.4 -> 48.0 | 137s | left in this call: 2 runs, about 5 min
+  distant_old0_p28 | indonesian | shuffle | task@1.0  | seed 0 | 8841 neurons | loss 13.047 -> 1.275 | chrF 4.6 -> 47.0 | 157s | left in this call: 2 runs, about 5 min
+  distant_old0_p24 | next | shuffle | task@0.5  | seed 0 | 4339 neurons | loss 6.249 -> 1.972 | chrF 3.4 -> 49.5 | 138s | left in this call: 0 runs, about 0 min
+done
+  distant_old0_p26 | next | shuffle | self@0.5  | seed 0 | 4551 neurons | loss 7.044 -> 2.225 | chrF 0.5 -> 23.1 | 137s | left in this call: 1 runs, about 2 min
+  distant_old0_p24 | indonesian | shuffle | task@0.5  | seed 0 | 4339 neurons | loss 12.014 -> 1.214 | chrF 4.8 -> 49.4 | 156s | left in this call: 0 runs, about 0 min
+done
+  distant_old0_p30 | next | shuffle | self@1.0  | seed 0 | 8659 neurons | loss 7.774 -> 2.052 | chrF 0.1 -> 48.2 | 141s | left in this call: 3 runs, about 7 min
+  distant_old0_p26 | indonesian | shuffle | self@0.5  | seed 0 | 4551 neurons | loss 13.299 -> 1.260 | chrF 3.7 -> 45.6 | 157s | left in this call: 1 runs, about 3 min
+  distant_old0_p26 | next | shuffle | self@0.5  | seed 0 | 4551 neurons | loss 8.191 -> 2.183 | chrF 1.3 -> 47.0 | 139s | left in this call: 1 runs, about 2 min
+  distant_old0_p28 | next | shuffle | task@1.0  | seed 0 | 8841 neurons | loss 8.712 -> 2.426 | chrF 0.2 -> 20.8 | 135s | left in this call: 2 runs, about 4 min
+  distant_old0_p30 | next | shuffle | self@1.0  | seed 0 | 8659 neurons | loss 8.154 -> 1.958 | chrF 0.0 -> 44.1 | 140s | left in this call: 3 runs, about 7 min
+  distant_old0_p24 | next | shuffle | task@0.5  | seed 0 | 4339 neurons | loss 7.393 -> 1.761 | chrF 2.7 -> 46.4 | 125s | left in this call: 0 runs, about 0 min
+done
+  distant_old0_p28 | next | shuffle | self@0.5  | seed 0 | 4421 neurons | loss 7.019 -> 1.389 | chrF 4.6 -> 47.2 | 117s | left in this call: 1 runs, about 2 min
+  distant_old0_p30 | indonesian | shuffle | task@1.0  | seed 0 | 8659 neurons | loss 12.980 -> 1.271 | chrF 2.9 -> 47.6 | 158s | left in this call: 2 runs, about 5 min
+  distant_old0_p28 | indonesian | shuffle | self@0.5  | seed 0 | 4421 neurons | loss 12.395 -> 1.252 | chrF 4.7 -> 47.8 | 157s | left in this call: 1 runs, about 3 min
+  distant_old0_p26 | next | shuffle | task@0.5  | seed 0 | 4551 neurons | loss 6.872 -> 2.232 | chrF 0.4 -> 22.7 | 115s | left in this call: 0 runs, about 0 min
+done
+  distant_old0_p30 | next | shuffle | task@1.0  | seed 0 | 8659 neurons | loss 8.298 -> 2.048 | chrF 2.7 -> 48.7 | 140s | left in this call: 2 runs, about 5 min
+  distant_old0_p26 | next | shuffle | task@0.5  | seed 0 | 4551 neurons | loss 7.956 -> 2.174 | chrF 0.6 -> 47.9 | 139s | left in this call: 0 runs, about 0 min
+done
+  distant_old0_p28 | next | shuffle | self@0.5  | seed 0 | 4421 neurons | loss 8.804 -> 2.371 | chrF 0.0 -> 21.9 | 135s | left in this call: 1 runs, about 2 min
+  distant_old0_p26 | indonesian | shuffle | task@0.5  | seed 0 | 4551 neurons | loss 13.430 -> 1.239 | chrF 4.0 -> 47.5 | 157s | left in this call: 0 runs, about 0 min
+done
+  distant_old0_p30 | next | shuffle | task@1.0  | seed 0 | 8659 neurons | loss 8.677 -> 1.909 | chrF 1.6 -> 45.2 | 139s | left in this call: 2 runs, about 5 min
+  distant_old0_p28 | next | shuffle | task@0.5  | seed 0 | 4421 neurons | loss 6.620 -> 1.378 | chrF 2.6 -> 48.1 | 136s | left in this call: 0 runs, about 0 min
+done
+  distant_old0_p30 | indonesian | shuffle | self@0.5  | seed 0 | 4330 neurons | loss 12.608 -> 1.225 | chrF 3.5 -> 49.2 | 158s | left in this call: 1 runs, about 3 min
+  distant_old0_p28 | indonesian | shuffle | task@0.5  | seed 0 | 4421 neurons | loss 11.735 -> 1.233 | chrF 2.7 -> 48.9 | 138s | left in this call: 0 runs, about 0 min
+done
+  distant_old0_p28 | next | shuffle | task@0.5  | seed 0 | 4421 neurons | loss 8.113 -> 2.352 | chrF 0.0 -> 21.4 | 121s | left in this call: 0 runs, about 0 min
+done
+  distant_old0_p30 | next | shuffle | self@0.5  | seed 0 | 4330 neurons | loss 5.924 -> 1.973 | chrF 6.9 -> 49.6 | 140s | left in this call: 1 runs, about 2 min
+  distant_old0_p30 | next | shuffle | self@0.5  | seed 0 | 4330 neurons | loss 7.518 -> 1.763 | chrF 2.8 -> 46.9 | 140s | left in this call: 1 runs, about 2 min
+  distant_old0_p30 | indonesian | shuffle | task@0.5  | seed 0 | 4330 neurons | loss 12.696 -> 1.212 | chrF 4.7 -> 50.0 | 157s | left in this call: 0 runs, about 0 min
+done
+  distant_old0_p30 | next | shuffle | task@0.5  | seed 0 | 4330 neurons | loss 5.904 -> 1.982 | chrF 4.5 -> 50.8 | 130s | left in this call: 0 runs, about 0 min
+done
+  distant_old0_p30 | next | shuffle | task@0.5  | seed 0 | 4330 neurons | loss 7.442 -> 1.744 | chrF 2.5 -> 46.2 | 139s | left in this call: 0 runs, about 0 min
+done
