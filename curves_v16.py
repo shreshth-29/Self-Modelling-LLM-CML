@@ -127,13 +127,13 @@ def figure(op, size, metric, kind):
         ylab = METRIC[metric] if kind == "abs" else f"{METRIC[metric]}\nminus the no-{verb} copy"
         axs[i, 0].set_ylabel(f"{tname}\n{verb}, {WHAT[t]}\n\n{ylab}", fontsize=8.8)
     sz = "about half of each layer" if size == "strong" else "about a quarter of each layer"
-    note = (f"{verb.capitalize()} of {sz}, the same number of self and of task neurons. Lines = average over the start checkpoints, band = the middle half of them. "
+    note = (f"{verb.capitalize()} of {sz}, the same number of self and of task neurons. Lines = average over the start checkpoints, band = the middle half of them.\n"
             "The steps on the x axis are the evaluation steps, drawn evenly spaced.")
     if kind == "diff":
         better = "BELOW" if metric.endswith("loss") else "ABOVE"
         note += f"\nZero = same as the copy with no {verb}, trained the same way. {better} zero = better than that copy. Step 0 (before any training) is left out: it is far off this scale."
     fig.text(0.01, 0.006, note, fontsize=8.5, color="#555555")
-    fig.tight_layout(rect=(0, 0.035 if kind == "diff" else 0.025, 1, 1))
+    fig.tight_layout(rect=(0, 0.045 if kind == "diff" else 0.035, 1, 1))
     name = f"curves_{op}_{size}_{metric}_{kind}.png"; fig.savefig(f"{OUT}/{name}", dpi=140); plt.close(fig)
     return name
 
