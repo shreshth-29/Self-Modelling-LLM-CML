@@ -1,0 +1,25 @@
+row,language set,side,group,average from phase 6 on,runs
+Persistence Score,hindi,enc,self,0.9453814927380118,4
+Persistence Score,hindi,enc,task,0.9250013650944023,4
+Persistence Score,hindi,dec,self,0.9491787171536691,4
+Persistence Score,hindi,dec,task,0.9299923029806867,4
+Persistence Score,related,enc,self,0.7878939589572739,5
+Persistence Score,related,enc,task,0.6998011098688606,5
+Persistence Score,related,dec,self,0.6823604421746552,5
+Persistence Score,related,dec,task,0.6027178433186133,5
+Persistence Score,distant,enc,self,0.7417148451630523,4
+Persistence Score,distant,enc,task,0.6471674383186513,4
+Persistence Score,distant,dec,self,0.4310477616266406,4
+Persistence Score,distant,dec,task,0.3685783592475974,4
+Sub-network Sizes,hindi,enc,self,1175.4875000000002,4
+Sub-network Sizes,hindi,enc,task,1384.5124999999998,4
+Sub-network Sizes,hindi,dec,self,1337.5575000000001,4
+Sub-network Sizes,hindi,dec,task,1222.4424999999999,4
+Sub-network Sizes,related,enc,self,1261.6853333333333,5
+Sub-network Sizes,related,enc,task,1298.3061212121213,5
+Sub-network Sizes,related,dec,self,1489.0188484848484,5
+Sub-network Sizes,related,dec,task,1070.9811515151516,5
+Sub-network Sizes,distant,enc,self,1292.1875,4
+Sub-network Sizes,distant,enc,task,1267.8125,4
+Sub-network Sizes,distant,dec,self,1359.6575,4
+Sub-network Sizes,distant,dec,task,1200.3425,4
