@@ -1,0 +1,59 @@
+checked: Tue 2026-12-01 07:41 UTC
+
+--- data step, last 6 lines
+
+--- main log, last 15 lines
+nohup: ignoring input
+[32mActivated conda/uv virtual environment at [36m/venv/main[0m
+Tue 07:41 exp_v19 | stages: prep, test, train, verify, analyze, summary, push | families: hi_only, hi_same, hi_indic, hi_distant, es_only, es_close, es_romance, es_europe, es_distant | seeds: [1, 2, 3] | phases: 30 | sha
+Tue 07:41 STAGE prep: machine, logins, data
+Tue 07:41   GPUs: 8 (32 GB, 32 GB, 32 GB, 32 GB, 32 GB, 32 GB, 32 GB, 32 GB) | memory 263 GB | CPU cores 215
+Tue 07:41   training runs that fit at the same time: about 8  (limited by GPU memory and by ordinary memory, 14 GB per run)
+
+--- last phase finished, per run
+
+--- checkpoints: on this machine | on Hugging Face with the right size
+v19_hi_only_s1 | 0 | 0 
+v19_hi_only_s2 | 0 | 0 
+v19_hi_only_s3 | 0 | 0 
+v19_hi_same_s1 | 0 | 0 
+v19_hi_same_s2 | 0 | 0 
+v19_hi_same_s3 | 0 | 0 
+v19_hi_indic_s1 | 0 | 0 
+v19_hi_indic_s2 | 0 | 0 
+v19_hi_indic_s3 | 0 | 0 
+v19_hi_distant_s1 | 0 | 0 
+v19_hi_distant_s2 | 0 | 0 
+v19_hi_distant_s3 | 0 | 0 
+v19_es_only_s1 | 0 | 0 
+v19_es_only_s2 | 0 | 0 
+v19_es_only_s3 | 0 | 0 
+v19_es_close_s1 | 0 | 0 
+v19_es_close_s2 | 0 | 0 
+v19_es_close_s3 | 0 | 0 
+v19_es_romance_s1 | 0 | 0 
+v19_es_romance_s2 | 0 | 0 
+v19_es_romance_s3 | 0 | 0 
+v19_es_europe_s1 | 0 | 0 
+v19_es_europe_s2 | 0 | 0 
+v19_es_europe_s3 | 0 | 0 
+v19_es_distant_s1 | 0 | 0 
+v19_es_distant_s2 | 0 | 0 
+v19_es_distant_s3 | 0 | 0 
+
+--- speed: the newest progress line of each run
+
+--- problems (empty = none)
+
+--- GPUs (index, % busy, memory used)
+0, 0 %, 2 MiB
+1, 0 %, 2 MiB
+2, 0 %, 2 MiB
+3, 0 %, 2 MiB
+4, 0 %, 2 MiB
+5, 0 %, 2 MiB
+6, 0 %, 2 MiB
+7, 0 %, 2 MiB
+
+--- disk
+overlay         534G  3.1G  531G   1% /
