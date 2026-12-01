@@ -1,4 +1,4 @@
-checked: Tue 2026-12-01 08:11 UTC
+checked: Tue 2026-12-01 08:26 UTC
 
 --- data step, last 6 lines
   saved to the HF data repo: newtask/korean/train.jsonl
@@ -9,21 +9,21 @@ checked: Tue 2026-12-01 08:11 UTC
 PREP OK: data, held-out languages, FLORES and the tokenizer are here
 
 --- main log, last 15 lines
-Tue 07:56   finished lesion + finnish, from phase 3 es_distant_t  (69 of 72 done)
-Tue 07:56   finished lesion + korean, from phase 3 es_distant_t  (70 of 72 done)
-Tue 07:56   finished lesion + next language, from phase 3 es_distant_t  (71 of 72 done)
-Tue 07:56   finished lesion + turkish, from phase 3 es_distant_t  (72 of 72 done)
-Tue 07:56 TEST OK
-Tue 07:56 STAGE train: 27 runs, 30 phases each (v19_hi_only_s1, v19_hi_only_s2, v19_hi_only_s3, v19_hi_same_s1, v19_hi_same_s2, v19_hi_same_s3, v19_hi_indic_s1, v19_hi_indic_s2, v19_hi_indic_s3, v19_hi_distant_s1, v19_hi
-Tue 07:56   progress of one run:  tail -f logs/v19_train_<run>.log   (a status line per run is printed here every 30 minutes)
-Tue 07:56   started  training v19_hi_same_s1  (GPU 0)
-Tue 07:56   started  training v19_hi_indic_s1  (GPU 1)
-Tue 07:56   started  training v19_hi_distant_s1  (GPU 2)
-Tue 07:56   started  training v19_es_close_s1  (GPU 3)
-Tue 07:56   started  training v19_es_romance_s1  (GPU 4)
-Tue 07:56   started  training v19_es_europe_s1  (GPU 5)
-Tue 07:56   started  training v19_es_distant_s1  (GPU 6)
-Tue 07:56   started  training v19_hi_same_s2  (GPU 7)
+Tue 08:26     v19_es_only_s1: no phase finished yet
+Tue 08:26     v19_es_only_s2: no phase finished yet
+Tue 08:26     v19_es_only_s3: no phase finished yet
+Tue 08:26     v19_es_close_s1: phase 0 of 30 finished (init)
+Tue 08:26     v19_es_close_s2: no phase finished yet
+Tue 08:26     v19_es_close_s3: no phase finished yet
+Tue 08:26     v19_es_romance_s1: phase 0 of 30 finished (init)
+Tue 08:26     v19_es_romance_s2: no phase finished yet
+Tue 08:26     v19_es_romance_s3: no phase finished yet
+Tue 08:26     v19_es_europe_s1: phase 0 of 30 finished (init)
+Tue 08:26     v19_es_europe_s2: no phase finished yet
+Tue 08:26     v19_es_europe_s3: no phase finished yet
+Tue 08:26     v19_es_distant_s1: phase 0 of 30 finished (init)
+Tue 08:26     v19_es_distant_s2: no phase finished yet
+Tue 08:26     v19_es_distant_s3: no phase finished yet
 
 --- last phase finished, per run
 v19_es_close_s1: phase 0 (init) | hours so far 0.0
@@ -65,26 +65,26 @@ v19_es_distant_s2 | 0 | 0
 v19_es_distant_s3 | 0 | 0 
 
 --- speed: the newest progress line of each run
-  [p01 es] step  6,500 | lr 2.0e-04 | train 2.610 | val 1.537 (best 1.537) | window Δ +9.69% | stable | 112k tok/s | phase 13m55s | run ETA: after first phase | health {'wnor
-  [p01 es] step  6,500 | lr 2.0e-04 | train 2.610 | val 1.537 (best 1.537) | window Δ +9.69% | stable | 109k tok/s | phase 14m17s | run ETA: after first phase | health {'wnor
-  [p01 es] step  6,500 | lr 2.0e-04 | train 2.610 | val 1.537 (best 1.537) | window Δ +9.69% | stable | 110k tok/s | phase 14m11s | run ETA: after first phase | health {'wnor
-  [p01 es] step  6,500 | lr 2.0e-04 | train 2.610 | val 1.537 (best 1.537) | window Δ +9.69% | stable | 106k tok/s | phase 14m09s | run ETA: after first phase | health {'wnor
-  [p01 hi] step  6,500 | lr 2.0e-04 | train 2.889 | val 1.775 (best 1.775) | window Δ +16.29% | stable | 115k tok/s | phase 13m48s | run ETA: after first phase | health {'wno
-  [p01 hi] step  6,500 | lr 2.0e-04 | train 2.889 | val 1.775 (best 1.775) | window Δ +16.29% | stable | 115k tok/s | phase 13m52s | run ETA: after first phase | health {'wno
-  [p01 hi] step  6,500 | lr 2.0e-04 | train 2.889 | val 1.775 (best 1.775) | window Δ +16.29% | stable | 114k tok/s | phase 13m59s | run ETA: after first phase | health {'wno
-  [p01 hi] step  6,500 | lr 2.0e-04 | train 2.887 | val 1.755 (best 1.755) | window Δ +16.82% | stable | 114k tok/s | phase 13m59s | run ETA: after first phase | health {'wno
+  [p01 es] step 13,500 | lr 2.0e-04 | train 2.388 | val 1.385 (best 1.385) | window Δ +1.24% | stable | 114k tok/s | phase 28m54s | run ETA: after first phase | health {'wnor
+  [p01 es] step 13,000 | lr 2.0e-04 | train 2.366 | val 1.394 (best 1.393) | window Δ +1.90% | stable | 110k tok/s | phase 28m28s | run ETA: after first phase | health {'wnor
+  [p01 es] step 13,500 | lr 2.0e-04 | train 2.388 | val 1.385 (best 1.385) | window Δ +1.24% | stable | 112k tok/s | phase 29m29s | run ETA: after first phase | health {'wnor
+  [p01 es] step 13,500 | lr 2.0e-04 | train 2.388 | val 1.385 (best 1.385) | window Δ +1.24% | stable | 113k tok/s | phase 29m21s | run ETA: after first phase | health {'wnor
+  [p01 hi] step 13,500 | lr 2.0e-04 | train 2.515 | val 1.451 (best 1.451) | window Δ +3.94% | stable | 112k tok/s | phase 28m39s | run ETA: after first phase | health {'wnor
+  [p01 hi] step 13,500 | lr 2.0e-04 | train 2.515 | val 1.451 (best 1.451) | window Δ +3.94% | stable | 111k tok/s | phase 28m49s | run ETA: after first phase | health {'wnor
+  [p01 hi] step 13,500 | lr 2.0e-04 | train 2.515 | val 1.451 (best 1.451) | window Δ +3.94% | stable | 110k tok/s | phase 29m04s | run ETA: after first phase | health {'wnor
+  [p01 hi] step 13,500 | lr 2.0e-04 | train 2.515 | val 1.452 (best 1.452) | window Δ +3.54% | stable | 111k tok/s | phase 29m02s | run ETA: after first phase | health {'wnor
 
 --- problems (empty = none)
 
 --- GPUs (index, % busy, memory used)
-0, 92 %, 20740 MiB
-1, 97 %, 20740 MiB
-2, 91 %, 20740 MiB
-3, 93 %, 25978 MiB
-4, 100 %, 22074 MiB
-5, 91 %, 22074 MiB
-6, 100 %, 22074 MiB
-7, 93 %, 20698 MiB
+0, 93 %, 20740 MiB
+1, 100 %, 20740 MiB
+2, 93 %, 20740 MiB
+3, 93 %, 26000 MiB
+4, 92 %, 22096 MiB
+5, 100 %, 22096 MiB
+6, 92 %, 22096 MiB
+7, 93 %, 20722 MiB
 
 --- disk
 overlay         534G  8.3G  526G   2% /
