@@ -1,0 +1,590 @@
+/venv/main/lib/python3.12/site-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+looking in the HF data repo for: en-es/*, en-pt/*, en-it/*, en-fr/*, en-ro/*, en-de/*, en-ru/*, newtask/indonesian/*, newtask/turkish/*, newtask/finnish/*, newtask/korean/*, tokenizer_v19/*
+No files matched allow_patterns=['en-es/*', 'en-pt/*', 'en-it/*', 'en-fr/*', 'en-ro/*', 'en-de/*', 'en-ru/*', 'newtask/indonesian/*', 'newtask/turkish/*', 'newtask/finnish/*', 'newtask/korean/*', 'tokenizer_v19/*'].
+Fetching 0 files: 0it [00:00, ?it/s]Fetching 0 files: 0it [00:00, ?it/s]
+building en-es (Spanish)
+Generating test split:   0%|          | 0/2000 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 2000/2000 [00:00<00:00, 206554.91 examples/s]
+Generating train split:   0%|          | 0/1000000 [00:00<?, ? examples/s]Generating train split:  12%|█▏        | 115000/1000000 [00:00<00:00, 1138884.60 examples/s]Generating train split:  33%|███▎      | 327000/1000000 [00:00<00:00, 1706052.45 examples/s]Generating train split:  57%|█████▊    | 575000/1000000 [00:00<00:00, 1674076.15 examples/s]Generating train split:  77%|███████▋  | 773000/1000000 [00:00<00:00, 1683765.29 examples/s]Generating train split:  98%|█████████▊| 978000/1000000 [00:00<00:00, 1796661.76 examples/s]Generating train split: 100%|██████████| 1000000/1000000 [00:00<00:00, 1712538.19 examples/s]
+Generating validation split:   0%|          | 0/2000 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 2000/2000 [00:00<00:00, 688211.34 examples/s]
+  es: 858,115 clean pairs
+  wrote data/en-es/val.jsonl 2,000
+  wrote data/en-es/train.jsonl 856,115
+building en-pt (Portuguese)
+Generating test split:   0%|          | 0/2000 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 2000/2000 [00:00<00:00, 141084.60 examples/s]
+Generating train split:   0%|          | 0/1000000 [00:00<?, ? examples/s]Generating train split:  16%|█▌        | 156000/1000000 [00:00<00:00, 1543580.50 examples/s]Generating train split:  38%|███▊      | 379000/1000000 [00:00<00:00, 1940410.95 examples/s]Generating train split:  66%|██████▋   | 665000/1000000 [00:00<00:00, 1918039.30 examples/s]Generating train split:  88%|████████▊ | 881000/1000000 [00:00<00:00, 1926674.56 examples/s]Generating train split: 100%|██████████| 1000000/1000000 [00:00<00:00, 1922222.10 examples/s]
+Generating validation split:   0%|          | 0/2000 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 2000/2000 [00:00<00:00, 663970.87 examples/s]
+  pt: 864,155 clean pairs
+  wrote data/en-pt/val.jsonl 2,000
+  wrote data/en-pt/train.jsonl 862,155
+building en-it (Italian)
+Generating test split:   0%|          | 0/2000 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 2000/2000 [00:00<00:00, 225475.97 examples/s]
+Generating train split:   0%|          | 0/1000000 [00:00<?, ? examples/s]Generating train split:  16%|█▌        | 157000/1000000 [00:00<00:00, 1559785.89 examples/s]Generating train split:  37%|███▋      | 369000/1000000 [00:00<00:00, 1781574.50 examples/s]Generating train split:  58%|█████▊    | 584000/1000000 [00:00<00:00, 1938956.54 examples/s]Generating train split:  87%|████████▋ | 872000/1000000 [00:00<00:00, 1922281.13 examples/s]Generating train split: 100%|██████████| 1000000/1000000 [00:00<00:00, 1908080.32 examples/s]
+Generating validation split:   0%|          | 0/2000 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 2000/2000 [00:00<00:00, 665498.45 examples/s]
+  it: 860,036 clean pairs
+  wrote data/en-it/val.jsonl 2,000
+  wrote data/en-it/train.jsonl 858,036
+building en-fr (French)
+Generating test split:   0%|          | 0/2000 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 2000/2000 [00:00<00:00, 137963.72 examples/s]
+Generating train split:   0%|          | 0/1000000 [00:00<?, ? examples/s]Generating train split:  12%|█▏        | 118000/1000000 [00:00<00:00, 1166592.12 examples/s]Generating train split:  26%|██▌       | 262000/1000000 [00:00<00:00, 1321425.05 examples/s]Generating train split:  42%|████▏     | 418000/1000000 [00:00<00:00, 1427442.36 examples/s]Generating train split:  63%|██████▎   | 627000/1000000 [00:00<00:00, 1403736.88 examples/s]Generating train split:  81%|████████▏ | 814000/1000000 [00:00<00:00, 1335678.98 examples/s]Generating train split:  96%|█████████▌| 962000/1000000 [00:00<00:00, 1375409.58 examples/s]Generating train split: 100%|██████████| 1000000/1000000 [00:00<00:00, 1363029.67 examples/s]
+Generating validation split:   0%|          | 0/2000 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 2000/2000 [00:00<00:00, 636851.50 examples/s]
+  fr: 837,791 clean pairs
+  wrote data/en-fr/val.jsonl 2,000
+  wrote data/en-fr/train.jsonl 835,791
+building en-ro (Romanian)
+Generating test split:   0%|          | 0/2000 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 2000/2000 [00:00<00:00, 241816.32 examples/s]
+Generating train split:   0%|          | 0/1000000 [00:00<?, ? examples/s]Generating train split:  21%|██▏       | 214000/1000000 [00:00<00:00, 2124718.74 examples/s]Generating train split:  48%|████▊     | 484000/1000000 [00:00<00:00, 2448307.74 examples/s]Generating train split:  86%|████████▋ | 864000/1000000 [00:00<00:00, 2489160.78 examples/s]Generating train split: 100%|██████████| 1000000/1000000 [00:00<00:00, 2474195.96 examples/s]
+Generating validation split:   0%|          | 0/2000 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 2000/2000 [00:00<00:00, 905408.31 examples/s]
+  ro: 878,073 clean pairs
+  wrote data/en-ro/val.jsonl 2,000
+  wrote data/en-ro/train.jsonl 876,073
+building en-de (German)
+Generating test split:   0%|          | 0/2000 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 2000/2000 [00:00<00:00, 314994.10 examples/s]
+Generating train split:   0%|          | 0/1000000 [00:00<?, ? examples/s]Generating train split:  14%|█▍        | 143000/1000000 [00:00<00:00, 1422394.78 examples/s]Generating train split:  32%|███▏      | 321000/1000000 [00:00<00:00, 1625284.46 examples/s]Generating train split:  51%|█████▏    | 513000/1000000 [00:00<00:00, 1757383.53 examples/s]Generating train split:  78%|███████▊  | 777000/1000000 [00:00<00:00, 1752604.41 examples/s]Generating train split:  98%|█████████▊| 977000/1000000 [00:00<00:00, 1826582.83 examples/s]Generating train split: 100%|██████████| 1000000/1000000 [00:00<00:00, 1751714.73 examples/s]
+Generating validation split:   0%|          | 0/2000 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 2000/2000 [00:00<00:00, 685904.17 examples/s]
+  de: 832,032 clean pairs
+  wrote data/en-de/val.jsonl 2,000
+  wrote data/en-de/train.jsonl 830,032
+building en-ru (Russian)
+Generating test split:   0%|          | 0/2000 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 2000/2000 [00:00<00:00, 185880.65 examples/s]
+Generating train split:   0%|          | 0/1000000 [00:00<?, ? examples/s]Generating train split:  13%|█▎        | 126000/1000000 [00:00<00:00, 1246205.97 examples/s]Generating train split:  29%|██▊       | 286000/1000000 [00:00<00:00, 1447099.63 examples/s]Generating train split:  46%|████▋     | 465000/1000000 [00:00<00:00, 1596667.58 examples/s]Generating train split:  63%|██████▎   | 630000/1000000 [00:00<00:00, 1558676.09 examples/s]Generating train split:  80%|████████  | 805000/1000000 [00:00<00:00, 1619864.68 examples/s]Generating train split:  97%|█████████▋| 968000/1000000 [00:00<00:00, 1620365.14 examples/s]Generating train split: 100%|██████████| 1000000/1000000 [00:00<00:00, 1572469.90 examples/s]
+Generating validation split:   0%|          | 0/2000 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 2000/2000 [00:00<00:00, 642559.02 examples/s]
+  ru: 819,631 clean pairs
+  wrote data/en-ru/val.jsonl 2,000
+  wrote data/en-ru/train.jsonl 817,631
+Generating dev split:   0%|          | 0/997 [00:00<?, ? examples/s]Generating dev split: 100%|██████████| 997/997 [00:00<00:00, 113602.85 examples/s]
+Generating devtest split:   0%|          | 0/1012 [00:00<?, ? examples/s]Generating devtest split: 100%|██████████| 1012/1012 [00:00<00:00, 133336.55 examples/s]
+  wrote data/flores/dev.es.jsonl 997
+  wrote data/flores/devtest.es.jsonl 1012
+Generating dev split:   0%|          | 0/997 [00:00<?, ? examples/s]Generating dev split: 100%|██████████| 997/997 [00:00<00:00, 156800.82 examples/s]
+Generating devtest split:   0%|          | 0/1012 [00:00<?, ? examples/s]Generating devtest split: 100%|██████████| 1012/1012 [00:00<00:00, 150898.92 examples/s]
+  wrote data/flores/dev.pt.jsonl 997
+  wrote data/flores/devtest.pt.jsonl 1012
+Generating dev split:   0%|          | 0/997 [00:00<?, ? examples/s]Generating dev split: 100%|██████████| 997/997 [00:00<00:00, 132207.43 examples/s]
+Generating devtest split:   0%|          | 0/1012 [00:00<?, ? examples/s]Generating devtest split: 100%|██████████| 1012/1012 [00:00<00:00, 141341.80 examples/s]
+  wrote data/flores/dev.it.jsonl 997
+  wrote data/flores/devtest.it.jsonl 1012
+Generating dev split:   0%|          | 0/997 [00:00<?, ? examples/s]Generating dev split: 100%|██████████| 997/997 [00:00<00:00, 155871.52 examples/s]
+Generating devtest split:   0%|          | 0/1012 [00:00<?, ? examples/s]Generating devtest split: 100%|██████████| 1012/1012 [00:00<00:00, 129626.99 examples/s]
+  wrote data/flores/dev.fr.jsonl 997
+  wrote data/flores/devtest.fr.jsonl 1012
+Generating dev split:   0%|          | 0/997 [00:00<?, ? examples/s]Generating dev split: 100%|██████████| 997/997 [00:00<00:00, 147675.29 examples/s]
+Generating devtest split:   0%|          | 0/1012 [00:00<?, ? examples/s]Generating devtest split: 100%|██████████| 1012/1012 [00:00<00:00, 158039.90 examples/s]
+  wrote data/flores/dev.ro.jsonl 997
+  wrote data/flores/devtest.ro.jsonl 1012
+Generating dev split:   0%|          | 0/997 [00:00<?, ? examples/s]Generating dev split: 100%|██████████| 997/997 [00:00<00:00, 117675.63 examples/s]
+Generating devtest split:   0%|          | 0/1012 [00:00<?, ? examples/s]Generating devtest split: 100%|██████████| 1012/1012 [00:00<00:00, 156634.40 examples/s]
+  wrote data/flores/dev.de.jsonl 997
+  wrote data/flores/devtest.de.jsonl 1012
+Generating dev split:   0%|          | 0/997 [00:00<?, ? examples/s]Generating dev split: 100%|██████████| 997/997 [00:00<00:00, 129424.98 examples/s]
+Generating devtest split:   0%|          | 0/1012 [00:00<?, ? examples/s]Generating devtest split: 100%|██████████| 1012/1012 [00:00<00:00, 150273.87 examples/s]
+  wrote data/flores/dev.ru.jsonl 997
+  wrote data/flores/devtest.ru.jsonl 1012
+building the held-out language indonesian
+Generating test split:   0%|          | 0/2000 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 2000/2000 [00:00<00:00, 298251.01 examples/s]
+Generating train split:   0%|          | 0/1000000 [00:00<?, ? examples/s]Generating train split:   8%|▊         | 82000/1000000 [00:00<00:01, 806430.49 examples/s]Generating train split:  21%|██        | 207000/1000000 [00:00<00:00, 1057958.42 examples/s]Generating train split:  35%|███▌      | 352000/1000000 [00:00<00:00, 1232963.56 examples/s]Generating train split:  49%|████▊     | 487000/1000000 [00:00<00:00, 1275786.34 examples/s]Generating train split:  68%|██████▊   | 681000/1000000 [00:00<00:00, 1279320.58 examples/s]Generating train split:  83%|████████▎ | 829000/1000000 [00:00<00:00, 1332418.81 examples/s]Generating train split: 100%|█████████▉| 998000/1000000 [00:00<00:00, 1438023.07 examples/s]Generating train split: 100%|██████████| 1000000/1000000 [00:00<00:00, 1317256.47 examples/s]
+Generating validation split:   0%|          | 0/2000 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 2000/2000 [00:00<00:00, 594009.91 examples/s]
+  indonesian: 836,249 clean pairs
+  wrote data/newtask/indonesian/val.jsonl 1,000
+  wrote data/newtask/indonesian/train.jsonl 300,000
+Generating dev split:   0%|          | 0/997 [00:00<?, ? examples/s]Generating dev split: 100%|██████████| 997/997 [00:00<00:00, 108881.97 examples/s]
+Generating devtest split:   0%|          | 0/1012 [00:00<?, ? examples/s]Generating devtest split: 100%|██████████| 1012/1012 [00:00<00:00, 134035.48 examples/s]
+  wrote data/flores/devtest.id.jsonl 1012
+  wrote data/newtask/indonesian/test.jsonl 200
+building the held-out language turkish
+Generating test split:   0%|          | 0/2000 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 2000/2000 [00:00<00:00, 369721.36 examples/s]
+Generating train split:   0%|          | 0/1000000 [00:00<?, ? examples/s]Generating train split:  11%|█▏        | 114000/1000000 [00:00<00:00, 1131556.83 examples/s]Generating train split:  27%|██▋       | 267000/1000000 [00:00<00:00, 1362870.43 examples/s]Generating train split:  44%|████▎     | 436000/1000000 [00:00<00:00, 1505455.35 examples/s]Generating train split:  65%|██████▌   | 652000/1000000 [00:00<00:00, 1467981.42 examples/s]Generating train split:  80%|████████  | 803000/1000000 [00:00<00:00, 1478167.83 examples/s]Generating train split: 100%|██████████| 1000000/1000000 [00:00<00:00, 1409751.39 examples/s]Generating train split: 100%|██████████| 1000000/1000000 [00:00<00:00, 1419750.64 examples/s]
+Generating validation split:   0%|          | 0/2000 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 2000/2000 [00:00<00:00, 616220.38 examples/s]
+  turkish: 892,247 clean pairs
+  wrote data/newtask/turkish/val.jsonl 1,000
+  wrote data/newtask/turkish/train.jsonl 300,000
+Generating dev split:   0%|          | 0/997 [00:00<?, ? examples/s]Generating dev split: 100%|██████████| 997/997 [00:00<00:00, 132748.84 examples/s]
+Generating devtest split:   0%|          | 0/1012 [00:00<?, ? examples/s]Generating devtest split: 100%|██████████| 1012/1012 [00:00<00:00, 194725.92 examples/s]
+  wrote data/flores/devtest.tr.jsonl 1012
+  wrote data/newtask/turkish/test.jsonl 200
+building the held-out language finnish
+Generating test split:   0%|          | 0/2000 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 2000/2000 [00:00<00:00, 219035.15 examples/s]
+Generating train split:   0%|          | 0/1000000 [00:00<?, ? examples/s]Generating train split:   9%|▉         | 93000/1000000 [00:00<00:00, 914685.26 examples/s]Generating train split:  20%|██        | 205000/1000000 [00:00<00:00, 1028583.52 examples/s]Generating train split:  35%|███▌      | 353000/1000000 [00:00<00:00, 1230163.44 examples/s]Generating train split:  48%|████▊     | 481000/1000000 [00:00<00:00, 1248829.72 examples/s]Generating train split:  62%|██████▏   | 619000/1000000 [00:00<00:00, 1293963.83 examples/s]Generating train split:  76%|███████▋  | 763000/1000000 [00:00<00:00, 1338891.07 examples/s]Generating train split:  90%|█████████ | 902000/1000000 [00:00<00:00, 1352125.02 examples/s]Generating train split: 100%|██████████| 1000000/1000000 [00:00<00:00, 1278497.86 examples/s]
+Generating validation split:   0%|          | 0/2000 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 2000/2000 [00:00<00:00, 513410.12 examples/s]
+  finnish: 887,168 clean pairs
+  wrote data/newtask/finnish/val.jsonl 1,000
+  wrote data/newtask/finnish/train.jsonl 300,000
+Generating dev split:   0%|          | 0/997 [00:00<?, ? examples/s]Generating dev split: 100%|██████████| 997/997 [00:00<00:00, 101749.99 examples/s]
+Generating devtest split:   0%|          | 0/1012 [00:00<?, ? examples/s]Generating devtest split: 100%|██████████| 1012/1012 [00:00<00:00, 164699.51 examples/s]
+  wrote data/flores/devtest.fi.jsonl 1012
+  wrote data/newtask/finnish/test.jsonl 200
+building the held-out language korean
+Generating test split:   0%|          | 0/2000 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 2000/2000 [00:00<00:00, 379626.56 examples/s]
+Generating train split:   0%|          | 0/1000000 [00:00<?, ? examples/s]Generating train split:  10%|█         | 103000/1000000 [00:00<00:00, 1021653.45 examples/s]Generating train split:  26%|██▋       | 265000/1000000 [00:00<00:00, 1365155.46 examples/s]Generating train split:  41%|████      | 407000/1000000 [00:00<00:00, 1380843.64 examples/s]Generating train split:  62%|██████▏   | 617000/1000000 [00:00<00:00, 1384869.26 examples/s]Generating train split:  77%|███████▋  | 769000/1000000 [00:00<00:00, 1422829.97 examples/s]Generating train split:  92%|█████████▏| 922000/1000000 [00:00<00:00, 1453745.74 examples/s]Generating train split: 100%|██████████| 1000000/1000000 [00:00<00:00, 1403112.78 examples/s]
+Generating validation split:   0%|          | 0/2000 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 2000/2000 [00:00<00:00, 708676.86 examples/s]
+  korean: 687,206 clean pairs
+  wrote data/newtask/korean/val.jsonl 1,000
+  wrote data/newtask/korean/train.jsonl 300,000
+Generating dev split:   0%|          | 0/997 [00:00<?, ? examples/s]Generating dev split: 100%|██████████| 997/997 [00:00<00:00, 121462.79 examples/s]
+Generating devtest split:   0%|          | 0/1012 [00:00<?, ? examples/s]Generating devtest split: 100%|██████████| 1012/1012 [00:00<00:00, 150417.65 examples/s]
+  wrote data/flores/devtest.ko.jsonl 1012
+  wrote data/newtask/korean/test.jsonl 200
+training tokenizer_v19/spm.model (once; about 15 to 30 minutes)
+  tokenizer text hi: 71,520 lines, 6,000,051 characters
+  tokenizer text mr: 97,679 lines, 6,000,041 characters
+  tokenizer text ne: 127,074 lines, 3,853,392 characters
+  tokenizer text gu: 113,575 lines, 6,000,000 characters
+  tokenizer text pa: 85,867 lines, 6,000,096 characters
+  tokenizer text zh: 235,034 lines, 6,000,000 characters
+  tokenizer text ar: 109,825 lines, 6,000,047 characters
+  tokenizer text es: 109,488 lines, 6,000,066 characters
+  tokenizer text pt: 120,980 lines, 6,000,034 characters
+  tokenizer text it: 114,311 lines, 6,000,032 characters
+  tokenizer text fr: 80,140 lines, 6,000,000 characters
+  tokenizer text ro: 156,511 lines, 6,000,025 characters
+  tokenizer text de: 95,046 lines, 6,000,019 characters
+  tokenizer text ru: 109,315 lines, 6,000,172 characters
+  tokenizer text id: 156,119 lines, 6,000,032 characters
+  tokenizer text tr: 170,734 lines, 6,000,177 characters
+  tokenizer text fi: 143,034 lines, 6,000,035 characters
+  tokenizer text ko: 289,700 lines, 6,000,012 characters
+  tokenizer text en: 110,302 lines, 6,000,710 characters
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796111102.643355    3185 sentencepiece_trainer.cc:149] Starts training with : 
+trainer_spec {
+  input: data/tok_train_v19.txt
+  input_format: 
+  model_prefix: tokenizer_v19/spm_new
+  model_type: UNIGRAM
+  vocab_size: 32000
+  character_coverage: 0.9995
+  input_sentence_size: 6000000
+  shuffle_input_sentence: 1
+  seed_sentencepiece_size: 1000000
+  shrinking_factor: 0.75
+  max_sentence_length: 4096
+  num_threads: 64
+  num_sub_iterations: 2
+  max_sentencepiece_length: 16
+  split_by_unicode_script: 1
+  split_by_number: 1
+  split_by_whitespace: 1
+  split_digits: 0
+  pretokenization_delimiter: 
+  treat_whitespace_as_suffix: 0
+  allow_whitespace_only_pieces: 0
+  user_defined_symbols: <2hi>
+  user_defined_symbols: <2mr>
+  user_defined_symbols: <2ne>
+  user_defined_symbols: <2gu>
+  user_defined_symbols: <2pa>
+  user_defined_symbols: <2zh>
+  user_defined_symbols: <2ar>
+  user_defined_symbols: <2es>
+  user_defined_symbols: <2pt>
+  user_defined_symbols: <2it>
+  user_defined_symbols: <2fr>
+  user_defined_symbols: <2ro>
+  user_defined_symbols: <2de>
+  user_defined_symbols: <2ru>
+  required_chars: 
+  byte_fallback: 1
+  auto_character_coverage: 0
+  vocabulary_output_piece_score: 1
+  seed_sentencepieces_file: 
+  hard_vocab_limit: 1
+  use_all_vocab: 0
+  unk_id: 1
+  bos_id: 2
+  eos_id: 3
+  pad_id: 0
+  unk_piece: <unk>
+  bos_piece: <s>
+  eos_piece: </s>
+  pad_piece: <pad>
+  unk_surface:  ⁇ 
+}
+normalizer_spec {
+  name: identity
+  add_dummy_prefix: 1
+  remove_extra_whitespaces: 1
+  escape_whitespaces: 1
+  normalization_rule_tsv: 
+}
+denormalizer_spec {}
+I0000 00:00:1796111102.643402    3185 trainer_interface.cc:389] SentenceIterator is not specified. Using MultiFileSentenceIterator.
+I0000 00:00:1796111102.643437    3185 trainer_interface.cc:232] Loading corpus: data/tok_train_v19.txt
+I0000 00:00:1796111102.799139    3185 trainer_interface.cc:194] Loaded 1000000 lines
+I0000 00:00:1796111102.863390    3185 trainer_interface.cc:430] Reserved chars are found. Skipped: 琌パㄇ... ㄤい祇▅眏Ё 硋亥рΜ砆Μ璅璍临穦虫縒ネ.
+I0000 00:00:1796111103.000981    3185 trainer_interface.cc:194] Loaded 2000000 lines
+W0000 00:00:1796111103.133714    3185 trainer_interface.cc:169] Too many sentences are loaded! (2496253), which may slow down training.
+W0000 00:00:1796111103.133732    3185 trainer_interface.cc:171] Consider using --input_sentence_size=<size> and --shuffle_input_sentence=true.
+W0000 00:00:1796111103.133734    3185 trainer_interface.cc:174] They allow to randomly sample <size> sentences from the entire corpus.
+I0000 00:00:1796111103.133736    3185 trainer_interface.cc:446] Loaded all 2496253 sentences
+I0000 00:00:1796111103.133744    3185 trainer_interface.cc:461] Adding meta_piece: <pad>
+I0000 00:00:1796111103.133747    3185 trainer_interface.cc:461] Adding meta_piece: <unk>
+I0000 00:00:1796111103.133749    3185 trainer_interface.cc:461] Adding meta_piece: <s>
+I0000 00:00:1796111103.133752    3185 trainer_interface.cc:461] Adding meta_piece: </s>
+I0000 00:00:1796111103.133754    3185 trainer_interface.cc:461] Adding meta_piece: <2hi>
+I0000 00:00:1796111103.133757    3185 trainer_interface.cc:461] Adding meta_piece: <2mr>
+I0000 00:00:1796111103.133759    3185 trainer_interface.cc:461] Adding meta_piece: <2ne>
+I0000 00:00:1796111103.133761    3185 trainer_interface.cc:461] Adding meta_piece: <2gu>
+I0000 00:00:1796111103.133763    3185 trainer_interface.cc:461] Adding meta_piece: <2pa>
+I0000 00:00:1796111103.133765    3185 trainer_interface.cc:461] Adding meta_piece: <2zh>
+I0000 00:00:1796111103.133767    3185 trainer_interface.cc:461] Adding meta_piece: <2ar>
+I0000 00:00:1796111103.133769    3185 trainer_interface.cc:461] Adding meta_piece: <2es>
+I0000 00:00:1796111103.133771    3185 trainer_interface.cc:461] Adding meta_piece: <2pt>
+I0000 00:00:1796111103.133782    3185 trainer_interface.cc:461] Adding meta_piece: <2it>
+I0000 00:00:1796111103.133783    3185 trainer_interface.cc:461] Adding meta_piece: <2fr>
+I0000 00:00:1796111103.133785    3185 trainer_interface.cc:461] Adding meta_piece: <2ro>
+I0000 00:00:1796111103.133787    3185 trainer_interface.cc:461] Adding meta_piece: <2de>
+I0000 00:00:1796111103.133790    3185 trainer_interface.cc:461] Adding meta_piece: <2ru>
+I0000 00:00:1796111103.133792    3185 trainer_interface.cc:461] Adding meta_piece: <0x00>
+I0000 00:00:1796111103.133794    3185 trainer_interface.cc:461] Adding meta_piece: <0x01>
+I0000 00:00:1796111103.133795    3185 trainer_interface.cc:461] Adding meta_piece: <0x02>
+I0000 00:00:1796111103.133797    3185 trainer_interface.cc:461] Adding meta_piece: <0x03>
+I0000 00:00:1796111103.133801    3185 trainer_interface.cc:461] Adding meta_piece: <0x04>
+I0000 00:00:1796111103.133803    3185 trainer_interface.cc:461] Adding meta_piece: <0x05>
+I0000 00:00:1796111103.133805    3185 trainer_interface.cc:461] Adding meta_piece: <0x06>
+I0000 00:00:1796111103.133807    3185 trainer_interface.cc:461] Adding meta_piece: <0x07>
+I0000 00:00:1796111103.133808    3185 trainer_interface.cc:461] Adding meta_piece: <0x08>
+I0000 00:00:1796111103.133810    3185 trainer_interface.cc:461] Adding meta_piece: <0x09>
+I0000 00:00:1796111103.133812    3185 trainer_interface.cc:461] Adding meta_piece: <0x0A>
+I0000 00:00:1796111103.133814    3185 trainer_interface.cc:461] Adding meta_piece: <0x0B>
+I0000 00:00:1796111103.133816    3185 trainer_interface.cc:461] Adding meta_piece: <0x0C>
+I0000 00:00:1796111103.133817    3185 trainer_interface.cc:461] Adding meta_piece: <0x0D>
+I0000 00:00:1796111103.133819    3185 trainer_interface.cc:461] Adding meta_piece: <0x0E>
+I0000 00:00:1796111103.133822    3185 trainer_interface.cc:461] Adding meta_piece: <0x0F>
+I0000 00:00:1796111103.133823    3185 trainer_interface.cc:461] Adding meta_piece: <0x10>
+I0000 00:00:1796111103.133825    3185 trainer_interface.cc:461] Adding meta_piece: <0x11>
+I0000 00:00:1796111103.133827    3185 trainer_interface.cc:461] Adding meta_piece: <0x12>
+I0000 00:00:1796111103.133829    3185 trainer_interface.cc:461] Adding meta_piece: <0x13>
+I0000 00:00:1796111103.133831    3185 trainer_interface.cc:461] Adding meta_piece: <0x14>
+I0000 00:00:1796111103.133832    3185 trainer_interface.cc:461] Adding meta_piece: <0x15>
+I0000 00:00:1796111103.133834    3185 trainer_interface.cc:461] Adding meta_piece: <0x16>
+I0000 00:00:1796111103.133836    3185 trainer_interface.cc:461] Adding meta_piece: <0x17>
+I0000 00:00:1796111103.133840    3185 trainer_interface.cc:461] Adding meta_piece: <0x18>
+I0000 00:00:1796111103.133841    3185 trainer_interface.cc:461] Adding meta_piece: <0x19>
+I0000 00:00:1796111103.133843    3185 trainer_interface.cc:461] Adding meta_piece: <0x1A>
+I0000 00:00:1796111103.133845    3185 trainer_interface.cc:461] Adding meta_piece: <0x1B>
+I0000 00:00:1796111103.133846    3185 trainer_interface.cc:461] Adding meta_piece: <0x1C>
+I0000 00:00:1796111103.133848    3185 trainer_interface.cc:461] Adding meta_piece: <0x1D>
+I0000 00:00:1796111103.133850    3185 trainer_interface.cc:461] Adding meta_piece: <0x1E>
+I0000 00:00:1796111103.133852    3185 trainer_interface.cc:461] Adding meta_piece: <0x1F>
+I0000 00:00:1796111103.133854    3185 trainer_interface.cc:461] Adding meta_piece: <0x20>
+I0000 00:00:1796111103.133856    3185 trainer_interface.cc:461] Adding meta_piece: <0x21>
+I0000 00:00:1796111103.133857    3185 trainer_interface.cc:461] Adding meta_piece: <0x22>
+I0000 00:00:1796111103.133859    3185 trainer_interface.cc:461] Adding meta_piece: <0x23>
+I0000 00:00:1796111103.133861    3185 trainer_interface.cc:461] Adding meta_piece: <0x24>
+I0000 00:00:1796111103.133863    3185 trainer_interface.cc:461] Adding meta_piece: <0x25>
+I0000 00:00:1796111103.133864    3185 trainer_interface.cc:461] Adding meta_piece: <0x26>
+I0000 00:00:1796111103.133867    3185 trainer_interface.cc:461] Adding meta_piece: <0x27>
+I0000 00:00:1796111103.133872    3185 trainer_interface.cc:461] Adding meta_piece: <0x28>
+I0000 00:00:1796111103.133874    3185 trainer_interface.cc:461] Adding meta_piece: <0x29>
+I0000 00:00:1796111103.133876    3185 trainer_interface.cc:461] Adding meta_piece: <0x2A>
+I0000 00:00:1796111103.133878    3185 trainer_interface.cc:461] Adding meta_piece: <0x2B>
+I0000 00:00:1796111103.133880    3185 trainer_interface.cc:461] Adding meta_piece: <0x2C>
+I0000 00:00:1796111103.133883    3185 trainer_interface.cc:461] Adding meta_piece: <0x2D>
+I0000 00:00:1796111103.133885    3185 trainer_interface.cc:461] Adding meta_piece: <0x2E>
+I0000 00:00:1796111103.133888    3185 trainer_interface.cc:461] Adding meta_piece: <0x2F>
+I0000 00:00:1796111103.133890    3185 trainer_interface.cc:461] Adding meta_piece: <0x30>
+I0000 00:00:1796111103.133892    3185 trainer_interface.cc:461] Adding meta_piece: <0x31>
+I0000 00:00:1796111103.133893    3185 trainer_interface.cc:461] Adding meta_piece: <0x32>
+I0000 00:00:1796111103.133895    3185 trainer_interface.cc:461] Adding meta_piece: <0x33>
+I0000 00:00:1796111103.133897    3185 trainer_interface.cc:461] Adding meta_piece: <0x34>
+I0000 00:00:1796111103.133899    3185 trainer_interface.cc:461] Adding meta_piece: <0x35>
+I0000 00:00:1796111103.133900    3185 trainer_interface.cc:461] Adding meta_piece: <0x36>
+I0000 00:00:1796111103.133903    3185 trainer_interface.cc:461] Adding meta_piece: <0x37>
+I0000 00:00:1796111103.133905    3185 trainer_interface.cc:461] Adding meta_piece: <0x38>
+I0000 00:00:1796111103.133906    3185 trainer_interface.cc:461] Adding meta_piece: <0x39>
+I0000 00:00:1796111103.133908    3185 trainer_interface.cc:461] Adding meta_piece: <0x3A>
+I0000 00:00:1796111103.133910    3185 trainer_interface.cc:461] Adding meta_piece: <0x3B>
+I0000 00:00:1796111103.133911    3185 trainer_interface.cc:461] Adding meta_piece: <0x3C>
+I0000 00:00:1796111103.133913    3185 trainer_interface.cc:461] Adding meta_piece: <0x3D>
+I0000 00:00:1796111103.133915    3185 trainer_interface.cc:461] Adding meta_piece: <0x3E>
+I0000 00:00:1796111103.133917    3185 trainer_interface.cc:461] Adding meta_piece: <0x3F>
+I0000 00:00:1796111103.133919    3185 trainer_interface.cc:461] Adding meta_piece: <0x40>
+I0000 00:00:1796111103.133921    3185 trainer_interface.cc:461] Adding meta_piece: <0x41>
+I0000 00:00:1796111103.133923    3185 trainer_interface.cc:461] Adding meta_piece: <0x42>
+I0000 00:00:1796111103.133924    3185 trainer_interface.cc:461] Adding meta_piece: <0x43>
+I0000 00:00:1796111103.133928    3185 trainer_interface.cc:461] Adding meta_piece: <0x44>
+I0000 00:00:1796111103.133930    3185 trainer_interface.cc:461] Adding meta_piece: <0x45>
+I0000 00:00:1796111103.133931    3185 trainer_interface.cc:461] Adding meta_piece: <0x46>
+I0000 00:00:1796111103.133934    3185 trainer_interface.cc:461] Adding meta_piece: <0x47>
+I0000 00:00:1796111103.133935    3185 trainer_interface.cc:461] Adding meta_piece: <0x48>
+I0000 00:00:1796111103.133937    3185 trainer_interface.cc:461] Adding meta_piece: <0x49>
+I0000 00:00:1796111103.133939    3185 trainer_interface.cc:461] Adding meta_piece: <0x4A>
+I0000 00:00:1796111103.133941    3185 trainer_interface.cc:461] Adding meta_piece: <0x4B>
+I0000 00:00:1796111103.133943    3185 trainer_interface.cc:461] Adding meta_piece: <0x4C>
+I0000 00:00:1796111103.133944    3185 trainer_interface.cc:461] Adding meta_piece: <0x4D>
+I0000 00:00:1796111103.133946    3185 trainer_interface.cc:461] Adding meta_piece: <0x4E>
+I0000 00:00:1796111103.133949    3185 trainer_interface.cc:461] Adding meta_piece: <0x4F>
+I0000 00:00:1796111103.133950    3185 trainer_interface.cc:461] Adding meta_piece: <0x50>
+I0000 00:00:1796111103.133952    3185 trainer_interface.cc:461] Adding meta_piece: <0x51>
+I0000 00:00:1796111103.133954    3185 trainer_interface.cc:461] Adding meta_piece: <0x52>
+I0000 00:00:1796111103.133956    3185 trainer_interface.cc:461] Adding meta_piece: <0x53>
+I0000 00:00:1796111103.133957    3185 trainer_interface.cc:461] Adding meta_piece: <0x54>
+I0000 00:00:1796111103.133959    3185 trainer_interface.cc:461] Adding meta_piece: <0x55>
+I0000 00:00:1796111103.133962    3185 trainer_interface.cc:461] Adding meta_piece: <0x56>
+I0000 00:00:1796111103.133965    3185 trainer_interface.cc:461] Adding meta_piece: <0x57>
+I0000 00:00:1796111103.133968    3185 trainer_interface.cc:461] Adding meta_piece: <0x58>
+I0000 00:00:1796111103.133970    3185 trainer_interface.cc:461] Adding meta_piece: <0x59>
+I0000 00:00:1796111103.133972    3185 trainer_interface.cc:461] Adding meta_piece: <0x5A>
+I0000 00:00:1796111103.133974    3185 trainer_interface.cc:461] Adding meta_piece: <0x5B>
+I0000 00:00:1796111103.133975    3185 trainer_interface.cc:461] Adding meta_piece: <0x5C>
+I0000 00:00:1796111103.133977    3185 trainer_interface.cc:461] Adding meta_piece: <0x5D>
+I0000 00:00:1796111103.133979    3185 trainer_interface.cc:461] Adding meta_piece: <0x5E>
+I0000 00:00:1796111103.133981    3185 trainer_interface.cc:461] Adding meta_piece: <0x5F>
+I0000 00:00:1796111103.133983    3185 trainer_interface.cc:461] Adding meta_piece: <0x60>
+I0000 00:00:1796111103.133984    3185 trainer_interface.cc:461] Adding meta_piece: <0x61>
+I0000 00:00:1796111103.133986    3185 trainer_interface.cc:461] Adding meta_piece: <0x62>
+I0000 00:00:1796111103.133988    3185 trainer_interface.cc:461] Adding meta_piece: <0x63>
+I0000 00:00:1796111103.133990    3185 trainer_interface.cc:461] Adding meta_piece: <0x64>
+I0000 00:00:1796111103.133992    3185 trainer_interface.cc:461] Adding meta_piece: <0x65>
+I0000 00:00:1796111103.133993    3185 trainer_interface.cc:461] Adding meta_piece: <0x66>
+I0000 00:00:1796111103.133995    3185 trainer_interface.cc:461] Adding meta_piece: <0x67>
+I0000 00:00:1796111103.133997    3185 trainer_interface.cc:461] Adding meta_piece: <0x68>
+I0000 00:00:1796111103.133999    3185 trainer_interface.cc:461] Adding meta_piece: <0x69>
+I0000 00:00:1796111103.134000    3185 trainer_interface.cc:461] Adding meta_piece: <0x6A>
+I0000 00:00:1796111103.134002    3185 trainer_interface.cc:461] Adding meta_piece: <0x6B>
+I0000 00:00:1796111103.134004    3185 trainer_interface.cc:461] Adding meta_piece: <0x6C>
+I0000 00:00:1796111103.134007    3185 trainer_interface.cc:461] Adding meta_piece: <0x6D>
+I0000 00:00:1796111103.134009    3185 trainer_interface.cc:461] Adding meta_piece: <0x6E>
+I0000 00:00:1796111103.134012    3185 trainer_interface.cc:461] Adding meta_piece: <0x6F>
+I0000 00:00:1796111103.134013    3185 trainer_interface.cc:461] Adding meta_piece: <0x70>
+I0000 00:00:1796111103.134015    3185 trainer_interface.cc:461] Adding meta_piece: <0x71>
+I0000 00:00:1796111103.134017    3185 trainer_interface.cc:461] Adding meta_piece: <0x72>
+I0000 00:00:1796111103.134019    3185 trainer_interface.cc:461] Adding meta_piece: <0x73>
+I0000 00:00:1796111103.134020    3185 trainer_interface.cc:461] Adding meta_piece: <0x74>
+I0000 00:00:1796111103.134022    3185 trainer_interface.cc:461] Adding meta_piece: <0x75>
+I0000 00:00:1796111103.134024    3185 trainer_interface.cc:461] Adding meta_piece: <0x76>
+I0000 00:00:1796111103.134026    3185 trainer_interface.cc:461] Adding meta_piece: <0x77>
+I0000 00:00:1796111103.134028    3185 trainer_interface.cc:461] Adding meta_piece: <0x78>
+I0000 00:00:1796111103.134029    3185 trainer_interface.cc:461] Adding meta_piece: <0x79>
+I0000 00:00:1796111103.134031    3185 trainer_interface.cc:461] Adding meta_piece: <0x7A>
+I0000 00:00:1796111103.134033    3185 trainer_interface.cc:461] Adding meta_piece: <0x7B>
+I0000 00:00:1796111103.134035    3185 trainer_interface.cc:461] Adding meta_piece: <0x7C>
+I0000 00:00:1796111103.134036    3185 trainer_interface.cc:461] Adding meta_piece: <0x7D>
+I0000 00:00:1796111103.134038    3185 trainer_interface.cc:461] Adding meta_piece: <0x7E>
+I0000 00:00:1796111103.134041    3185 trainer_interface.cc:461] Adding meta_piece: <0x7F>
+I0000 00:00:1796111103.134042    3185 trainer_interface.cc:461] Adding meta_piece: <0x80>
+I0000 00:00:1796111103.134044    3185 trainer_interface.cc:461] Adding meta_piece: <0x81>
+I0000 00:00:1796111103.134046    3185 trainer_interface.cc:461] Adding meta_piece: <0x82>
+I0000 00:00:1796111103.134049    3185 trainer_interface.cc:461] Adding meta_piece: <0x83>
+I0000 00:00:1796111103.134053    3185 trainer_interface.cc:461] Adding meta_piece: <0x84>
+I0000 00:00:1796111103.134054    3185 trainer_interface.cc:461] Adding meta_piece: <0x85>
+I0000 00:00:1796111103.134056    3185 trainer_interface.cc:461] Adding meta_piece: <0x86>
+I0000 00:00:1796111103.134058    3185 trainer_interface.cc:461] Adding meta_piece: <0x87>
+I0000 00:00:1796111103.134060    3185 trainer_interface.cc:461] Adding meta_piece: <0x88>
+I0000 00:00:1796111103.134062    3185 trainer_interface.cc:461] Adding meta_piece: <0x89>
+I0000 00:00:1796111103.134063    3185 trainer_interface.cc:461] Adding meta_piece: <0x8A>
+I0000 00:00:1796111103.134065    3185 trainer_interface.cc:461] Adding meta_piece: <0x8B>
+I0000 00:00:1796111103.134067    3185 trainer_interface.cc:461] Adding meta_piece: <0x8C>
+I0000 00:00:1796111103.134069    3185 trainer_interface.cc:461] Adding meta_piece: <0x8D>
+I0000 00:00:1796111103.134070    3185 trainer_interface.cc:461] Adding meta_piece: <0x8E>
+I0000 00:00:1796111103.134073    3185 trainer_interface.cc:461] Adding meta_piece: <0x8F>
+I0000 00:00:1796111103.134075    3185 trainer_interface.cc:461] Adding meta_piece: <0x90>
+I0000 00:00:1796111103.134077    3185 trainer_interface.cc:461] Adding meta_piece: <0x91>
+I0000 00:00:1796111103.134078    3185 trainer_interface.cc:461] Adding meta_piece: <0x92>
+I0000 00:00:1796111103.134080    3185 trainer_interface.cc:461] Adding meta_piece: <0x93>
+I0000 00:00:1796111103.134082    3185 trainer_interface.cc:461] Adding meta_piece: <0x94>
+I0000 00:00:1796111103.134083    3185 trainer_interface.cc:461] Adding meta_piece: <0x95>
+I0000 00:00:1796111103.134085    3185 trainer_interface.cc:461] Adding meta_piece: <0x96>
+I0000 00:00:1796111103.134087    3185 trainer_interface.cc:461] Adding meta_piece: <0x97>
+I0000 00:00:1796111103.134090    3185 trainer_interface.cc:461] Adding meta_piece: <0x98>
+I0000 00:00:1796111103.134092    3185 trainer_interface.cc:461] Adding meta_piece: <0x99>
+I0000 00:00:1796111103.134094    3185 trainer_interface.cc:461] Adding meta_piece: <0x9A>
+I0000 00:00:1796111103.134095    3185 trainer_interface.cc:461] Adding meta_piece: <0x9B>
+I0000 00:00:1796111103.134097    3185 trainer_interface.cc:461] Adding meta_piece: <0x9C>
+I0000 00:00:1796111103.134099    3185 trainer_interface.cc:461] Adding meta_piece: <0x9D>
+I0000 00:00:1796111103.134101    3185 trainer_interface.cc:461] Adding meta_piece: <0x9E>
+I0000 00:00:1796111103.134103    3185 trainer_interface.cc:461] Adding meta_piece: <0x9F>
+I0000 00:00:1796111103.134104    3185 trainer_interface.cc:461] Adding meta_piece: <0xA0>
+I0000 00:00:1796111103.134106    3185 trainer_interface.cc:461] Adding meta_piece: <0xA1>
+I0000 00:00:1796111103.134108    3185 trainer_interface.cc:461] Adding meta_piece: <0xA2>
+I0000 00:00:1796111103.134110    3185 trainer_interface.cc:461] Adding meta_piece: <0xA3>
+I0000 00:00:1796111103.134111    3185 trainer_interface.cc:461] Adding meta_piece: <0xA4>
+I0000 00:00:1796111103.134113    3185 trainer_interface.cc:461] Adding meta_piece: <0xA5>
+I0000 00:00:1796111103.134115    3185 trainer_interface.cc:461] Adding meta_piece: <0xA6>
+I0000 00:00:1796111103.134117    3185 trainer_interface.cc:461] Adding meta_piece: <0xA7>
+I0000 00:00:1796111103.134119    3185 trainer_interface.cc:461] Adding meta_piece: <0xA8>
+I0000 00:00:1796111103.134120    3185 trainer_interface.cc:461] Adding meta_piece: <0xA9>
+I0000 00:00:1796111103.134122    3185 trainer_interface.cc:461] Adding meta_piece: <0xAA>
+I0000 00:00:1796111103.134124    3185 trainer_interface.cc:461] Adding meta_piece: <0xAB>
+I0000 00:00:1796111103.134126    3185 trainer_interface.cc:461] Adding meta_piece: <0xAC>
+I0000 00:00:1796111103.134128    3185 trainer_interface.cc:461] Adding meta_piece: <0xAD>
+I0000 00:00:1796111103.134129    3185 trainer_interface.cc:461] Adding meta_piece: <0xAE>
+I0000 00:00:1796111103.134132    3185 trainer_interface.cc:461] Adding meta_piece: <0xAF>
+I0000 00:00:1796111103.134134    3185 trainer_interface.cc:461] Adding meta_piece: <0xB0>
+I0000 00:00:1796111103.134137    3185 trainer_interface.cc:461] Adding meta_piece: <0xB1>
+I0000 00:00:1796111103.134139    3185 trainer_interface.cc:461] Adding meta_piece: <0xB2>
+I0000 00:00:1796111103.134141    3185 trainer_interface.cc:461] Adding meta_piece: <0xB3>
+I0000 00:00:1796111103.134142    3185 trainer_interface.cc:461] Adding meta_piece: <0xB4>
+I0000 00:00:1796111103.134144    3185 trainer_interface.cc:461] Adding meta_piece: <0xB5>
+I0000 00:00:1796111103.134146    3185 trainer_interface.cc:461] Adding meta_piece: <0xB6>
+I0000 00:00:1796111103.134148    3185 trainer_interface.cc:461] Adding meta_piece: <0xB7>
+I0000 00:00:1796111103.134150    3185 trainer_interface.cc:461] Adding meta_piece: <0xB8>
+I0000 00:00:1796111103.134151    3185 trainer_interface.cc:461] Adding meta_piece: <0xB9>
+I0000 00:00:1796111103.134153    3185 trainer_interface.cc:461] Adding meta_piece: <0xBA>
+I0000 00:00:1796111103.134155    3185 trainer_interface.cc:461] Adding meta_piece: <0xBB>
+I0000 00:00:1796111103.134157    3185 trainer_interface.cc:461] Adding meta_piece: <0xBC>
+I0000 00:00:1796111103.134159    3185 trainer_interface.cc:461] Adding meta_piece: <0xBD>
+I0000 00:00:1796111103.134160    3185 trainer_interface.cc:461] Adding meta_piece: <0xBE>
+I0000 00:00:1796111103.134163    3185 trainer_interface.cc:461] Adding meta_piece: <0xBF>
+I0000 00:00:1796111103.134164    3185 trainer_interface.cc:461] Adding meta_piece: <0xC0>
+I0000 00:00:1796111103.134166    3185 trainer_interface.cc:461] Adding meta_piece: <0xC1>
+I0000 00:00:1796111103.134168    3185 trainer_interface.cc:461] Adding meta_piece: <0xC2>
+I0000 00:00:1796111103.134170    3185 trainer_interface.cc:461] Adding meta_piece: <0xC3>
+I0000 00:00:1796111103.134173    3185 trainer_interface.cc:461] Adding meta_piece: <0xC4>
+I0000 00:00:1796111103.134175    3185 trainer_interface.cc:461] Adding meta_piece: <0xC5>
+I0000 00:00:1796111103.134177    3185 trainer_interface.cc:461] Adding meta_piece: <0xC6>
+I0000 00:00:1796111103.134179    3185 trainer_interface.cc:461] Adding meta_piece: <0xC7>
+I0000 00:00:1796111103.134180    3185 trainer_interface.cc:461] Adding meta_piece: <0xC8>
+I0000 00:00:1796111103.134182    3185 trainer_interface.cc:461] Adding meta_piece: <0xC9>
+I0000 00:00:1796111103.134184    3185 trainer_interface.cc:461] Adding meta_piece: <0xCA>
+I0000 00:00:1796111103.134186    3185 trainer_interface.cc:461] Adding meta_piece: <0xCB>
+I0000 00:00:1796111103.134187    3185 trainer_interface.cc:461] Adding meta_piece: <0xCC>
+I0000 00:00:1796111103.134189    3185 trainer_interface.cc:461] Adding meta_piece: <0xCD>
+I0000 00:00:1796111103.134191    3185 trainer_interface.cc:461] Adding meta_piece: <0xCE>
+I0000 00:00:1796111103.134193    3185 trainer_interface.cc:461] Adding meta_piece: <0xCF>
+I0000 00:00:1796111103.134195    3185 trainer_interface.cc:461] Adding meta_piece: <0xD0>
+I0000 00:00:1796111103.134197    3185 trainer_interface.cc:461] Adding meta_piece: <0xD1>
+I0000 00:00:1796111103.134199    3185 trainer_interface.cc:461] Adding meta_piece: <0xD2>
+I0000 00:00:1796111103.134201    3185 trainer_interface.cc:461] Adding meta_piece: <0xD3>
+I0000 00:00:1796111103.134202    3185 trainer_interface.cc:461] Adding meta_piece: <0xD4>
+I0000 00:00:1796111103.134204    3185 trainer_interface.cc:461] Adding meta_piece: <0xD5>
+I0000 00:00:1796111103.134206    3185 trainer_interface.cc:461] Adding meta_piece: <0xD6>
+I0000 00:00:1796111103.134208    3185 trainer_interface.cc:461] Adding meta_piece: <0xD7>
+I0000 00:00:1796111103.134210    3185 trainer_interface.cc:461] Adding meta_piece: <0xD8>
+I0000 00:00:1796111103.134211    3185 trainer_interface.cc:461] Adding meta_piece: <0xD9>
+I0000 00:00:1796111103.134213    3185 trainer_interface.cc:461] Adding meta_piece: <0xDA>
+I0000 00:00:1796111103.134215    3185 trainer_interface.cc:461] Adding meta_piece: <0xDB>
+I0000 00:00:1796111103.134217    3185 trainer_interface.cc:461] Adding meta_piece: <0xDC>
+I0000 00:00:1796111103.134218    3185 trainer_interface.cc:461] Adding meta_piece: <0xDD>
+I0000 00:00:1796111103.134222    3185 trainer_interface.cc:461] Adding meta_piece: <0xDE>
+I0000 00:00:1796111103.134224    3185 trainer_interface.cc:461] Adding meta_piece: <0xDF>
+I0000 00:00:1796111103.134226    3185 trainer_interface.cc:461] Adding meta_piece: <0xE0>
+I0000 00:00:1796111103.134227    3185 trainer_interface.cc:461] Adding meta_piece: <0xE1>
+I0000 00:00:1796111103.134229    3185 trainer_interface.cc:461] Adding meta_piece: <0xE2>
+I0000 00:00:1796111103.134231    3185 trainer_interface.cc:461] Adding meta_piece: <0xE3>
+I0000 00:00:1796111103.134233    3185 trainer_interface.cc:461] Adding meta_piece: <0xE4>
+I0000 00:00:1796111103.134234    3185 trainer_interface.cc:461] Adding meta_piece: <0xE5>
+I0000 00:00:1796111103.134236    3185 trainer_interface.cc:461] Adding meta_piece: <0xE6>
+I0000 00:00:1796111103.134238    3185 trainer_interface.cc:461] Adding meta_piece: <0xE7>
+I0000 00:00:1796111103.134240    3185 trainer_interface.cc:461] Adding meta_piece: <0xE8>
+I0000 00:00:1796111103.134242    3185 trainer_interface.cc:461] Adding meta_piece: <0xE9>
+I0000 00:00:1796111103.134243    3185 trainer_interface.cc:461] Adding meta_piece: <0xEA>
+I0000 00:00:1796111103.134245    3185 trainer_interface.cc:461] Adding meta_piece: <0xEB>
+I0000 00:00:1796111103.134247    3185 trainer_interface.cc:461] Adding meta_piece: <0xEC>
+I0000 00:00:1796111103.134248    3185 trainer_interface.cc:461] Adding meta_piece: <0xED>
+I0000 00:00:1796111103.134250    3185 trainer_interface.cc:461] Adding meta_piece: <0xEE>
+I0000 00:00:1796111103.134252    3185 trainer_interface.cc:461] Adding meta_piece: <0xEF>
+I0000 00:00:1796111103.134254    3185 trainer_interface.cc:461] Adding meta_piece: <0xF0>
+I0000 00:00:1796111103.134256    3185 trainer_interface.cc:461] Adding meta_piece: <0xF1>
+I0000 00:00:1796111103.134257    3185 trainer_interface.cc:461] Adding meta_piece: <0xF2>
+I0000 00:00:1796111103.134259    3185 trainer_interface.cc:461] Adding meta_piece: <0xF3>
+I0000 00:00:1796111103.134261    3185 trainer_interface.cc:461] Adding meta_piece: <0xF4>
+I0000 00:00:1796111103.134262    3185 trainer_interface.cc:461] Adding meta_piece: <0xF5>
+I0000 00:00:1796111103.134264    3185 trainer_interface.cc:461] Adding meta_piece: <0xF6>
+I0000 00:00:1796111103.134266    3185 trainer_interface.cc:461] Adding meta_piece: <0xF7>
+I0000 00:00:1796111103.134268    3185 trainer_interface.cc:461] Adding meta_piece: <0xF8>
+I0000 00:00:1796111103.134270    3185 trainer_interface.cc:461] Adding meta_piece: <0xF9>
+I0000 00:00:1796111103.134272    3185 trainer_interface.cc:461] Adding meta_piece: <0xFA>
+I0000 00:00:1796111103.134273    3185 trainer_interface.cc:461] Adding meta_piece: <0xFB>
+I0000 00:00:1796111103.134275    3185 trainer_interface.cc:461] Adding meta_piece: <0xFC>
+I0000 00:00:1796111103.134277    3185 trainer_interface.cc:461] Adding meta_piece: <0xFD>
+I0000 00:00:1796111103.134279    3185 trainer_interface.cc:461] Adding meta_piece: <0xFE>
+I0000 00:00:1796111103.134280    3185 trainer_interface.cc:461] Adding meta_piece: <0xFF>
+I0000 00:00:1796111103.134340    3185 trainer_interface.cc:466] Normalizing sentences...
+I0000 00:00:1796111103.718466    3185 trainer_interface.cc:575] all chars count=114350679
+I0000 00:00:1796111103.732714    3185 trainer_interface.cc:588] Done: 99.95% characters are covered.
+I0000 00:00:1796111103.734161    3185 trainer_interface.cc:601] Alphabet size=3652
+I0000 00:00:1796111103.735602    3185 trainer_interface.cc:602] Final character coverage=0.9995
+I0000 00:00:1796111103.800921    3185 trainer_interface.cc:655] Done! preprocessed 2496253 sentences.
+I0000 00:00:1796111107.024886    3185 unigram_model_trainer.cc:319] Using explicit seed_sentencepiece_size=1000000
+I0000 00:00:1796111107.026102    3185 unigram_model_trainer.cc:327] Extracting seed sentencepieces (libsais_omp, 64 threads)
+I0000 00:00:1796111107.414955    3185 unigram_model_trainer.cc:373] [Chunk #1] Start processing 229251704 bytes (base_min_freq=2)...
+I0000 00:00:1796111129.146648    3185 unigram_model_trainer.cc:498] [Chunk #1] Finished: Traversed 123028878 LCP nodes -> total unique candidates in heap=3676155
+I0000 00:00:1796111129.219075    3185 unigram_model_trainer.cc:503] Finished processing all 1 chunks. Filtering and sorting top candidates into seed pieces...
+I0000 00:00:1796111131.150947    3185 unigram_model_trainer.cc:514] Initialized 1003652 seed pieces
+I0000 00:00:1796111132.224149    3185 trainer_interface.cc:661] Tokenizing input sentences with whitespace: 2496253
+I0000 00:00:1796111135.032280    3185 trainer_interface.cc:692] Done! 2578795
+I0000 00:00:1796111135.229909    3185 unigram_model_trainer.cc:854] Using 2578795 sentences for EM training
+I0000 00:00:1796111136.661210    3185 unigram_model_trainer.cc:903] EM sub_iter=0 size=626675 obj=17.6198 num_tokens=28511998 bytes/tok=7.95298
+I0000 00:00:1796111137.750875    3185 unigram_model_trainer.cc:903] EM sub_iter=1 size=540937 obj=15.3573 num_tokens=28569357 bytes/tok=7.93702
+I0000 00:00:1796111142.044893    3185 unigram_model_trainer.cc:903] EM sub_iter=0 size=405657 obj=15.3532 num_tokens=28693831 bytes/tok=7.90259
+I0000 00:00:1796111142.912930    3185 unigram_model_trainer.cc:903] EM sub_iter=1 size=405486 obj=15.3349 num_tokens=28704483 bytes/tok=7.89965
+I0000 00:00:1796111146.350275    3185 unigram_model_trainer.cc:903] EM sub_iter=0 size=304111 obj=15.438 num_tokens=29022591 bytes/tok=7.81307
+I0000 00:00:1796111147.088378    3185 unigram_model_trainer.cc:903] EM sub_iter=1 size=304106 obj=15.4104 num_tokens=29026800 bytes/tok=7.81193
+I0000 00:00:1796111149.777867    3185 unigram_model_trainer.cc:903] EM sub_iter=0 size=228079 obj=15.6382 num_tokens=29674123 bytes/tok=7.64152
+I0000 00:00:1796111150.389853    3185 unigram_model_trainer.cc:903] EM sub_iter=1 size=228078 obj=15.5832 num_tokens=29675169 bytes/tok=7.64125
+I0000 00:00:1796111152.481952    3185 unigram_model_trainer.cc:903] EM sub_iter=0 size=171058 obj=15.9042 num_tokens=30545905 bytes/tok=7.42343
+I0000 00:00:1796111153.011750    3185 unigram_model_trainer.cc:903] EM sub_iter=1 size=171057 obj=15.8404 num_tokens=30547498 bytes/tok=7.42305
+I0000 00:00:1796111154.679573    3185 unigram_model_trainer.cc:903] EM sub_iter=0 size=128292 obj=16.2248 num_tokens=31589949 bytes/tok=7.17809
+I0000 00:00:1796111155.147683    3185 unigram_model_trainer.cc:903] EM sub_iter=1 size=128292 obj=16.1504 num_tokens=31589988 bytes/tok=7.17808
+I0000 00:00:1796111156.485595    3185 unigram_model_trainer.cc:903] EM sub_iter=0 size=96219 obj=16.6054 num_tokens=32807789 bytes/tok=6.91163
+I0000 00:00:1796111156.899579    3185 unigram_model_trainer.cc:903] EM sub_iter=1 size=96219 obj=16.5246 num_tokens=32807891 bytes/tok=6.91161
+I0000 00:00:1796111158.010693    3185 unigram_model_trainer.cc:903] EM sub_iter=0 size=72164 obj=17.0363 num_tokens=34191708 bytes/tok=6.63188
+I0000 00:00:1796111158.385917    3185 unigram_model_trainer.cc:903] EM sub_iter=1 size=72164 obj=16.9485 num_tokens=34194184 bytes/tok=6.6314
+I0000 00:00:1796111159.317748    3185 unigram_model_trainer.cc:903] EM sub_iter=0 size=54123 obj=17.5211 num_tokens=35764511 bytes/tok=6.34024
+I0000 00:00:1796111159.659788    3185 unigram_model_trainer.cc:903] EM sub_iter=1 size=54123 obj=17.4244 num_tokens=35765460 bytes/tok=6.34007
+I0000 00:00:1796111160.458688    3185 unigram_model_trainer.cc:903] EM sub_iter=0 size=40592 obj=18.0575 num_tokens=37562918 bytes/tok=6.03668
+I0000 00:00:1796111160.781112    3185 unigram_model_trainer.cc:903] EM sub_iter=1 size=40592 obj=17.9475 num_tokens=37563989 bytes/tok=6.03651
+I0000 00:00:1796111161.285363    3185 unigram_model_trainer.cc:775] PruneUnreachableSentencePieces pruned 0 unreachable pieces out of 35200
+I0000 00:00:1796111161.342551    3185 trainer_interface.cc:755] Saving model: tokenizer_v19/spm_new.model
+I0000 00:00:1796111161.360830    3185 trainer_interface.cc:767] Saving vocabs: tokenizer_v19/spm_new.vocab
+tokenizer check (1,000 validation sentences per language): pieces per word | characters per piece | % byte or unknown pieces
+  hi Hindi        1.63 | 3.14 |  0.03%
+  mr Marathi      2.00 | 3.37 |  0.01%
+  ne Nepali       1.76 | 3.77 |  0.00%
+  gu Gujarati     1.98 | 2.94 |  0.03%
+  pa Punjabi      1.64 | 3.03 |  0.04%
+  zh Chinese     10.72 | 1.46 |  2.59%
+  ar Arabic       2.08 | 2.64 |  0.06%
+  es Spanish      1.77 | 3.29 |  0.01%
+  pt Portuguese   1.81 | 3.16 |  0.07%
+  it Italian      1.86 | 3.24 |  0.02%
+  fr French       1.88 | 3.18 |  0.01%
+  ro Romanian     1.83 | 2.96 |  0.00%
+  de German       2.16 | 3.06 |  0.12%
+  ru Russian      2.43 | 2.74 |  0.06%
+  id Indonesian   1.79 | 3.61 |  0.13%
+  tr Turkish      2.17 | 3.17 |  0.00%
+  fi Finnish      2.42 | 3.07 |  0.00%
+  ko Korean       2.11 | 1.81 |  1.11%
+wrote analysis/v19/token_overlap.csv and tokenizer_check.csv
+  saved to the HF data repo: en-es/val.jsonl
+train.jsonl:   0%|          | 0.00/112M [00:00<?, ?B/s]train.jsonl:   4%|▎         | 4.13M/112M [00:00<00:02, 39.7MB/s]train.jsonl:  14%|█▍        | 16.1M/112M [00:00<00:01, 50.3MB/s]train.jsonl:  29%|██▊       | 32.1M/112M [00:00<00:01, 59.2MB/s]train.jsonl:  38%|███▊      | 42.6M/112M [00:00<00:01, 68.5MB/s]train.jsonl:  44%|████▍     | 49.8M/112M [00:00<00:01, 54.3MB/s]train.jsonl:  57%|█████▋    | 63.5M/112M [00:00<00:00, 72.4MB/s]train.jsonl:  64%|██████▍   | 72.0M/112M [00:01<00:00, 62.3MB/s]train.jsonl:  71%|███████▏  | 80.1M/112M [00:01<00:00, 53.6MB/s]train.jsonl:  86%|████████▌ | 95.9M/112M [00:01<00:00, 74.8MB/s]train.jsonl:  94%|█████████▎| 105M/112M [00:01<00:00, 60.1MB/s] train.jsonl: 100%|██████████| 112M/112M [00:02<00:00, 53.6MB/s]
+  saved to the HF data repo: en-es/train.jsonl
+  saved to the HF data repo: en-pt/val.jsonl
+train.jsonl:   0%|          | 0.00/106M [00:00<?, ?B/s]train.jsonl:  10%|█         | 10.8M/106M [00:00<00:00, 99.2MB/s]train.jsonl:  20%|█▉        | 20.8M/106M [00:00<00:01, 63.9MB/s]train.jsonl:  30%|███       | 32.1M/106M [00:00<00:01, 56.4MB/s]train.jsonl:  45%|████▍     | 47.5M/106M [00:00<00:00, 81.2MB/s]train.jsonl:  54%|█████▍    | 57.2M/106M [00:00<00:00, 66.4MB/s]train.jsonl:  62%|██████▏   | 65.2M/106M [00:01<00:00, 56.7MB/s]train.jsonl:  76%|███████▌  | 79.9M/106M [00:01<00:00, 75.6MB/s]train.jsonl:  84%|████████▍ | 89.2M/106M [00:01<00:00, 63.6MB/s]train.jsonl:  92%|█████████▏| 96.9M/106M [00:01<00:00, 51.7MB/s]train.jsonl: 100%|██████████| 106M/106M [00:01<00:00, 59.3MB/s] 
+  saved to the HF data repo: en-pt/train.jsonl
+  saved to the HF data repo: en-it/val.jsonl
+train.jsonl:   0%|          | 0.00/108M [00:00<?, ?B/s]train.jsonl:  10%|█         | 10.9M/108M [00:00<00:00, 101MB/s]train.jsonl:  20%|█▉        | 21.0M/108M [00:00<00:01, 65.0MB/s]train.jsonl:  30%|██▉       | 32.1M/108M [00:00<00:01, 55.2MB/s]train.jsonl:  45%|████▍     | 48.1M/108M [00:00<00:00, 60.3MB/s]train.jsonl:  60%|█████▉    | 64.1M/108M [00:01<00:00, 61.4MB/s]train.jsonl:  74%|███████▍  | 80.1M/108M [00:01<00:00, 61.9MB/s]train.jsonl:  89%|████████▉ | 96.1M/108M [00:01<00:00, 59.4MB/s]train.jsonl: 100%|██████████| 108M/108M [00:01<00:00, 59.9MB/s] 
+  saved to the HF data repo: en-it/train.jsonl
+  saved to the HF data repo: en-fr/val.jsonl
+train.jsonl:   0%|          | 0.00/140M [00:00<?, ?B/s]train.jsonl:   8%|▊         | 10.8M/140M [00:00<00:01, 100MB/s]train.jsonl:  15%|█▍        | 20.9M/140M [00:00<00:01, 63.0MB/s]train.jsonl:  23%|██▎       | 32.1M/140M [00:00<00:01, 56.3MB/s]train.jsonl:  34%|███▍      | 48.1M/140M [00:00<00:01, 60.8MB/s]train.jsonl:  46%|████▌     | 64.1M/140M [00:01<00:01, 61.6MB/s]train.jsonl:  57%|█████▋    | 80.1M/140M [00:01<00:00, 61.6MB/s]train.jsonl:  68%|██████▊   | 96.1M/140M [00:01<00:00, 63.1MB/s]train.jsonl:  80%|███████▉  | 112M/140M [00:01<00:00, 64.0MB/s] train.jsonl:  91%|█████████ | 128M/140M [00:02<00:00, 61.3MB/s]train.jsonl: 100%|██████████| 140M/140M [00:02<00:00, 55.6MB/s]
+  saved to the HF data repo: en-fr/train.jsonl
+  saved to the HF data repo: en-ro/val.jsonl
+train.jsonl:   0%|          | 0.00/88.7M [00:00<?, ?B/s]train.jsonl:  12%|█▏        | 10.8M/88.7M [00:00<00:00, 103MB/s]train.jsonl:  24%|██▍       | 21.1M/88.7M [00:00<00:01, 61.8MB/s]train.jsonl:  36%|███▌      | 32.1M/88.7M [00:00<00:01, 53.9MB/s]train.jsonl:  54%|█████▍    | 48.1M/88.7M [00:00<00:00, 54.8MB/s]train.jsonl:  72%|███████▏  | 64.1M/88.7M [00:01<00:00, 58.1MB/s]train.jsonl:  90%|█████████ | 80.1M/88.7M [00:01<00:00, 60.5MB/s]train.jsonl: 100%|██████████| 88.7M/88.7M [00:01<00:00, 58.1MB/s]
+  saved to the HF data repo: en-ro/train.jsonl
+  saved to the HF data repo: en-de/val.jsonl
+train.jsonl:   0%|          | 0.00/120M [00:00<?, ?B/s]train.jsonl:  10%|█         | 12.1M/120M [00:00<00:00, 113MB/s]train.jsonl:  19%|█▉        | 23.4M/120M [00:00<00:01, 68.0MB/s]train.jsonl:  27%|██▋       | 32.1M/120M [00:00<00:01, 48.1MB/s]train.jsonl:  39%|███▉      | 47.5M/120M [00:00<00:01, 71.1MB/s]train.jsonl:  47%|████▋     | 56.5M/120M [00:00<00:01, 60.6MB/s]train.jsonl:  53%|█████▎    | 64.1M/120M [00:01<00:01, 50.9MB/s]train.jsonl:  66%|██████▌   | 79.4M/120M [00:01<00:00, 69.8MB/s]train.jsonl:  73%|███████▎  | 88.0M/120M [00:01<00:00, 59.3MB/s]train.jsonl:  80%|███████▉  | 96.1M/120M [00:01<00:00, 51.1MB/s]train.jsonl:  93%|█████████▎| 112M/120M [00:01<00:00, 69.4MB/s] train.jsonl: 100%|█████████▉| 120M/120M [00:01<00:00, 58.5MB/s]train.jsonl: 100%|██████████| 120M/120M [00:02<00:00, 56.8MB/s]
+  saved to the HF data repo: en-de/train.jsonl
+  saved to the HF data repo: en-ru/val.jsonl
+train.jsonl:   0%|          | 0.00/144M [00:00<?, ?B/s]train.jsonl:   7%|▋         | 9.70M/144M [00:00<00:01, 92.5MB/s]train.jsonl:  13%|█▎        | 18.9M/144M [00:00<00:02, 57.1MB/s]train.jsonl:  22%|██▏       | 31.6M/144M [00:00<00:01, 80.5MB/s]train.jsonl:  28%|██▊       | 40.9M/144M [00:00<00:01, 65.0MB/s]train.jsonl:  34%|███▎      | 48.5M/144M [00:00<00:01, 52.8MB/s]train.jsonl:  44%|████▍     | 63.5M/144M [00:00<00:01, 74.6MB/s]train.jsonl:  50%|█████     | 72.7M/144M [00:01<00:01, 65.0MB/s]train.jsonl:  56%|█████▌    | 80.4M/144M [00:01<00:01, 51.4MB/s]train.jsonl:  67%|██████▋   | 96.1M/144M [00:01<00:00, 52.9MB/s]train.jsonl:  78%|███████▊  | 112M/144M [00:01<00:00, 56.8MB/s] train.jsonl:  89%|████████▉ | 128M/144M [00:01<00:00, 73.4MB/s]train.jsonl:  95%|█████████▌| 137M/144M [00:02<00:00, 64.3MB/s]train.jsonl: 100%|██████████| 144M/144M [00:02<00:00, 57.5MB/s]
+  saved to the HF data repo: en-ru/train.jsonl
+train.jsonl:   0%|          | 0.00/29.1M [00:00<?, ?B/s]train.jsonl:  48%|████▊     | 14.0M/29.1M [00:00<00:00, 134MB/s]train.jsonl:  94%|█████████▍| 27.5M/29.1M [00:00<00:00, 79.3MB/s]train.jsonl: 100%|██████████| 29.1M/29.1M [00:00<00:00, 59.9MB/s]
+  saved to the HF data repo: newtask/indonesian/train.jsonl
+  saved to the HF data repo: newtask/indonesian/val.jsonl
+  saved to the HF data repo: newtask/indonesian/test.jsonl
+train.jsonl:   0%|          | 0.00/29.5M [00:00<?, ?B/s]train.jsonl:  38%|███▊      | 11.1M/29.5M [00:00<00:00, 103MB/s]train.jsonl:  73%|███████▎  | 21.4M/29.5M [00:00<00:00, 59.2MB/s]train.jsonl: 100%|██████████| 29.5M/29.5M [00:00<00:00, 55.2MB/s]
+  saved to the HF data repo: newtask/turkish/train.jsonl
+  saved to the HF data repo: newtask/turkish/val.jsonl
+  saved to the HF data repo: newtask/turkish/test.jsonl
+train.jsonl:   0%|          | 0.00/34.3M [00:00<?, ?B/s]train.jsonl:  31%|███       | 10.6M/34.3M [00:00<00:00, 101MB/s]train.jsonl:  60%|██████    | 20.7M/34.3M [00:00<00:00, 59.3MB/s]train.jsonl:  94%|█████████▎| 32.1M/34.3M [00:00<00:00, 54.5MB/s]train.jsonl: 100%|██████████| 34.3M/34.3M [00:00<00:00, 52.1MB/s]
+  saved to the HF data repo: newtask/finnish/train.jsonl
+  saved to the HF data repo: newtask/finnish/val.jsonl
+  saved to the HF data repo: newtask/finnish/test.jsonl
+train.jsonl:   0%|          | 0.00/33.4M [00:00<?, ?B/s]train.jsonl:  33%|███▎      | 11.0M/33.4M [00:00<00:00, 100MB/s]train.jsonl:  63%|██████▎   | 21.0M/33.4M [00:00<00:00, 64.8MB/s]train.jsonl:  96%|█████████▌| 32.1M/33.4M [00:00<00:00, 56.9MB/s]train.jsonl: 100%|██████████| 33.4M/33.4M [00:00<00:00, 53.5MB/s]
+  saved to the HF data repo: newtask/korean/train.jsonl
+  saved to the HF data repo: newtask/korean/val.jsonl
+  saved to the HF data repo: newtask/korean/test.jsonl
+spm.model:   0%|          | 0.00/575k [00:00<?, ?B/s]spm.model: 100%|██████████| 575k/575k [00:00<00:00, 4.44MB/s]
+  saved to the HF data repo: tokenizer_v19/spm.model
+PREP OK: data, held-out languages, FLORES and the tokenizer are here

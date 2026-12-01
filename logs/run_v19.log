@@ -1,0 +1,44 @@
+nohup: ignoring input
+[32mActivated conda/uv virtual environment at [36m/venv/main[0m
+Tue 07:41 exp_v19 | stages: prep, test, train, verify, analyze, summary, push | families: hi_only, hi_same, hi_indic, hi_distant, es_only, es_close, es_romance, es_europe, es_distant | seeds: [1, 2, 3] | phases: 30 | shard 0/1 | old runs: 0
+Tue 07:41 STAGE prep: machine, logins, data
+Tue 07:41   GPUs: 8 (32 GB, 32 GB, 32 GB, 32 GB, 32 GB, 32 GB, 32 GB, 32 GB) | memory 263 GB | CPU cores 215
+Tue 07:41   training runs that fit at the same time: about 8  (limited by GPU memory and by ordinary memory, 14 GB per run)
+Tue 07:41   PyTorch works on the GPU: 2.14.1+cu132 NVIDIA GeForce RTX 5090
+Tue 07:41   disk free: 531 GB | needed: about 251 GB
+/venv/main/lib/python3.12/site-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+Tue 07:41   Hugging Face login OK; checkpoints go to s8n29/cml-lang-self-checkpoints
+Tue 07:41   data, held-out languages, FLORES and the tokenizer: prep_v19.py (first time: downloads + cleaning + tokenizer, about 1 to 2 hours)
+train.jsonl:   0%|          | 0.00/29.5M [00:00<?, ?B/s]
+train.jsonl:  38%|███▊      | 11.1M/29.5M [00:00<00:00, 103MB/s]
+train.jsonl:  73%|███████▎  | 21.4M/29.5M [00:00<00:00, 59.2MB/s]
+train.jsonl: 100%|██████████| 29.5M/29.5M [00:00<00:00, 55.2MB/s]
+  saved to the HF data repo: newtask/turkish/train.jsonl
+  saved to the HF data repo: newtask/turkish/val.jsonl
+  saved to the HF data repo: newtask/turkish/test.jsonl
+
+train.jsonl:   0%|          | 0.00/34.3M [00:00<?, ?B/s]
+train.jsonl:  31%|███       | 10.6M/34.3M [00:00<00:00, 101MB/s]
+train.jsonl:  60%|██████    | 20.7M/34.3M [00:00<00:00, 59.3MB/s]
+train.jsonl:  94%|█████████▎| 32.1M/34.3M [00:00<00:00, 54.5MB/s]
+train.jsonl: 100%|██████████| 34.3M/34.3M [00:00<00:00, 52.1MB/s]
+  saved to the HF data repo: newtask/finnish/train.jsonl
+  saved to the HF data repo: newtask/finnish/val.jsonl
+  saved to the HF data repo: newtask/finnish/test.jsonl
+
+train.jsonl:   0%|          | 0.00/33.4M [00:00<?, ?B/s]
+train.jsonl:  33%|███▎      | 11.0M/33.4M [00:00<00:00, 100MB/s]
+train.jsonl:  63%|██████▎   | 21.0M/33.4M [00:00<00:00, 64.8MB/s]
+train.jsonl:  96%|█████████▌| 32.1M/33.4M [00:00<00:00, 56.9MB/s]
+train.jsonl: 100%|██████████| 33.4M/33.4M [00:00<00:00, 53.5MB/s]
+  saved to the HF data repo: newtask/korean/train.jsonl
+  saved to the HF data repo: newtask/korean/val.jsonl
+  saved to the HF data repo: newtask/korean/test.jsonl
+
+spm.model:   0%|          | 0.00/575k [00:00<?, ?B/s]
+spm.model: 100%|██████████| 575k/575k [00:00<00:00, 4.44MB/s]
+  saved to the HF data repo: tokenizer_v19/spm.model
+PREP OK: data, held-out languages, FLORES and the tokenizer are here
+
+Tue 07:46   data, held-out languages, FLORES and the tokenizer are here
