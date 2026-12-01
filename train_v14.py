@@ -18,7 +18,8 @@ ap.add_argument("--tiny", action="store_true")
 ap.add_argument("--no_hf", action="store_true")
 args = ap.parse_args()
 
-import v14_config as CFG
+import importlib
+CFG = importlib.import_module(os.environ.get("CML_CONFIG", "v14_config"))      # CML_CONFIG=v19_config: the relatedness campaign
 FAM = CFG.FAMILIES[args.family]
 os.environ["CUDA_VISIBLE_DEVICES"] = str(args.gpu)
 os.environ["CML_LANGSET"] = FAM["langset"]          # must be set before common_v8 is imported (it picks the tokenizer and languages)
@@ -31,7 +32,7 @@ import v14_hf as HF
 RUN = args.run or CFG.run_name(args.family, args.seed)
 N_PHASES = args.n_phases or CFG.N_PHASES
 USE_HF = not (args.no_hf or args.tiny)
-train_langs = ["hi"] if FAM["mode"] == "only_hi" else list(FAM["order"])
+train_langs = [FAM["mode"].split("_")[1]] if FAM["mode"].startswith("only_") else list(FAM["order"])
 assert all(l in LANGS for l in train_langs), f"language set {LANGSET} has {LANGS}, the run needs {train_langs}"
 
 C = RunConfig(run_name=RUN, mode=FAM["mode"], order=tuple(FAM["order"]), n_phases=N_PHASES, seed=args.seed, time_cap_h=240.0,

@@ -26,11 +26,16 @@ def amp():
 # ============================================================ tokenizer (locked, never retrained)
 # Language set: "distant" (default: Hindi, Chinese, Arabic; tokenizer_v4) or "similar" (Hindi, Marathi, Nepali, all Devanagari;
 # tokenizer_v7, trained the same way on en/hi/mr/ne). Set BEFORE importing:  os.environ["CML_LANGSET"] = "similar"
+# v19 (the relatedness campaign): ONE shared tokenizer (tokenizer_v19) for every language set, and the set is given as a list:
+#   os.environ["CML_LANGSET"] = "v19:hi,gu,pa"      (the order is the training order; one language = a single-language run)
 LANGSET = os.environ.get("CML_LANGSET", "distant")
-_SPM = P({"similar": "tokenizer_v7/spm.model", "indic": "tokenizer_v8/spm.model"}.get(LANGSET, "tokenizer_v4/spm.model"))
+V19 = LANGSET.startswith("v19:")
+_SPM = P("tokenizer_v19/spm.model") if V19 else P({"similar": "tokenizer_v7/spm.model", "indic": "tokenizer_v8/spm.model"}.get(LANGSET, "tokenizer_v4/spm.model"))
 sp = spm.SentencePieceProcessor(model_file=_SPM)
 PAD, UNK, BOS, EOS = 0, 1, 2, 3
-if LANGSET == "similar":
+if V19:
+    LANGS = [l for l in LANGSET[4:].split(",") if l]
+elif LANGSET == "similar":
     LANGS = ["hi", "mr", "ne"]
 elif LANGSET == "indic":
     LANGS = ["hi", "gu", "pa"]           # Hindi (Devanagari), Gujarati (Gujarati script), Punjabi (Gurmukhi)
@@ -38,7 +43,9 @@ else:
     LANGS = ["hi", "zh", "ar"]
 LANG_TAG = {l: sp.piece_to_id(f"<2{l}>") for l in LANGS}
 FLORES_CODE = {"en": "eng_Latn", "hi": "hin_Deva", "zh": "cmn_Hans", "ar": "arb_Arab", "mr": "mar_Deva", "ne": "npi_Deva",
-               "gu": "guj_Gujr", "pa": "pan_Guru"}
+               "gu": "guj_Gujr", "pa": "pan_Guru", "es": "spa_Latn", "pt": "por_Latn", "it": "ita_Latn", "fr": "fra_Latn", "ro": "ron_Latn",
+               "de": "deu_Latn", "ru": "rus_Cyrl", "id": "ind_Latn", "tr": "tur_Latn", "fi": "fin_Latn", "ko": "kor_Hang"}
+assert all(v >= 0 and v != UNK for v in LANG_TAG.values()), f"the tokenizer {_SPM} has no tag for some of {LANGS}"
 MAX_TOK = 128
 V = sp.get_piece_size()
 
@@ -181,12 +188,25 @@ def probe_points(model):
     return pts
 
 # ============================================================ script masks (task-ID output restriction)
+_SCRIPTS19 = [("deva", re.compile(r"[\u0900-\u0963\u0966-\u097F]")), ("gujr", re.compile(r"[\u0A80-\u0AFF]")), ("guru", re.compile(r"[\u0A00-\u0A7F]")),
+              ("han", re.compile(r"[\u3000-\u303F\u3400-\u4DBF\u4E00-\u9FFF\uFF00-\uFFEF]")),
+              ("arab", re.compile(r"[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]")),
+              ("cyrl", re.compile(r"[\u0400-\u052F]")), ("hang", re.compile(r"[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF]")),
+              ("latin", re.compile(r"[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]"))]
+SCRIPT19 = {"hi": "deva", "mr": "deva", "ne": "deva", "gu": "gujr", "pa": "guru", "zh": "han", "ar": "arab", "ru": "cyrl", "ko": "hang",
+            "es": "latin", "pt": "latin", "it": "latin", "fr": "latin", "ro": "latin", "de": "latin", "id": "latin", "tr": "latin", "fi": "latin"}
+
 def piece_class(i):
     """Which script a vocabulary piece belongs to. 'common' = usable by every language."""
     if sp.is_control(i) or sp.is_unknown(i) or sp.is_byte(i):
         return "common"
     p = sp.id_to_piece(i)
     if p.startswith("<2"):
+        return "common"
+    if V19:                                           # one rule for every set: the script of the piece. Danda (। ॥) = shared punctuation
+        for name, rx in _SCRIPTS19:
+            if rx.search(p):
+                return name
         return "common"
     if LANGSET == "indic":
         # the danda (। ॥) is shared punctuation in Hindi, Gujarati and Punjabi text: treat it as common
@@ -207,7 +227,7 @@ def piece_class(i):
     return "common"                                   # punctuation, digits, spaces
 
 CLS = [piece_class(i) for i in range(V)]
-SCRIPT = {"hi": "hi", "zh": "zh", "ar": "ar", "mr": "hi", "ne": "hi", "gu": "gu", "pa": "pa"}   # Marathi and Nepali share Hindi's script (Devanagari)
+SCRIPT = SCRIPT19 if V19 else {"hi": "hi", "zh": "zh", "ar": "ar", "mr": "hi", "ne": "hi", "gu": "gu", "pa": "pa"}   # Marathi and Nepali share Hindi's script (Devanagari)
 ALLOWED = {l: torch.tensor([c in ("common", SCRIPT[l]) for c in CLS], device=DEVICE) for l in LANGS}
 NEG = {l: torch.zeros(V, device=DEVICE).masked_fill(~ALLOWED[l], float("-inf")) for l in LANGS}
 

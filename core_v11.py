@@ -33,7 +33,9 @@ ap.add_argument("--model", default="", help="name=run:phase[,phase,...]   (train
 ap.add_argument("--family", default="", help="label used to group results: distant / related / hindi / mixed")
 ap.add_argument("--eval_langs", default="", help="static: comma list; default = all languages of the language set")
 ap.add_argument("--self_langs", default="", help="static / matrix / train: comma list of languages the self is found on; default = all languages of the language set")
-ap.add_argument("--task", default="next", choices=["next", "indonesian"])
+ap.add_argument("--task", default="next", help="next = the run's next language; anything else = a held-out language in data/newtask/<name>/ (indonesian, turkish, finnish, korean)")
+ap.add_argument("--fixed_n", type=int, default=0, help="lesion at most this many neurons per layer (the same count for every kind of run); dose 1.0 = this count. 0 = the smaller of self and task")
+ap.add_argument("--static_modes", default="silence,lesion", help="static: which interventions, from silence, lesion (re-initialise), shuffle (weights reordered, statistics kept)")
 ap.add_argument("--mode", default="lesion", choices=["lesion", "silence", "freeze", "shuffle"])
 ap.add_argument("--conds", default="none,self@1.0,task@1.0,self@0.5,task@0.5,look@0.5")
 ap.add_argument("--seeds", default="0")
@@ -327,6 +329,8 @@ def pick_sets(info, seed, conds):
     doses = sorted({c.split("@")[1] for c in conds if "@" in c}, key=float, reverse=True)
     for li, L in enumerate(LAYERS):
         d = info[L]; n_max = min(len(d["sid"]), len(d["tid"]))
+        if args.fixed_n > 0:
+            n_max = min(n_max, args.fixed_n)
         if n_max < 10:
             rows.append({"layer": L, "n_self": len(d["sid"]), "n_task": len(d["tid"]), "n_max": n_max, "dose": "", "n": 0, "note": "skipped: a group has fewer than 10 neurons"})
             continue
@@ -377,6 +381,15 @@ def shuffle_weights(model, S, seed):
         m = mlp_mod(model, L); ii = torch.as_tensor(ids, device=DEVICE, dtype=torch.long)
         W = m.fc.weight[ii]; m.fc.weight[ii] = torch.gather(W, 1, torch.rand(W.shape, generator=g).argsort(1).to(DEVICE))
         Pw = m.proj.weight[:, ii]; m.proj.weight[:, ii] = torch.gather(Pw, 0, torch.rand(Pw.shape, generator=g).argsort(0).to(DEVICE))
+
+@torch.no_grad()
+def save_weights(model, S):
+    """what undo_reinit needs to put the chosen neurons back (used before a shuffle in the static part)"""
+    out = []
+    for L, ids in S:
+        m = mlp_mod(model, L); ii = torch.as_tensor(ids, device=DEVICE, dtype=torch.long)
+        out.append((m, ii, m.fc.weight[ii].clone(), m.fc.bias[ii].clone(), m.proj.weight[:, ii].clone()))
+    return out
 
 @torch.no_grad()
 def undo_reinit(saved):
@@ -524,9 +537,11 @@ if args.part == "static":
                     S = [(L, ids) for L, ids in sets[cond] if scope == "all" or L == scope]
                     if not S:
                         continue
-                    for mode in ["silence", "lesion"]:
+                    for mode in [m_ for m_ in args.static_modes.split(",") if m_]:
                         if mode == "silence":
                             hooks = silence_hooks(model, S, info)
+                        elif mode == "shuffle":
+                            saved = save_weights(model, S); shuffle_weights(model, S, draw)
                         else:
                             saved = reinit(model, S, draw)
                         los = ev_loss(model); ch = ev_chrf(model) if scope == "all" else None
@@ -537,7 +552,7 @@ if args.part == "static":
                             undo_reinit(saved)
                         for l in EV:
                             rows.append({"family": FAMILY, "run": run, "phase": ph, "scope": scope, "mode": mode, "cond": cond, "draw": draw, "lang": l,
-                                         "n_neurons": sum(len(i) for _, i in S), "d_loss": los[l] - base[l],
+                                         "n_neurons": sum(len(i) for _, i in S), "base_loss": base[l], "base_chrf": base_c[l], "d_loss": los[l] - base[l],
                                          "d_chrf": (base_c[l] - ch[l]) if ch is not None else np.nan})
         check = ev_loss(model)                                               # must equal the intact loss again
         drift = max(abs(check[l] - base[l]) for l in EV)
