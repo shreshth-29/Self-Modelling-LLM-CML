@@ -1,4 +1,4 @@
-checked: Tue 2026-12-01 21:43 UTC
+checked: Tue 2026-12-01 22:13 UTC
 
 --- data step, last 6 lines
   saved to the HF data repo: newtask/korean/train.jsonl
@@ -9,35 +9,36 @@ checked: Tue 2026-12-01 21:43 UTC
 PREP OK: data, held-out languages, FLORES and the tokenizer are here
 
 --- main log, last 15 lines
-Tue 21:26     v19_es_only_s1: no phase finished yet
-Tue 21:26     v19_es_only_s2: no phase finished yet
-Tue 21:26     v19_es_only_s3: no phase finished yet
-Tue 21:26     v19_es_close_s1: phase 30 of 30 finished (it)
-Tue 21:26     v19_es_close_s2: phase 11 of 30 finished (pt)
-Tue 21:26     v19_es_close_s3: no phase finished yet
-Tue 21:26     v19_es_romance_s1: phase 30 of 30 finished (ro)
-Tue 21:26     v19_es_romance_s2: phase 6 of 30 finished (ro)
-Tue 21:26     v19_es_romance_s3: no phase finished yet
-Tue 21:26     v19_es_europe_s1: phase 30 of 30 finished (ru)
-Tue 21:26     v19_es_europe_s2: phase 2 of 30 finished (de)
-Tue 21:26     v19_es_europe_s3: no phase finished yet
-Tue 21:26     v19_es_distant_s1: phase 30 of 30 finished (ar)
-Tue 21:26     v19_es_distant_s2: phase 2 of 30 finished (zh)
-Tue 21:26     v19_es_distant_s3: no phase finished yet
+Tue 21:56     v19_es_only_s3: no phase finished yet
+Tue 21:56     v19_es_close_s1: phase 30 of 30 finished (it)
+Tue 21:56     v19_es_close_s2: phase 13 of 30 finished (es)
+Tue 21:56     v19_es_close_s3: no phase finished yet
+Tue 21:56     v19_es_romance_s1: phase 30 of 30 finished (ro)
+Tue 21:56     v19_es_romance_s2: phase 7 of 30 finished (es)
+Tue 21:56     v19_es_romance_s3: no phase finished yet
+Tue 21:56     v19_es_europe_s1: phase 30 of 30 finished (ru)
+Tue 21:56     v19_es_europe_s2: phase 3 of 30 finished (ru)
+Tue 21:56     v19_es_europe_s3: no phase finished yet
+Tue 21:56     v19_es_distant_s1: phase 30 of 30 finished (ar)
+Tue 21:56     v19_es_distant_s2: phase 2 of 30 finished (zh)
+Tue 21:56     v19_es_distant_s3: no phase finished yet
+Tue 21:58   finished training v19_hi_indic_s1  (5 of 27 done)
+Tue 21:58   started  training v19_hi_same_s3  (GPU 1)
 
 --- last phase finished, per run
 v19_es_close_s1: phase 30 (it) | hours so far 9.1
-v19_es_close_s2: phase 12 (it) | hours so far 4.5
+v19_es_close_s2: phase 14 (pt) | hours so far 5.0
 v19_es_distant_s1: phase 30 (ar) | hours so far 11.7
-v19_es_distant_s2: phase 2 (zh) | hours so far 1.4
+v19_es_distant_s2: phase 3 (ar) | hours so far 2.1
 v19_es_europe_s1: phase 30 (ru) | hours so far 12.0
-v19_es_europe_s2: phase 2 (de) | hours so far 1.4
+v19_es_europe_s2: phase 4 (es) | hours so far 2.5
 v19_es_romance_s1: phase 30 (ro) | hours so far 10.4
-v19_es_romance_s2: phase 7 (es) | hours so far 3.3
-v19_hi_distant_s1: phase 26 (zh) | hours so far 13.6
-v19_hi_distant_s2: phase 7 (hi) | hours so far 4.9
-v19_hi_indic_s1: phase 29 (gu) | hours so far 13.7
-v19_hi_indic_s2: phase 7 (hi) | hours so far 4.8
+v19_es_romance_s2: phase 8 (fr) | hours so far 3.8
+v19_hi_distant_s1: phase 27 (ar) | hours so far 14.0
+v19_hi_distant_s2: phase 8 (zh) | hours so far 5.3
+v19_hi_indic_s1: phase 30 (pa) | hours so far 14.0
+v19_hi_indic_s2: phase 8 (gu) | hours so far 5.1
+v19_hi_same_s3: phase 0 (init) | hours so far 0.0
 
 --- checkpoints: on this machine | on Hugging Face with the right size
 v19_hi_only_s1 | 0 | 0 
@@ -45,44 +46,45 @@ v19_hi_only_s2 | 0 | 0
 v19_hi_only_s3 | 0 | 0 
 v19_hi_same_s1 | 0 | 0 
 v19_hi_same_s2 | 0 | 0 
-v19_hi_same_s3 | 0 | 0 
-v19_hi_indic_s1 | 30 | 30 
-v19_hi_indic_s2 | 8 | 8 
+v19_hi_same_s3 | 1 | 1 
+v19_hi_indic_s1 | 31 | 31 
+v19_hi_indic_s2 | 9 | 9 
 v19_hi_indic_s3 | 0 | 0 
-v19_hi_distant_s1 | 27 | 27 
-v19_hi_distant_s2 | 8 | 8 
+v19_hi_distant_s1 | 28 | 28 
+v19_hi_distant_s2 | 9 | 9 
 v19_hi_distant_s3 | 0 | 0 
 v19_es_only_s1 | 0 | 0 
 v19_es_only_s2 | 0 | 0 
 v19_es_only_s3 | 0 | 0 
 v19_es_close_s1 | 31 | 31 
-v19_es_close_s2 | 13 | 13 
+v19_es_close_s2 | 15 | 15 
 v19_es_close_s3 | 0 | 0 
 v19_es_romance_s1 | 31 | 31 
-v19_es_romance_s2 | 8 | 8 
+v19_es_romance_s2 | 9 | 9 
 v19_es_romance_s3 | 0 | 0 
 v19_es_europe_s1 | 31 | 31 
-v19_es_europe_s2 | 3 | 3 
+v19_es_europe_s2 | 5 | 5 
 v19_es_europe_s3 | 0 | 0 
 v19_es_distant_s1 | 31 | 31 
-v19_es_distant_s2 | 3 | 3 
+v19_es_distant_s2 | 4 | 4 
 v19_es_distant_s3 | 0 | 0 
 
 --- speed: the newest progress line of each run
   [p30 it] step  6,500 | lr 6.5e-05 | train 2.149 | val 1.430 (best 1.419) | window Δ +0.48% | cooldown (plateau, ends at 7,000) | 112k tok/s | phase 13m57s | run ETA ~18m20s
-  [p13 es] step  3,000 | lr 2.0e-04 | train 2.247 | val 1.236 (best 1.236) | window Δ n/a | stable | 115k tok/s | phase 6m23s | run ETA ~6h45m | health {'wnorm': 219.568, 'ra
+  [p15 it] step  2,500 | lr 2.0e-04 | train 2.388 | val 1.455 (best 1.455) | window Δ n/a | stable | 112k tok/s | phase 5m21s | run ETA ~5h44m | health {'wnorm': 219.406, 'ra
   [p30 ar] step  9,000 | lr 6.5e-05 | train 2.265 | val 1.535 (best 1.535) | window Δ +1.32% | cooldown (plateau, ends at 9,500) | 111k tok/s | phase 19m30s | run ETA ~23m30s
-  [p03 ar] step  8,000 | lr 2.0e-04 | train 2.606 | val 1.714 (best 1.714) | window Δ +2.93% | stable | 115k tok/s | phase 17m15s | run ETA ~19h59m | health {'wnorm': 217.415
+  [p04 es] step  3,000 | lr 2.0e-04 | train 2.482 | val 1.367 (best 1.367) | window Δ n/a | stable | 112k tok/s | phase 6m36s | run ETA ~19h01m | health {'wnorm': 219.24, 'ra
   [p30 ru] step  8,000 | lr 6.5e-05 | train 2.007 | val 1.293 (best 1.293) | window Δ +1.04% | cooldown (plateau, ends at 8,500) | 117k tok/s | phase 17m19s | run ETA ~24m13s
-  [p03 ru] step 16,500 | lr 6.5e-05 | train 2.108 | val 1.363 (best 1.363) | window Δ +1.84% | cooldown (plateau, ends at 17,000) | 114k tok/s | phase 35m57s | run ETA ~20h01
+  [p05 de] step    500 | lr 2.0e-04 | train 4.575 | val 2.329 (best 2.329) | window Δ n/a | stable | 112k tok/s | phase 1m06s | run ETA ~16h19m | health {'wnorm': 218.021, 'r
   [p30 ro] step  6,500 | lr 6.5e-05 | train 2.027 | val 1.341 (best 1.324) | window Δ -0.12% | cooldown (plateau, ends at 7,000) | 106k tok/s | phase 14m21s | run ETA ~20m58s
-  [p07 es] step  8,500 | lr 6.5e-05 | train 2.127 | val 1.228 (best 1.228) | window Δ +1.38% | cooldown (plateau, ends at 9,000) | 109k tok/s | phase 18m30s | run ETA ~12h03m
-  [p27 ar] step  5,500 | lr 2.0e-04 | train 2.432 | val 1.587 (best 1.587) | window Δ +2.44% | stable | 114k tok/s | phase 11m48s | run ETA ~2h05m | health {'wnorm': 227.23, 
-  [p08 zh] step  2,000 | lr 2.0e-04 | train 2.948 | val 1.950 (best 1.950) | window Δ n/a | stable | 92k tok/s | phase 4m13s | run ETA ~16h13m | health {'wnorm': 227.556, 'ra
-  [p30 pa] step  2,000 | lr 2.0e-04 | train 2.432 | val 1.585 (best 1.585) | window Δ n/a | stable | 111k tok/s | phase 4m17s | run ETA ~28m19s | health {'wnorm': 224.629, 'r
-  [p08 gu] step  7,000 | lr 2.0e-04 | train 2.389 | val 1.655 (best 1.639) | window Δ +0.74% | stable | 109k tok/s | phase 15m18s | run ETA ~15h35m | health {'wnorm': 225.896
+  [p09 ro] step  1,500 | lr 2.0e-04 | train 2.492 | val 1.407 (best 1.407) | window Δ n/a | stable | 109k tok/s | phase 3m20s | run ETA ~10h23m | health {'wnorm': 220.129, 'r
+  [p28 hi] step  8,500 | lr 2.0e-04 | train 2.134 | val 1.200 (best 1.200) | window Δ +1.29% | stable | 116k tok/s | phase 17m58s | run ETA ~1h32m | health {'wnorm': 227.885,
+  [p09 ar] step  5,000 | lr 2.0e-04 | train 2.501 | val 1.638 (best 1.638) | window Δ +4.43% | stable | 113k tok/s | phase 10m52s | run ETA ~14h38m | health {'wnorm': 227.197
+  [p30 pa] step  8,500 | lr 6.5e-05 | train 2.218 | val 1.493 (best 1.493) | window Δ +1.54% | cooldown (plateau, ends at 9,000) | 111k tok/s | phase 18m12s | run ETA ~28m19s
+  [p09 pa] step 10,500 | lr 6.5e-05 | train 2.235 | val 1.512 (best 1.512) | window Δ +1.72% | cooldown (plateau, ends at 11,000) | 113k tok/s | phase 22m40s | run ETA ~14h03
   [p16 hi] step  9,000 | lr 1.1e-04 | train 2.102 | val 1.169 (best 1.169) | window Δ +1.20% | cooldown (plateau, ends at 10,000) | 114k tok/s | phase 19m18s | run ETA ~8h24m
   [p17 mr] step  2,500 | lr 2.0e-04 | train 2.779 | val 1.886 (best 1.886) | window Δ n/a | stable | 109k tok/s | phase 5m25s | run ETA ~7h33m | health {'wnorm': 221.366, 'ra
+  [p01 hi] step  6,000 | lr 2.0e-04 | train 2.956 | val 1.841 (best 1.841) | window Δ +18.33% | stable | 112k tok/s | phase 12m48s | run ETA: after first phase | health {'wno
 
 --- problems (empty = none)
   ⚠ phase 15 DIVERGED (val 1.503 vs best 1.296); restoring the phase's starting weights
@@ -99,14 +101,14 @@ v19_es_distant_s3 | 0 | 0
   ⚠ phase 15 DIVERGED (val 1.497 vs best 1.285); restoring the phase's starting weights
 
 --- GPUs (index, % busy, memory used)
-0, 93 %, 20722 MiB
-1, 93 %, 20742 MiB
+0, 99 %, 20722 MiB
+1, 93 %, 20728 MiB
 2, 93 %, 20742 MiB
-3, 92 %, 24050 MiB
+3, 100 %, 24050 MiB
 4, 91 %, 20146 MiB
-5, 100 %, 20146 MiB
-6, 92 %, 20146 MiB
-7, 96 %, 20722 MiB
+5, 92 %, 20146 MiB
+6, 100 %, 20146 MiB
+7, 86 %, 20722 MiB
 
 --- disk
-overlay         534G   71G  464G  14% /
+overlay         534G   74G  461G  14% /
