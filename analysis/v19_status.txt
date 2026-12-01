@@ -1,4 +1,4 @@
-checked: Tue 2026-12-01 08:26 UTC
+checked: Tue 2026-12-01 08:41 UTC
 
 --- data step, last 6 lines
   saved to the HF data repo: newtask/korean/train.jsonl
@@ -65,25 +65,25 @@ v19_es_distant_s2 | 0 | 0
 v19_es_distant_s3 | 0 | 0 
 
 --- speed: the newest progress line of each run
-  [p01 es] step 13,500 | lr 2.0e-04 | train 2.388 | val 1.385 (best 1.385) | window Δ +1.24% | stable | 114k tok/s | phase 28m54s | run ETA: after first phase | health {'wnor
-  [p01 es] step 13,000 | lr 2.0e-04 | train 2.366 | val 1.394 (best 1.393) | window Δ +1.90% | stable | 110k tok/s | phase 28m28s | run ETA: after first phase | health {'wnor
-  [p01 es] step 13,500 | lr 2.0e-04 | train 2.388 | val 1.385 (best 1.385) | window Δ +1.24% | stable | 112k tok/s | phase 29m29s | run ETA: after first phase | health {'wnor
-  [p01 es] step 13,500 | lr 2.0e-04 | train 2.388 | val 1.385 (best 1.385) | window Δ +1.24% | stable | 113k tok/s | phase 29m21s | run ETA: after first phase | health {'wnor
-  [p01 hi] step 13,500 | lr 2.0e-04 | train 2.515 | val 1.451 (best 1.451) | window Δ +3.94% | stable | 112k tok/s | phase 28m39s | run ETA: after first phase | health {'wnor
-  [p01 hi] step 13,500 | lr 2.0e-04 | train 2.515 | val 1.451 (best 1.451) | window Δ +3.94% | stable | 111k tok/s | phase 28m49s | run ETA: after first phase | health {'wnor
-  [p01 hi] step 13,500 | lr 2.0e-04 | train 2.515 | val 1.451 (best 1.451) | window Δ +3.94% | stable | 110k tok/s | phase 29m04s | run ETA: after first phase | health {'wnor
-  [p01 hi] step 13,500 | lr 2.0e-04 | train 2.515 | val 1.452 (best 1.452) | window Δ +3.54% | stable | 111k tok/s | phase 29m02s | run ETA: after first phase | health {'wnor
+  [p01 es] step 20,500 | lr 6.5e-05 | train 2.187 | val 1.328 (best 1.328) | window Δ +1.42% | cooldown (plateau, ends at 21,000) | 115k tok/s | phase 43m52s | run ETA: after
+  [p01 es] step 20,000 | lr 1.1e-04 | train 2.245 | val 1.339 (best 1.339) | window Δ +0.71% | cooldown (plateau, ends at 21,000) | 109k tok/s | phase 43m53s | run ETA: after
+  [p01 es] step 20,000 | lr 1.1e-04 | train 2.245 | val 1.339 (best 1.339) | window Δ +0.71% | cooldown (plateau, ends at 21,000) | 109k tok/s | phase 43m43s | run ETA: after
+  [p01 es] step 20,500 | lr 6.5e-05 | train 2.187 | val 1.328 (best 1.328) | window Δ +1.42% | cooldown (plateau, ends at 21,000) | 113k tok/s | phase 44m35s | run ETA: after
+  [p01 hi] step 20,500 | lr 2.0e-04 | train 2.407 | val 1.356 (best 1.356) | window Δ +1.25% | stable | 115k tok/s | phase 43m32s | run ETA: after first phase | health {'wnor
+  [p01 hi] step 20,500 | lr 2.0e-04 | train 2.407 | val 1.356 (best 1.356) | window Δ +1.25% | stable | 115k tok/s | phase 43m45s | run ETA: after first phase | health {'wnor
+  [p01 hi] step 20,500 | lr 2.0e-04 | train 2.407 | val 1.356 (best 1.356) | window Δ +1.25% | stable | 113k tok/s | phase 44m09s | run ETA: after first phase | health {'wnor
+  [p01 hi] step 20,500 | lr 2.0e-04 | train 2.404 | val 1.355 (best 1.355) | window Δ +1.52% | stable | 115k tok/s | phase 44m04s | run ETA: after first phase | health {'wnor
 
 --- problems (empty = none)
 
 --- GPUs (index, % busy, memory used)
-0, 93 %, 20740 MiB
-1, 100 %, 20740 MiB
+0, 92 %, 20740 MiB
+1, 91 %, 20740 MiB
 2, 93 %, 20740 MiB
 3, 93 %, 26000 MiB
-4, 92 %, 22096 MiB
-5, 100 %, 22096 MiB
-6, 92 %, 22096 MiB
+4, 100 %, 22096 MiB
+5, 95 %, 22096 MiB
+6, 100 %, 22096 MiB
 7, 93 %, 20722 MiB
 
 --- disk
