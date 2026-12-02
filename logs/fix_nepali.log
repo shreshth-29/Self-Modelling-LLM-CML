@@ -1,0 +1,22 @@
+1. new Nepali data (NLLB mined English-Nepali pairs)
+  downloading https://storage.googleapis.com/allennlp-data-bucket/nllb/eng_Latn-npi_Deva.gz
+    3624 MB
+  AllenAI: 19,643,845 pairs before cleaning; pairs with a score: 19,643,845
+  AllenAI: clean pairs kept: 995,016 (scores from 1.250 down to 1.089)
+    example (score 1.250): than for their Lord."  |||  सिर्फ परवरदिगार से"
+    example (score 1.099): Please don't compare China with India.  |||  कृपया भारत संग COMPARE न गर्नु होला
+    example (score 1.089): stolen from the home of a former government minister.  |||  Previous article मन्त्रीको घरमा चोरी
+  wrote data/en-ne_new/val.jsonl 2,000
+  wrote data/en-ne_new/train.jsonl 993,016
+2. restarting the Hindi, Marathi, Nepali runs on the new data
+  running hi_same training processes: [151387, 151394]
+  data/en-ne is now the new data (993,016 training pairs); the old one is kept in data/en-ne_opus100
+/venv/main/lib/python3.12/site-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+  v19_hi_same_s1: checkpoints deleted here and on Hugging Face
+  v19_hi_same_s2: checkpoints deleted here and on Hugging Face
+  v19_hi_same_s3: nothing on Hugging Face; local files deleted
+  the old processes are stopped. The scheduler starts these runs again from phase 0 by itself (look for 'FAILED training v19_hi_same_...; it will be started again' in logs/run_v19.log: that line is expected).
+train.jsonl:   0%|          | 0.00/216M [00:00<?, ?B/s]train.jsonl:   0%|          | 393k/216M [00:00<00:57, 3.77MB/s]train.jsonl:   4%|▍         | 8.91M/216M [00:00<00:04, 48.4MB/s]train.jsonl:   7%|▋         | 16.1M/216M [00:00<00:05, 37.6MB/s]train.jsonl:  12%|█▏        | 26.5M/216M [00:00<00:03, 49.6MB/s]train.jsonl:  15%|█▍        | 32.1M/216M [00:00<00:05, 36.0MB/s]train.jsonl:  21%|██        | 44.3M/216M [00:00<00:03, 53.8MB/s]train.jsonl:  24%|██▎       | 51.1M/216M [00:01<00:03, 47.2MB/s]train.jsonl:  26%|██▋       | 56.8M/216M [00:01<00:03, 47.3MB/s]train.jsonl:  29%|██▉       | 62.3M/216M [00:01<00:03, 48.4MB/s]train.jsonl:  31%|███▏      | 67.7M/216M [00:01<00:03, 38.4MB/s]train.jsonl:  35%|███▍      | 75.1M/216M [00:01<00:03, 44.6MB/s]train.jsonl:  37%|███▋      | 80.3M/216M [00:01<00:03, 34.8MB/s]train.jsonl:  42%|████▏     | 90.8M/216M [00:02<00:02, 47.3MB/s]train.jsonl:  45%|████▍     | 96.5M/216M [00:02<00:03, 39.4MB/s]train.jsonl:  50%|████▉     | 107M/216M [00:02<00:02, 50.5MB/s] train.jsonl:  52%|█████▏    | 113M/216M [00:02<00:02, 42.1MB/s]train.jsonl:  57%|█████▋    | 123M/216M [00:02<00:01, 52.2MB/s]train.jsonl:  60%|█████▉    | 129M/216M [00:02<00:01, 45.0MB/s]train.jsonl:  65%|██████▍   | 139M/216M [00:03<00:01, 55.0MB/s]train.jsonl:  68%|██████▊   | 146M/216M [00:03<00:01, 48.2MB/s]train.jsonl:  70%|███████   | 151M/216M [00:03<00:01, 43.5MB/s]train.jsonl:  74%|███████▍  | 159M/216M [00:03<00:01, 47.9MB/s]train.jsonl:  76%|███████▋  | 165M/216M [00:03<00:01, 40.2MB/s]train.jsonl:  80%|███████▉  | 171M/216M [00:03<00:01, 44.0MB/s]train.jsonl:  82%|████████▏ | 176M/216M [00:04<00:01, 37.5MB/s]train.jsonl:  86%|████████▌ | 185M/216M [00:04<00:00, 46.6MB/s]train.jsonl:  89%|████████▉ | 191M/216M [00:04<00:00, 49.8MB/s]train.jsonl:  91%|█████████▏| 197M/216M [00:04<00:00, 43.1MB/s]train.jsonl:  94%|█████████▍| 203M/216M [00:04<00:00, 45.9MB/s]train.jsonl:  97%|█████████▋| 208M/216M [00:04<00:00, 36.0MB/s]train.jsonl: 100%|██████████| 216M/216M [00:05<00:00, 42.3MB/s]
+  the new Nepali data is saved to the HF data repo (replaces the old en-ne there)
+DONE

@@ -1,7 +1,7 @@
 lang,name,pieces_per_word,chars_per_piece,pct_byte_or_unknown
 hi,Hindi,1.628,3.139,0.034
 mr,Marathi,2.002,3.366,0.011
-ne,Nepali,1.758,3.766,0.000
+ne,Nepali,2.120,2.758,0.131
 gu,Gujarati,1.984,2.943,0.028
 pa,Punjabi,1.641,3.029,0.036
 zh,Chinese,10.721,1.463,2.588

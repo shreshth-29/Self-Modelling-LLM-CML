@@ -1,2 +1,5 @@
 [32mActivated conda/uv virtual environment at [36m/venv/main[0m
-Tue 07:41 status pushed
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
+fatal: No rebase in progress?
+Wed 07:41 status pushed
