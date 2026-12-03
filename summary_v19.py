@@ -270,7 +270,8 @@ try:
                     ax.annotate(CFG.FAMILIES[fam]["label"].replace(", ", "\n"), (r["x"], r["m"]), textcoords="offset points", xytext=(7, 6), fontsize=7.5, color="#333333")
         t = T[(T["y"] == y) & (T["x"] == x)] if len(T) else T
         s = "   ".join(f"{LAD_NAME.get(r['ladder'], 'both').split()[0]}: {r['spearman']:+.2f}" for _, r in t.iterrows())
-        if s:
+        lo_, hi_ = ax.get_ylim(); ax.set_ylim(lo_, hi_ + 0.22 * (hi_ - lo_))                  # room for the labels
+        if s and not label_points:
             ax.text(0.02, 0.98, "rank correlation   " + s, transform=ax.transAxes, va="top", fontsize=7.6, color="#444444")
     if len(P) and YS and XP:
         fig, axs = plt.subplots(len(YS), len(XP), figsize=(4.4 * len(XP), 3.2 * len(YS)), squeeze=False)
