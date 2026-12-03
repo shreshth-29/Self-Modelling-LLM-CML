@@ -2009,3 +2009,47 @@ done
 done
   es_distant_s3_p28 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 7.837 -> 2.111 | chrF 0.0 -> 21.7 | 135s | left in this call: 0 runs, about 0 min
 done
+
+===== Thu 15:03 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_distant --tau 0.2 --fixed_n 640 --out persistence/es_distant_s3 --part matrix --compact --model es_distant_s3=v19_es_distant_s3:3 --extra_taus 0.15,0.25,0.30
+
+===== Thu 15:03 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_distant --tau 0.2 --fixed_n 640 --out persistence/es_distant_s3 --part matrix --compact --model es_distant_s3=v19_es_distant_s3:5 --extra_taus 0.15,0.25,0.30
+
+===== Thu 15:03 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_distant --tau 0.2 --fixed_n 640 --out persistence/es_distant_s3 --part matrix --compact --model es_distant_s3=v19_es_distant_s3:6 --extra_taus 0.15,0.25,0.30
+
+===== Thu 15:03 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_distant --tau 0.2 --fixed_n 640 --out persistence/es_distant_s3 --part matrix --compact --model es_distant_s3=v19_es_distant_s3:8 --extra_taus 0.15,0.25,0.30
+  es_distant_s3 5->6 enc0: self 1403/2560 | persistence self 0.805 vs task 0.739
+  es_distant_s3 3->4 enc0: self 1433/2560 | persistence self 0.786 vs task 0.716
+  es_distant_s3 5->6 enc1: self 1254/2560 | persistence self 0.762 vs task 0.665
+  es_distant_s3 3->4 enc1: self 1363/2560 | persistence self 0.747 vs task 0.643
+  es_distant_s3 5->6 enc2: self 1424/2560 | persistence self 0.710 vs task 0.584
+  es_distant_s3 8->9 enc0: self 1368/2560 | persistence self 0.826 vs task 0.765
+  es_distant_s3 3->4 enc2: self 1478/2560 | persistence self 0.689 vs task 0.540
+  es_distant_s3 5->6 enc3: self 1655/2560 | persistence self 0.629 vs task 0.524
+  es_distant_s3 8->9 enc1: self 1251/2560 | persistence self 0.778 vs task 0.680
+  es_distant_s3 6->7 enc0: self 1416/2560 | persistence self 0.825 vs task 0.765
+  es_distant_s3 3->4 enc3: self 1729/2560 | persistence self 0.608 vs task 0.477
+  es_distant_s3 5->6 dec0: self 1099/2560 | persistence self 0.393 vs task 0.309
+  es_distant_s3 8->9 enc2: self 1305/2560 | persistence self 0.729 vs task 0.608
+  es_distant_s3 6->7 enc1: self 1329/2560 | persistence self 0.787 vs task 0.686
+  es_distant_s3 3->4 dec0: self 1279/2560 | persistence self 0.357 vs task 0.288
+  es_distant_s3 5->6 dec1: self 1063/2560 | persistence self 0.351 vs task 0.268
+  es_distant_s3 6->7 enc2: self 1508/2560 | persistence self 0.728 vs task 0.594
+  es_distant_s3 8->9 enc3: self 1613/2560 | persistence self 0.646 vs task 0.537
+  es_distant_s3 6->7 enc3: self 1784/2560 | persistence self 0.652 vs task 0.531
+  es_distant_s3 8->9 dec0: self 1135/2560 | persistence self 0.440 vs task 0.368
+  es_distant_s3 3->4 dec1: self 1303/2560 | persistence self 0.322 vs task 0.267
+  es_distant_s3 6->7 dec0: self 1284/2560 | persistence self 0.484 vs task 0.416
+  es_distant_s3 5->6 dec2: self 1035/2560 | persistence self 0.332 vs task 0.260
+  es_distant_s3 8->9 dec1: self 977/2560 | persistence self 0.387 vs task 0.301
+  es_distant_s3 6->7 dec1: self 1397/2560 | persistence self 0.433 vs task 0.360
+  es_distant_s3 8->9 dec2: self 948/2560 | persistence self 0.363 vs task 0.287
+  es_distant_s3 3->4 dec2: self 1614/2560 | persistence self 0.311 vs task 0.266
+  es_distant_s3 5->6 dec3: self 1160/2560 | persistence self 0.325 vs task 0.255
+  es_distant_s3 6->7 dec2: self 1523/2560 | persistence self 0.407 vs task 0.367
+  es_distant_s3 8->9 dec3: self 1118/2560 | persistence self 0.344 vs task 0.285
+done
+  es_distant_s3 6->7 dec3: self 1982/2560 | persistence self 0.418 vs task 0.352
+done
+  es_distant_s3 3->4 dec3: self 1958/2560 | persistence self 0.327 vs task 0.251
+done
+done

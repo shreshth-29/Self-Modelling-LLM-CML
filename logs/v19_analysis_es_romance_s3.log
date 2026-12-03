@@ -1607,3 +1607,36 @@ done
 done
   es_romance_s3_p28 | korean | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 9.906 -> 3.222 | chrF 0.4 -> 13.0 | 158s | left in this call: 0 runs, about 0 min
 done
+
+===== Thu 15:01 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_romance --tau 0.2 --fixed_n 640 --out persistence/es_romance_s3 --part matrix --compact --model es_romance_s3=v19_es_romance_s3:10 --extra_taus 0.15,0.25,0.30
+
+===== Thu 15:01 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_romance --tau 0.2 --fixed_n 640 --out persistence/es_romance_s3 --part matrix --compact --model es_romance_s3=v19_es_romance_s3:18 --extra_taus 0.15,0.25,0.30
+
+===== Thu 15:01 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_romance --tau 0.2 --fixed_n 640 --out persistence/es_romance_s3 --part matrix --compact --model es_romance_s3=v19_es_romance_s3:21 --extra_taus 0.15,0.25,0.30
+  es_romance_s3 10->11 enc0: self 1778/2560 | persistence self 0.847 vs task 0.784
+  es_romance_s3 10->11 enc1: self 1301/2560 | persistence self 0.819 vs task 0.740
+  es_romance_s3 10->11 enc2: self 1315/2560 | persistence self 0.781 vs task 0.677
+  es_romance_s3 18->19 enc0: self 1796/2560 | persistence self 0.860 vs task 0.800
+  es_romance_s3 18->19 enc1: self 1193/2560 | persistence self 0.824 vs task 0.746
+  es_romance_s3 10->11 enc3: self 1507/2560 | persistence self 0.741 vs task 0.640
+  es_romance_s3 10->11 dec0: self 1824/2560 | persistence self 0.590 vs task 0.550
+  es_romance_s3 18->19 enc2: self 1243/2560 | persistence self 0.775 vs task 0.671
+  es_romance_s3 10->11 dec1: self 1446/2560 | persistence self 0.495 vs task 0.430
+  es_romance_s3 18->19 enc3: self 1446/2560 | persistence self 0.724 vs task 0.629
+  es_romance_s3 10->11 dec2: self 1318/2560 | persistence self 0.516 vs task 0.475
+  es_romance_s3 18->19 dec0: self 1748/2560 | persistence self 0.599 vs task 0.560
+  es_romance_s3 10->11 dec3: self 1456/2560 | persistence self 0.544 vs task 0.492
+  es_romance_s3 18->19 dec1: self 1413/2560 | persistence self 0.471 vs task 0.425
+done
+  es_romance_s3 18->19 dec2: self 1299/2560 | persistence self 0.480 vs task 0.450
+  es_romance_s3 21->22 enc0: self 1829/2560 | persistence self 0.863 vs task 0.803
+  es_romance_s3 18->19 dec3: self 1345/2560 | persistence self 0.520 vs task 0.470
+  es_romance_s3 21->22 enc1: self 1210/2560 | persistence self 0.826 vs task 0.749
+  es_romance_s3 21->22 enc2: self 1223/2560 | persistence self 0.777 vs task 0.672
+done
+  es_romance_s3 21->22 enc3: self 1419/2560 | persistence self 0.722 vs task 0.629
+  es_romance_s3 21->22 dec0: self 1786/2560 | persistence self 0.601 vs task 0.573
+  es_romance_s3 21->22 dec1: self 1384/2560 | persistence self 0.465 vs task 0.418
+  es_romance_s3 21->22 dec2: self 1283/2560 | persistence self 0.480 vs task 0.446
+  es_romance_s3 21->22 dec3: self 1329/2560 | persistence self 0.515 vs task 0.467
+done

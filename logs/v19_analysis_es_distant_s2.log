@@ -1683,3 +1683,57 @@ done
 done
   es_distant_s2_p4 | indonesian | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 9.433 -> 1.801 | chrF 9.1 -> 53.6 | 146s | left in this call: 0 runs, about 0 min
 done
+
+===== Thu 15:02 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_distant --tau 0.2 --fixed_n 640 --out persistence/es_distant_s2 --part matrix --compact --model es_distant_s2=v19_es_distant_s2:5 --extra_taus 0.15,0.25,0.30
+
+===== Thu 15:03 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_distant --tau 0.2 --fixed_n 640 --out persistence/es_distant_s2 --part matrix --compact --model es_distant_s2=v19_es_distant_s2:9 --extra_taus 0.15,0.25,0.30
+
+===== Thu 15:03 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_distant --tau 0.2 --fixed_n 640 --out persistence/es_distant_s2 --part matrix --compact --model es_distant_s2=v19_es_distant_s2:28 --extra_taus 0.15,0.25,0.30
+  es_distant_s2 5->6 enc0: self 1572/2560 | persistence self 0.802 vs task 0.733
+  es_distant_s2 28->29 enc0: self 1714/2560 | persistence self 0.845 vs task 0.795
+  es_distant_s2 5->6 enc1: self 1272/2560 | persistence self 0.757 vs task 0.666
+  es_distant_s2 28->29 enc1: self 1317/2560 | persistence self 0.799 vs task 0.707
+  es_distant_s2 5->6 enc2: self 1412/2560 | persistence self 0.709 vs task 0.584
+  es_distant_s2 28->29 enc2: self 1240/2560 | persistence self 0.736 vs task 0.618
+  es_distant_s2 28->29 enc3: self 1388/2560 | persistence self 0.665 vs task 0.561
+  es_distant_s2 5->6 enc3: self 1628/2560 | persistence self 0.635 vs task 0.528
+  es_distant_s2 28->29 dec0: self 1443/2560 | persistence self 0.535 vs task 0.501
+  es_distant_s2 5->6 dec0: self 1109/2560 | persistence self 0.394 vs task 0.313
+  es_distant_s2 28->29 dec1: self 1185/2560 | persistence self 0.444 vs task 0.395
+  es_distant_s2 28->29 dec2: self 1191/2560 | persistence self 0.384 vs task 0.372
+  es_distant_s2 5->6 dec1: self 1023/2560 | persistence self 0.356 vs task 0.274
+  es_distant_s2 28->29 dec3: self 1541/2560 | persistence self 0.366 vs task 0.369
+  es_distant_s2 5->6 dec2: self 1047/2560 | persistence self 0.348 vs task 0.262
+done
+  es_distant_s2 5->6 dec3: self 1186/2560 | persistence self 0.319 vs task 0.259
+done
+  es_distant_s2 9->10 enc0: self 1545/2560 | persistence self 0.832 vs task 0.774
+  es_distant_s2 9->10 enc1: self 1291/2560 | persistence self 0.793 vs task 0.696
+  es_distant_s2 9->10 enc2: self 1426/2560 | persistence self 0.733 vs task 0.599
+  es_distant_s2 9->10 enc3: self 1724/2560 | persistence self 0.664 vs task 0.546
+  es_distant_s2 9->10 dec0: self 1375/2560 | persistence self 0.500 vs task 0.444
+  es_distant_s2 9->10 dec1: self 1333/2560 | persistence self 0.446 vs task 0.382
+  es_distant_s2 9->10 dec2: self 1429/2560 | persistence self 0.441 vs task 0.391
+  es_distant_s2 9->10 dec3: self 1954/2560 | persistence self 0.438 vs task 0.382
+done
+
+===== Thu 16:06 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_distant --tau 0.2 --fixed_n 640 --out train_next/es_distant_s2/p030 --part train --task next --model es_distant_s2_p30=v19_es_distant_s2:30 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+start model: es_distant_s2_p30 = v19_es_distant_s2 phase 30 (last trained on ar) | languages es, zh, ar
+  enc0: working 2560, self 1574, task 986 -> count-matched n_max 986
+  enc1: working 2560, self 1322, task 1238 -> count-matched n_max 1238
+  enc2: working 2560, self 1367, task 1193 -> count-matched n_max 1193
+  enc3: working 2560, self 1612, task 948 -> count-matched n_max 948
+  dec0: working 2560, self 1362, task 1198 -> count-matched n_max 1198
+  dec1: working 2560, self 1269, task 1291 -> count-matched n_max 1269
+  dec2: working 2560, self 1243, task 1317 -> count-matched n_max 1243
+  dec3: working 2560, self 1909, task 651 -> count-matched n_max 651
+  self found in 9s
+[W1203 16:07:12.361747797 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2036334592 bytes (free: 715456512, total: 33670758400).
+  next language = es (phase 31 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+[W1203 16:07:18.115264516 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2036334592 bytes (free: 715456512, total: 33670758400).
+  es_distant_s2_p30 | next | none    | none      | seed 0 | 0 neurons | loss 5.688 -> 1.408 | chrF 10.6 -> 49.4 | 143s | left in this call: 2 runs, about 5 min
+[W1203 16:09:39.903778522 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2046820352 bytes (free: 983891968, total: 33670758400).
+  es_distant_s2_p30 | next | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 8.812 -> 1.469 | chrF 4.8 -> 48.2 | 141s | left in this call: 1 runs, about 2 min
+  es_distant_s2_p30 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 8.536 -> 1.453 | chrF 2.9 -> 49.4 | 109s | left in this call: 0 runs, about 0 min
+done

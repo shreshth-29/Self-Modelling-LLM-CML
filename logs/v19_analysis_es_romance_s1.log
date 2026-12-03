@@ -1493,3 +1493,14 @@ done
 done
   es_romance_s1_p28 | finnish | shuffle | task@1.0  | seed 0 | 5050 neurons | loss 12.973 -> 2.256 | chrF 5.9 -> 39.3 | 151s | left in this call: 0 runs, about 0 min
 done
+
+===== Thu 15:01 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_romance --tau 0.2 --fixed_n 640 --out persistence/es_romance_s1 --part matrix --compact --model es_romance_s1=v19_es_romance_s1:11 --extra_taus 0.15,0.25,0.30
+  es_romance_s1 11->12 enc0: self 1848/2560 | persistence self 0.852 vs task 0.792
+  es_romance_s1 11->12 enc1: self 1295/2560 | persistence self 0.816 vs task 0.746
+  es_romance_s1 11->12 enc2: self 1337/2560 | persistence self 0.777 vs task 0.679
+  es_romance_s1 11->12 enc3: self 1593/2560 | persistence self 0.732 vs task 0.650
+  es_romance_s1 11->12 dec0: self 1956/2560 | persistence self 0.575 vs task 0.525
+  es_romance_s1 11->12 dec1: self 1569/2560 | persistence self 0.460 vs task 0.410
+  es_romance_s1 11->12 dec2: self 1484/2560 | persistence self 0.473 vs task 0.443
+  es_romance_s1 11->12 dec3: self 1572/2560 | persistence self 0.489 vs task 0.447
+done

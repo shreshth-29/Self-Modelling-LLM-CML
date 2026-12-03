@@ -1988,3 +1988,48 @@ done
 done
   hi_distant_s2_p28 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 7.745 -> 2.157 | chrF 0.1 -> 21.9 | 68s | left in this call: 0 runs, about 0 min
 done
+
+===== Thu 14:56 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_distant --tau 0.2 --fixed_n 640 --out persistence/hi_distant_s2 --part matrix --compact --model hi_distant_s2=v19_hi_distant_s2:19 --extra_taus 0.15,0.25,0.30
+
+===== Thu 14:56 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_distant --tau 0.2 --fixed_n 640 --out train_next/hi_distant_s2/p010 --part train --task next --model hi_distant_s2_p10=v19_hi_distant_s2:10 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+
+===== Thu 14:56 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_distant --tau 0.2 --fixed_n 640 --out train_next/hi_distant_s2/p024 --part train --task next --model hi_distant_s2_p24=v19_hi_distant_s2:24 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+start model: hi_distant_s2_p10 = v19_hi_distant_s2 phase 10 (last trained on hi) | languages hi, zh, ar
+start model: hi_distant_s2_p24 = v19_hi_distant_s2 phase 24 (last trained on ar) | languages hi, zh, ar
+  enc0: working 2560, self 1283, task 1277 -> count-matched n_max 1277
+  enc1: working 2560, self 1523, task 1037 -> count-matched n_max 1037
+  enc2: working 2560, self 1456, task 1104 -> count-matched n_max 1104
+  enc3: working 2560, self 1780, task 780 -> count-matched n_max 780
+  dec0: working 2560, self 1290, task 1270 -> count-matched n_max 1270
+  dec1: working 2560, self 1363, task 1197 -> count-matched n_max 1197
+  dec2: working 2560, self 1209, task 1351 -> count-matched n_max 1209
+  dec3: working 2560, self 2026, task 534 -> count-matched n_max 534
+  self found in 48s
+  enc0: working 2560, self 1280, task 1280 -> count-matched n_max 1280
+  enc1: working 2560, self 1402, task 1158 -> count-matched n_max 1158
+  enc2: working 2560, self 1364, task 1196 -> count-matched n_max 1196
+  enc3: working 2560, self 1657, task 903 -> count-matched n_max 903
+  dec0: working 2560, self 1376, task 1184 -> count-matched n_max 1184
+  dec1: working 2560, self 1029, task 1531 -> count-matched n_max 1029
+  dec2: working 2560, self 1037, task 1523 -> count-matched n_max 1037
+  dec3: working 2560, self 1563, task 997 -> count-matched n_max 997
+  self found in 49s
+  next language = hi (phase 25 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  next language = zh (phase 11 of the normal schedule)
+runs to do in this call: 1 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  hi_distant_s2 19->20 enc0: self 1258/2560 | persistence self 0.850 vs task 0.800
+  hi_distant_s2 19->20 enc1: self 1445/2560 | persistence self 0.772 vs task 0.670
+  hi_distant_s2 19->20 enc2: self 1358/2560 | persistence self 0.707 vs task 0.576
+  hi_distant_s2 19->20 enc3: self 1619/2560 | persistence self 0.654 vs task 0.529
+  hi_distant_s2 19->20 dec0: self 1314/2560 | persistence self 0.517 vs task 0.496
+  hi_distant_s2 19->20 dec1: self 927/2560 | persistence self 0.446 vs task 0.354
+  hi_distant_s2 19->20 dec2: self 927/2560 | persistence self 0.387 vs task 0.332
+  hi_distant_s2 19->20 dec3: self 1541/2560 | persistence self 0.339 vs task 0.315
+done
+  hi_distant_s2_p10 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 7.934 -> 2.209 | chrF 0.0 -> 21.1 | 126s | left in this call: 0 runs, about 0 min
+done
+  hi_distant_s2_p24 | next | none    | none      | seed 0 | 0 neurons | loss 6.139 -> 1.615 | chrF 5.2 -> 46.8 | 151s | left in this call: 2 runs, about 5 min
+  hi_distant_s2_p24 | next | shuffle | self@1.0  | seed 0 | 5014 neurons | loss 7.952 -> 1.755 | chrF 2.2 -> 44.4 | 173s | left in this call: 1 runs, about 3 min
+  hi_distant_s2_p24 | next | shuffle | task@1.0  | seed 0 | 5014 neurons | loss 7.511 -> 1.738 | chrF 2.2 -> 46.0 | 100s | left in this call: 0 runs, about 0 min
+done

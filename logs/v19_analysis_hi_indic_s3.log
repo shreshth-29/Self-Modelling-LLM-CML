@@ -1129,3 +1129,223 @@ done
 done
   hi_indic_s3_p28 | korean | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 11.130 -> 3.213 | chrF 0.2 -> 14.8 | 159s | left in this call: 0 runs, about 0 min
 done
+
+===== Thu 14:56 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out static/hi_indic_s3 --part static --static_modes lesion,shuffle --conds self@1.0,task@1.0 --model hi_indic=v19_hi_indic_s3:4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30 --draws 0,1
+hi_indic phase 4 (hi): intact loss hi 1.068, gu 4.608, pa 3.881 | chrF hi 53.1, gu 10.3, pa 25.5
+  count-matched n per layer (n_max = smaller group): enc0:1149 enc1:1175 enc2:1100 enc3:816 dec0:1014 dec1:1082 dec2:1187 dec3:764
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.708     0.215
+shuffle     3.977     2.626
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 154s
+hi_indic phase 5 (gu): intact loss hi 3.354, gu 1.538, pa 4.365 | chrF hi 33.9, gu 46.1, pa 12.5
+  count-matched n per layer (n_max = smaller group): enc0:1217 enc1:1209 enc2:1169 enc3:902 dec0:947 dec1:1098 dec2:1152 dec3:792
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.600     0.240
+shuffle     3.556     3.002
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 167s
+[W1203 15:02:55.317287909 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2038431744 bytes (free: 1487863808, total: 33670758400).
+hi_indic phase 6 (pa): intact loss hi 3.887, gu 3.301, pa 1.568 | chrF hi 25.6, gu 29.7, pa 45.3
+  count-matched n per layer (n_max = smaller group): enc0:1223 enc1:1177 enc2:1157 enc3:875 dec0:1015 dec1:1125 dec2:1206 dec3:654
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.703     0.260
+shuffle     3.961     2.974
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 137s
+hi_indic phase 7 (hi): intact loss hi 1.038, gu 4.372, pa 3.705 | chrF hi 53.3, gu 11.8, pa 25.9
+  count-matched n per layer (n_max = smaller group): enc0:1243 enc1:1244 enc2:1225 enc3:851 dec0:935 dec1:992 dec2:1064 dec3:792
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.789     0.278
+shuffle     3.744     3.672
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 77s
+hi_indic phase 8 (gu): intact loss hi 3.167, gu 1.526, pa 4.168 | chrF hi 34.2, gu 46.7, pa 14.0
+  count-matched n per layer (n_max = smaller group): enc0:1157 enc1:1215 enc2:1200 enc3:906 dec0:909 dec1:1052 dec2:1099 dec3:797
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.724     0.286
+shuffle     3.926     3.738
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 88s
+hi_indic phase 9 (pa): intact loss hi 3.483, gu 3.065, pa 1.548 | chrF hi 33.0, gu 32.0, pa 44.9
+  count-matched n per layer (n_max = smaller group): enc0:1206 enc1:1141 enc2:1146 enc3:881 dec0:946 dec1:1057 dec2:1086 dec3:694
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.770     0.294
+shuffle     4.048     3.506
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 88s
+hi_indic phase 10 (hi): intact loss hi 1.027, gu 4.253, pa 3.649 | chrF hi 54.1, gu 15.3, pa 27.6
+  count-matched n per layer (n_max = smaller group): enc0:1260 enc1:1235 enc2:1260 enc3:930 dec0:937 dec1:982 dec2:996 dec3:780
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      1.056     0.295
+shuffle     4.195     3.872
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 85s
+hi_indic phase 11 (gu): intact loss hi 3.174, gu 1.502, pa 4.175 | chrF hi 34.9, gu 46.1, pa 11.6
+  count-matched n per layer (n_max = smaller group): enc0:1245 enc1:1203 enc2:1242 enc3:1009 dec0:951 dec1:1050 dec2:998 dec3:791
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.872     0.311
+shuffle     3.965     3.987
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 79s
+hi_indic phase 12 (pa): intact loss hi 3.697, gu 3.216, pa 1.547 | chrF hi 28.6, gu 28.5, pa 45.6
+  count-matched n per layer (n_max = smaller group): enc0:1229 enc1:1202 enc2:1253 enc3:985 dec0:1063 dec1:965 dec2:1022 dec3:696
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.856     0.296
+shuffle     4.332     3.432
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 81s
+hi_indic phase 13 (hi): intact loss hi 1.026, gu 3.946, pa 3.165 | chrF hi 53.2, gu 16.8, pa 31.4
+  count-matched n per layer (n_max = smaller group): enc0:1206 enc1:1184 enc2:1233 enc3:905 dec0:928 dec1:977 dec2:1073 dec3:780
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.864     0.334
+shuffle     4.406     3.491
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 83s
+hi_indic phase 14 (gu): intact loss hi 3.076, gu 1.527, pa 3.759 | chrF hi 33.7, gu 46.1, pa 20.5
+  count-matched n per layer (n_max = smaller group): enc0:1218 enc1:1191 enc2:1280 enc3:1021 dec0:943 dec1:1044 dec2:962 dec3:804
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.782     0.353
+shuffle     4.401     3.786
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 88s
+hi_indic phase 15 (pa): intact loss hi 3.511, gu 3.108, pa 1.546 | chrF hi 32.9, gu 31.2, pa 44.8
+  count-matched n per layer (n_max = smaller group): enc0:1255 enc1:1176 enc2:1181 enc3:968 dec0:1038 dec1:941 dec2:1001 dec3:715
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.825     0.306
+shuffle     4.505     3.914
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 87s
+hi_indic phase 16 (hi): intact loss hi 1.017, gu 3.934, pa 3.227 | chrF hi 53.2, gu 15.7, pa 31.8
+  count-matched n per layer (n_max = smaller group): enc0:1265 enc1:1267 enc2:1254 enc3:1005 dec0:930 dec1:937 dec2:999 dec3:803
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.992     0.378
+shuffle     4.486     3.626
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 66s
+hi_indic phase 17 (gu): intact loss hi 2.976, gu 1.493, pa 3.732 | chrF hi 37.5, gu 46.7, pa 22.2
+  count-matched n per layer (n_max = smaller group): enc0:1263 enc1:1255 enc2:1265 enc3:1085 dec0:923 dec1:1021 dec2:975 dec3:820
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.816     0.382
+shuffle     4.189     4.390
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 86s
+hi_indic phase 18 (pa): intact loss hi 3.522, gu 3.157, pa 1.529 | chrF hi 30.5, gu 30.0, pa 46.3
+  count-matched n per layer (n_max = smaller group): enc0:1271 enc1:1231 enc2:1275 enc3:994 dec0:1046 dec1:956 dec2:955 dec3:723
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.899     0.377
+shuffle     4.332     4.080
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 83s
+hi_indic phase 19 (hi): intact loss hi 1.009, gu 3.887, pa 3.101 | chrF hi 54.2, gu 20.4, pa 34.7
+  count-matched n per layer (n_max = smaller group): enc0:1197 enc1:1203 enc2:1257 enc3:1013 dec0:894 dec1:932 dec2:948 dec3:813
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.889     0.362
+shuffle     4.374     3.964
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 85s
+hi_indic phase 20 (gu): intact loss hi 2.988, gu 1.493, pa 3.660 | chrF hi 34.6, gu 45.6, pa 21.4
+  count-matched n per layer (n_max = smaller group): enc0:1233 enc1:1215 enc2:1260 enc3:1130 dec0:869 dec1:987 dec2:950 dec3:822
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.891     0.339
+shuffle     4.617     3.964
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 84s
+hi_indic phase 21 (pa): intact loss hi 3.339, gu 2.961, pa 1.524 | chrF hi 33.5, gu 31.8, pa 46.0
+  count-matched n per layer (n_max = smaller group): enc0:1170 enc1:1231 enc2:1259 enc3:1045 dec0:1033 dec1:986 dec2:989 dec3:727
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.981     0.365
+shuffle     4.685     4.034
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 71s
+hi_indic phase 22 (hi): intact loss hi 0.996, gu 3.833, pa 3.189 | chrF hi 54.4, gu 21.8, pa 30.0
+  count-matched n per layer (n_max = smaller group): enc0:1169 enc1:1228 enc2:1224 enc3:1076 dec0:893 dec1:955 dec2:969 dec3:819
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      1.032     0.384
+shuffle     4.627     4.321
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 82s
+hi_indic phase 23 (gu): intact loss hi 3.122, gu 1.498, pa 3.871 | chrF hi 35.9, gu 46.4, pa 19.0
+  count-matched n per layer (n_max = smaller group): enc0:1182 enc1:1279 enc2:1193 enc3:1162 dec0:997 dec1:954 dec2:892 dec3:860
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.983     0.382
+shuffle     4.305     4.300
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 81s
+hi_indic phase 24 (pa): intact loss hi 3.599, gu 3.108, pa 1.523 | chrF hi 29.7, gu 29.4, pa 45.5
+  count-matched n per layer (n_max = smaller group): enc0:1154 enc1:1244 enc2:1219 enc3:1074 dec0:1030 dec1:938 dec2:950 dec3:757
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.845     0.384
+shuffle     4.585     3.819
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 84s
+hi_indic phase 25 (hi): intact loss hi 0.997, gu 3.947, pa 3.169 | chrF hi 54.2, gu 19.8, pa 32.4
+  count-matched n per layer (n_max = smaller group): enc0:1148 enc1:1206 enc2:1187 enc3:1094 dec0:930 dec1:920 dec2:942 dec3:845
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.979     0.396
+shuffle     4.599     4.383
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 84s
+hi_indic phase 26 (gu): intact loss hi 3.074, gu 1.492, pa 3.787 | chrF hi 33.7, gu 45.8, pa 21.3
+  count-matched n per layer (n_max = smaller group): enc0:1211 enc1:1273 enc2:1136 enc3:1186 dec0:1004 dec1:966 dec2:874 dec3:869
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      1.054     0.474
+shuffle     4.342     4.186
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 83s
+hi_indic phase 27 (pa): intact loss hi 3.531, gu 3.089, pa 1.520 | chrF hi 31.6, gu 29.7, pa 46.3
+  count-matched n per layer (n_max = smaller group): enc0:1165 enc1:1215 enc2:1193 enc3:1100 dec0:1024 dec1:876 dec2:907 dec3:757
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.969     0.408
+shuffle     4.527     3.900
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 74s
+hi_indic phase 28 (hi): intact loss hi 0.988, gu 4.017, pa 3.285 | chrF hi 53.6, gu 21.0, pa 33.1
+  count-matched n per layer (n_max = smaller group): enc0:1166 enc1:1254 enc2:1144 enc3:1106 dec0:882 dec1:873 dec2:918 dec3:836
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      1.038     0.445
+shuffle     4.524     3.844
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 80s
+hi_indic phase 29 (gu): intact loss hi 2.979, gu 1.494, pa 3.791 | chrF hi 33.7, gu 44.3, pa 20.3
+  count-matched n per layer (n_max = smaller group): enc0:1152 enc1:1267 enc2:1112 enc3:1208 dec0:956 dec1:958 dec2:955 dec3:868
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      1.003     0.555
+shuffle     4.358     4.243
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 87s
+hi_indic phase 30 (pa): intact loss hi 3.461, gu 3.072, pa 1.515 | chrF hi 32.9, gu 31.4, pa 46.4
+  count-matched n per layer (n_max = smaller group): enc0:1159 enc1:1181 enc2:1125 enc3:1130 dec0:979 dec1:903 dec2:913 dec3:773
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.976     0.430
+shuffle     4.490     4.443
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 81s
+done

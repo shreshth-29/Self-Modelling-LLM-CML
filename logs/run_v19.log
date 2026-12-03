@@ -6873,3 +6873,48 @@ unseen_indonesian       featural    both    27     0.227 0.256                  
 
 written: /workspace/shreshth/analysis/v19/summary
 
+Thu 14:56 pushed
+Thu 14:56 ======================================================================
+Thu 14:56 FINISHED WITH 40 PROBLEM(S):
+   - lesion (no training) hi_only_s1 failed (exit code 1); see logs/v19_analysis_hi_only_s1.log. The other jobs continue.
+   - persistence 6->7 hi_distant_s3 failed (exit code 1); see logs/v19_analysis_hi_distant_s3.log. The other jobs continue.
+   - persistence 18->19 hi_distant_s3 failed (exit code 1); see logs/v19_analysis_hi_distant_s3.log. The other jobs continue.
+   - persistence 22->23 hi_distant_s3 failed (exit code 1); see logs/v19_analysis_hi_distant_s3.log. The other jobs continue.
+   - persistence 19->20 hi_distant_s2 failed (exit code 1); see logs/v19_analysis_hi_distant_s2.log. The other jobs continue.
+   - lesion (no training) es_only_s3 failed (exit code 1); see logs/v19_analysis_es_only_s3.log. The other jobs continue.
+   - persistence 16->17 hi_distant_s3 failed (exit code 1); see logs/v19_analysis_hi_distant_s3.log. The other jobs continue.
+   - persistence 19->20 es_close_s1 failed (exit code 1); see logs/v19_analysis_es_close_s1.log. The other jobs continue.
+   - persistence 20->21 es_close_s1 failed (exit code 1); see logs/v19_analysis_es_close_s1.log. The other jobs continue.
+   - lesion (no training) hi_indic_s3 failed (exit code 1); see logs/v19_analysis_hi_indic_s3.log. The other jobs continue.
+   - lesion (no training) es_close_s1 failed (exit code 1); see logs/v19_analysis_es_close_s1.log. The other jobs continue.
+   - persistence 25->26 es_close_s1 failed (exit code 1); see logs/v19_analysis_es_close_s1.log. The other jobs continue.
+   - persistence 29->30 es_close_s1 failed (exit code 1); see logs/v19_analysis_es_close_s1.log. The other jobs continue.
+   - persistence 11->12 es_romance_s1 failed (exit code 1); see logs/v19_analysis_es_romance_s1.log. The other jobs continue.
+   - persistence 10->11 es_romance_s3 failed (exit code 1); see logs/v19_analysis_es_romance_s3.log. The other jobs continue.
+   - persistence 18->19 es_romance_s3 failed (exit code 1); see logs/v19_analysis_es_romance_s3.log. The other jobs continue.
+   - persistence 21->22 es_romance_s3 failed (exit code 1); see logs/v19_analysis_es_romance_s3.log. The other jobs continue.
+   - persistence 12->13 es_europe_s1 failed (exit code 1); see logs/v19_analysis_es_europe_s1.log. The other jobs continue.
+   - persistence 19->20 es_europe_s1 failed (exit code 1); see logs/v19_analysis_es_europe_s1.log. The other jobs continue.
+   - lesion (no training) es_close_s3 failed (exit code 1); see logs/v19_analysis_es_close_s3.log. The other jobs continue.
+   - lesion (no training) es_europe_s1 failed (exit code 1); see logs/v19_analysis_es_europe_s1.log. The other jobs continue.
+   - persistence 13->14 es_europe_s3 failed (exit code 1); see logs/v19_analysis_es_europe_s3.log. The other jobs continue.
+   - persistence 5->6 es_distant_s2 failed (exit code 1); see logs/v19_analysis_es_distant_s2.log. The other jobs continue.
+   - persistence 6->7 es_distant_s3 failed (exit code 1); see logs/v19_analysis_es_distant_s3.log. The other jobs continue.
+   - persistence 8->9 es_distant_s3 failed (exit code 1); see logs/v19_analysis_es_distant_s3.log. The other jobs continue.
+   - persistence 28->29 es_distant_s1 failed (exit code 1); see logs/v19_analysis_es_distant_s1.log. The other jobs continue.
+   - persistence 28->29 es_distant_s2 failed (exit code 1); see logs/v19_analysis_es_distant_s2.log. The other jobs continue.
+   - persistence 5->6 es_distant_s3 failed (exit code 1); see logs/v19_analysis_es_distant_s3.log. The other jobs continue.
+   - persistence 9->10 es_distant_s2 failed (exit code 1); see logs/v19_analysis_es_distant_s2.log. The other jobs continue.
+   - persistence 3->4 es_distant_s3 failed (exit code 1); see logs/v19_analysis_es_distant_s3.log. The other jobs continue.
+   - lesion (no training) es_distant_s1 failed (exit code 1); see logs/v19_analysis_es_distant_s1.log. The other jobs continue.
+   - lesion (no training) hi_same_s1 failed (exit code 1); see logs/v19_analysis_hi_same_s1.log. The other jobs continue.
+   - lesion + next language, from phase 24 hi_distant_s2 failed (exit code 1); see logs/v19_analysis_hi_distant_s2.log. The other jobs continue.
+   - lesion + next language, from phase 20 hi_distant_s3 failed (exit code 1); see logs/v19_analysis_hi_distant_s3.log. The other jobs continue.
+   - lesion + next language, from phase 22 hi_distant_s3 failed (exit code 1); see logs/v19_analysis_hi_distant_s3.log. The other jobs continue.
+   - lesion + next language, from phase 26 hi_distant_s3 failed (exit code 1); see logs/v19_analysis_hi_distant_s3.log. The other jobs continue.
+   - lesion + next language, from phase 10 hi_distant_s2 failed (exit code 1); see logs/v19_analysis_hi_distant_s2.log. The other jobs continue.
+   - lesion + next language, from phase 26 es_distant_s1 failed (exit code 1); see logs/v19_analysis_es_distant_s1.log. The other jobs continue.
+   - lesion + next language, from phase 30 es_distant_s1 failed (exit code 1); see logs/v19_analysis_es_distant_s1.log. The other jobs continue.
+   - lesion + next language, from phase 30 es_distant_s2 failed (exit code 1); see logs/v19_analysis_es_distant_s2.log. The other jobs continue.
+Thu 14:56 Checkpoints on HF: ALL VERIFIED (name and size).
+Thu 14:56 Results on GitHub: pushed.
