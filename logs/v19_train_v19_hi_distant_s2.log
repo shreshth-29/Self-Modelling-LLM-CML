@@ -1280,3 +1280,98 @@ No files have been modified since last commit. Skipping to prevent empty commit.
   [p30 ar] step  4,500 | lr 2.0e-04 | train 2.458 | val 1.589 (best 1.589) | window Δ +5.00% | stable | 110k tok/s | phase 9m49s | run ETA ~30m33s | health {'wnorm': 226.865, 'rank_enc1': 1045.1, 'rank_dec1': 793.1, 'rarely_active': 0.1209}
   [p30 ar] step  5,000 | lr 2.0e-04 | train 2.405 | val 1.587 (best 1.587) | window Δ +3.28% | stable | 113k tok/s | phase 10m54s | run ETA ~30m33s | health {'wnorm': 226.95, 'rank_enc1': 1050.4, 'rank_dec1': 799.0, 'rarely_active': 0.1179}
   [p30 ar] step  5,500 | lr 2.0e-04 | train 2.422 | val 1.583 (best 1.583) | window Δ +2.40% | stable | 112k tok/s | phase 11m59s | run ETA ~30m33s | health {'wnorm': 227.014, 'rank_enc1': 1048.7, 'rank_dec1': 809.2, 'rarely_active': 0.1183}
+
+===== Wed 07:51 | GPU 2 | /venv/main/bin/python -u train_v14.py --family hi_distant --seed 2 --n_phases 30
+RunConfig(run_name='v19_hi_distant_s2', mode='continual', order=('hi', 'zh', 'ar'), init_ckpt=None, n_phases=30, seed=2, max_tokens=16000, lr=0.0002, min_lr=2e-05, warmup_steps=500, cooldown_steps=2000, min_steps=2000, max_stable_steps=60000, eval_every=500, plateau_window=4, plateau_tol=0.005, weight_decay=0.1, grad_clip=1.0, masked=True, diverge_factor=1.15, max_retries=2, time_cap_h=240.0, hf_repo=None, start_phase=None, noise_per_step=0.0, boundary_push=0.0, health_every=1, redo_every=0, redo_thresh=0.01)
+family hi_distant | languages ['hi', 'zh', 'ar'] | trains ['hi', 'zh', 'ar'] | tokenizer tokenizer_v19 | device cuda
+/venv/main/lib/python3.12/site-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+  hi: 993,016 train / 2,000 val
+  zh: 755,626 train / 2,000 val
+  ar: 998,000 train / 2,000 val
+data loaded in 41s
+checkpoints go to HF repo s8n29/cml-lang-self-checkpoints under v19_hi_distant_s2/
+======================================================================================
+ RUN v19_hi_distant_s2 | mode continual | 30 phases after phase 0 | device cuda
+ phase order: init (random) → hi → zh → ar → hi → zh → ar → hi → ...
+ each phase: fresh AdamW (wd 0.1 on matrices), warmup 500 → lr 0.0002 → plateau (<0.5% over 4-eval windows, after 2,000, cap 60,000) → cooldown 2,000 steps to 2e-05
+ masked (script-restricted) loss & decoding: True | divergence guard: >1.15x best twice → retry at half lr (max 2)
+======================================================================================
+RESUMING after phase 29 (zh)
+
+▶ PHASE 30/30 | training ar (998,000 pairs)
+  [p30 ar] step    500 | lr 2.0e-04 | train 3.652 | val 1.969 (best 1.969) | window Δ n/a | stable | 112k tok/s | phase 1m06s | run ETA: after first phase | health {'wnorm': 226.605, 'rank_enc1': 1006.7, 'rank_dec1': 662.3, 'rarely_active': 0.1063}
+  [p30 ar] step  1,000 | lr 2.0e-04 | train 2.776 | val 1.761 (best 1.761) | window Δ n/a | stable | 115k tok/s | phase 2m09s | run ETA: after first phase | health {'wnorm': 226.549, 'rank_enc1': 1022.8, 'rank_dec1': 698.4, 'rarely_active': 0.108}
+  [p30 ar] step  1,500 | lr 2.0e-04 | train 2.659 | val 1.692 (best 1.692) | window Δ n/a | stable | 112k tok/s | phase 3m15s | run ETA: after first phase | health {'wnorm': 226.54, 'rank_enc1': 1027.4, 'rank_dec1': 735.4, 'rarely_active': 0.1134}
+  [p30 ar] step  2,000 | lr 2.0e-04 | train 2.560 | val 1.660 (best 1.660) | window Δ n/a | stable | 115k tok/s | phase 4m18s | run ETA: after first phase | health {'wnorm': 226.586, 'rank_enc1': 1030.5, 'rank_dec1': 740.5, 'rarely_active': 0.1102}
+  [p30 ar] step  2,500 | lr 2.0e-04 | train 2.554 | val 1.636 (best 1.636) | window Δ n/a | stable | 114k tok/s | phase 5m22s | run ETA: after first phase | health {'wnorm': 226.624, 'rank_enc1': 1033.7, 'rank_dec1': 759.2, 'rarely_active': 0.1126}
+  [p30 ar] step  3,000 | lr 2.0e-04 | train 2.517 | val 1.616 (best 1.616) | window Δ n/a | stable | 112k tok/s | phase 6m27s | run ETA: after first phase | health {'wnorm': 226.673, 'rank_enc1': 1035.5, 'rank_dec1': 782.8, 'rarely_active': 0.1153}
+  [p30 ar] step  3,500 | lr 2.0e-04 | train 2.461 | val 1.608 (best 1.608) | window Δ n/a | stable | 114k tok/s | phase 7m31s | run ETA: after first phase | health {'wnorm': 226.762, 'rank_enc1': 1043.1, 'rank_dec1': 794.7, 'rarely_active': 0.1157}
+  [p30 ar] step  4,000 | lr 2.0e-04 | train 2.468 | val 1.600 (best 1.600) | window Δ +8.77% | stable | 115k tok/s | phase 8m35s | run ETA: after first phase | health {'wnorm': 226.821, 'rank_enc1': 1042.1, 'rank_dec1': 786.5, 'rarely_active': 0.1206}
+  [p30 ar] step  4,500 | lr 2.0e-04 | train 2.458 | val 1.594 (best 1.594) | window Δ +4.90% | stable | 111k tok/s | phase 9m41s | run ETA: after first phase | health {'wnorm': 226.875, 'rank_enc1': 1052.2, 'rank_dec1': 803.1, 'rarely_active': 0.1193}
+  [p30 ar] step  5,000 | lr 2.0e-04 | train 2.404 | val 1.592 (best 1.592) | window Δ +3.17% | stable | 115k tok/s | phase 10m45s | run ETA: after first phase | health {'wnorm': 226.956, 'rank_enc1': 1048.8, 'rank_dec1': 802.7, 'rarely_active': 0.1179}
+  [p30 ar] step  5,500 | lr 2.0e-04 | train 2.423 | val 1.581 (best 1.581) | window Δ +2.32% | stable | 114k tok/s | phase 11m49s | run ETA: after first phase | health {'wnorm': 227.026, 'rank_enc1': 1052.7, 'rank_dec1': 810.6, 'rarely_active': 0.1209}
+  [p30 ar] step  6,000 | lr 2.0e-04 | train 2.414 | val 1.582 (best 1.581) | window Δ +1.69% | stable | 111k tok/s | phase 12m55s | run ETA: after first phase | health {'wnorm': 227.095, 'rank_enc1': 1055.2, 'rank_dec1': 830.7, 'rarely_active': 0.1193}
+  [p30 ar] step  6,500 | lr 2.0e-04 | train 2.374 | val 1.585 (best 1.581) | window Δ +1.19% | stable | 114k tok/s | phase 13m59s | run ETA: after first phase | health {'wnorm': 227.186, 'rank_enc1': 1053.3, 'rank_dec1': 824.8, 'rarely_active': 0.1192}
+  [p30 ar] step  7,000 | lr 2.0e-04 | train 2.390 | val 1.570 (best 1.570) | window Δ +1.18% | stable | 115k tok/s | phase 15m03s | run ETA: after first phase | health {'wnorm': 227.256, 'rank_enc1': 1049.2, 'rank_dec1': 833.3, 'rarely_active': 0.1212}
+  [p30 ar] step  7,500 | lr 2.0e-04 | train 2.381 | val 1.580 (best 1.570) | window Δ +0.81% | stable | 111k tok/s | phase 16m08s | run ETA: after first phase | health {'wnorm': 227.326, 'rank_enc1': 1058.7, 'rank_dec1': 852.4, 'rarely_active': 0.1213}
+  [p30 ar] step  8,000 | lr 2.0e-04 | train 2.355 | val 1.572 (best 1.570) | window Δ +0.69% | stable | 114k tok/s | phase 17m12s | run ETA: after first phase | health {'wnorm': 227.403, 'rank_enc1': 1056.0, 'rank_dec1': 849.5, 'rarely_active': 0.1216}
+  [p30 ar] step  8,500 | lr 2.0e-04 | train 2.362 | val 1.560 (best 1.560) | window Δ +0.95% | stable | 110k tok/s | phase 18m19s | run ETA: after first phase | health {'wnorm': 227.468, 'rank_enc1': 1046.7, 'rank_dec1': 853.4, 'rarely_active': 0.1207}
+  [p30 ar] step  9,000 | lr 2.0e-04 | train 2.347 | val 1.565 (best 1.560) | window Δ +0.67% | stable | 112k tok/s | phase 19m25s | run ETA: after first phase | health {'wnorm': 227.549, 'rank_enc1': 1062.8, 'rank_dec1': 860.9, 'rarely_active': 0.1209}
+  [p30 ar] step  9,500 | lr 2.0e-04 | train 2.333 | val 1.570 (best 1.560) | window Δ +0.79% | stable | 115k tok/s | phase 20m29s | run ETA: after first phase | health {'wnorm': 227.625, 'rank_enc1': 1053.6, 'rank_dec1': 849.0, 'rarely_active': 0.1224}
+  [p30 ar] step 10,000 | lr 2.0e-04 | train 2.345 | val 1.564 (best 1.560) | window Δ +0.75% | stable | 114k tok/s | phase 21m33s | run ETA: after first phase | health {'wnorm': 227.684, 'rank_enc1': 1057.8, 'rank_dec1': 858.2, 'rarely_active': 0.1246}
+  [p30 ar] step 10,500 | lr 2.0e-04 | train 2.332 | val 1.569 (best 1.560) | window Δ +0.20% | cooldown (plateau, ends at 12,500) | 112k tok/s | phase 22m38s | run ETA: after first phase | health {'wnorm': 227.764, 'rank_enc1': 1066.8, 'rank_dec1': 873.5, 'rarely_active': 0.123}
+  [p30 ar] step 11,000 | lr 1.6e-04 | train 2.305 | val 1.557 (best 1.557) | window Δ +0.25% | cooldown (plateau, ends at 12,500) | 115k tok/s | phase 23m42s | run ETA: after first phase | health {'wnorm': 227.624, 'rank_enc1': 1058.4, 'rank_dec1': 862.5, 'rarely_active': 0.1255}
+  [p30 ar] step 11,500 | lr 1.1e-04 | train 2.301 | val 1.536 (best 1.536) | window Δ +0.64% | cooldown (plateau, ends at 12,500) | 115k tok/s | phase 24m45s | run ETA: after first phase | health {'wnorm': 227.175, 'rank_enc1': 1063.6, 'rank_dec1': 869.4, 'rarely_active': 0.1245}
+  [p30 ar] step 12,000 | lr 6.5e-05 | train 2.248 | val 1.537 (best 1.536) | window Δ +0.96% | cooldown (plateau, ends at 12,500) | 111k tok/s | phase 25m51s | run ETA: after first phase | health {'wnorm': 226.665, 'rank_enc1': 1063.2, 'rank_dec1': 877.5, 'rarely_active': 0.1248}
+  phase 30 finished (plateau); evaluating all languages...
+
+======================================================================================
+ PHASE 30 DONE | trained: ar | 12,500 steps | stop: plateau | peak lr 2.0e-04 | took 27m08s | run time 27m09s
+--------------------------------------------------------------------------------------
+   lang      val       Δ |   chrF      Δ |  chrF (unrestricted)  val (unrestr.)
+   hi      6.223  +1.600 |    5.2  -14.6 |                  0.1           9.965
+   zh      5.555  +3.804 |    2.3  -24.5 |                  0.2           8.919
+   ar      1.525  -4.224 |   53.1  +47.9 |                 13.9           2.982  ◀ trained
+======================================================================================
+
+======================================================================================
+ SUMMARY v19_hi_distant_s2: 31 phases (incl. phase 0)
+--------------------------------------------------------------------------------------
+  ph lang   steps      stop | chrF hi chrF zh chrF ar | val hi val zh val ar   (script-restricted)
+   0 init       0      init |     1.6     0.0     1.1 |  8.617  8.651  8.115
+   1   hi  33,000   plateau |    48.2     0.4     0.3 |  1.231  8.199  7.620
+   2   zh  15,500   plateau |     8.9    25.0     0.3 |  6.694  1.815  8.224
+   3   ar  18,000   plateau |     0.9     0.7    51.0 |  7.819  6.366  1.584
+   4   hi  21,000   plateau |    50.7     0.7     2.7 |  1.193  6.810  6.165
+   5   zh  12,500   plateau |    14.7    26.2     2.6 |  5.466  1.782  6.302
+   6   ar  15,500   plateau |     1.8     1.3    51.8 |  6.792  5.868  1.559
+   7   hi  22,000   plateau |    51.3     0.9     4.0 |  1.162  6.540  5.951
+   8   zh  11,000   plateau |    18.7    26.9     2.4 |  4.995  1.764  6.108
+   9   ar  14,000   plateau |     3.6     2.0    52.5 |  6.469  5.695  1.542
+  10   hi  19,000   plateau |    51.0     1.1     5.6 |  1.150  6.217  5.681
+  11   zh  10,000   plateau |    20.1    26.2     4.2 |  4.775  1.768  5.892
+  12   ar  12,500   plateau |     5.3     2.3    53.5 |  6.304  5.576  1.540
+  13   hi  16,000   plateau |    50.6     1.5     7.2 |  1.148  5.931  5.459
+  14   zh  10,000   plateau |    20.3    26.0     4.8 |  4.766  1.762  5.779
+  15   ar  11,000   plateau |     5.2     3.1    52.8 |  6.148  5.404  1.536
+  16   hi  13,500   plateau |    51.0     2.2     8.2 |  1.151  5.641  5.243
+  17   zh  10,000   plateau |    19.8    26.9     5.5 |  4.781  1.755  5.683
+  18   ar  12,500   plateau |     4.6     3.0    53.2 |  6.274  5.580  1.534
+  19   hi  16,500   plateau |    50.2     1.4     7.5 |  1.144  5.903  5.401
+  20   zh  10,000   plateau |    19.6    27.3     5.5 |  4.771  1.756  5.787
+  21   ar  11,000   plateau |     5.3     3.2    53.4 |  6.167  5.390  1.530
+  22   hi  16,000   plateau |    51.0     1.7     7.2 |  1.138  5.796  5.399
+  23   zh   9,500   plateau |    19.5    26.6     4.8 |  4.648  1.754  5.736
+  24   ar  11,000   plateau |     5.2     3.2    53.0 |  6.147  5.420  1.530
+  25   hi  14,000   plateau |    50.3     1.7     8.6 |  1.136  5.676  5.240
+  26   zh   9,000   plateau |    19.1    27.1     7.2 |  4.572  1.752  5.605
+  27   ar  11,000   plateau |     5.5     3.1    53.0 |  6.121  5.423  1.525
+  28   hi  16,500   plateau |    51.7     1.2     7.0 |  1.129  5.870  5.411
+  29   zh   9,500   plateau |    19.9    26.8     5.3 |  4.623  1.750  5.749
+  30   ar  12,500   plateau |     5.2     2.3    53.1 |  6.223  5.555  1.525
+======================================================================================
+p030_ar.pt:   0%|          | 0.00/267M [00:00<?, ?B/s]p030_ar.pt:   1%|          | 1.51M/267M [00:00<00:24, 10.8MB/s]p030_ar.pt:   4%|▍         | 10.4M/267M [00:00<00:05, 46.1MB/s]p030_ar.pt:   6%|▌         | 16.1M/267M [00:00<00:07, 31.9MB/s]p030_ar.pt:   9%|▉         | 24.6M/267M [00:00<00:05, 44.1MB/s]p030_ar.pt:  12%|█▏        | 32.1M/267M [00:00<00:06, 35.9MB/s]p030_ar.pt:  16%|█▌        | 42.4M/267M [00:01<00:04, 48.3MB/s]p030_ar.pt:  18%|█▊        | 48.3M/267M [00:01<00:05, 39.6MB/s]p030_ar.pt:  21%|██▏       | 57.1M/267M [00:01<00:04, 49.0MB/s]p030_ar.pt:  24%|██▍       | 64.1M/267M [00:01<00:04, 42.6MB/s]p030_ar.pt:  28%|██▊       | 73.6M/267M [00:01<00:03, 52.6MB/s]p030_ar.pt:  30%|██▉       | 80.1M/267M [00:01<00:04, 43.7MB/s]p030_ar.pt:  32%|███▏      | 85.4M/267M [00:01<00:04, 43.6MB/s]p030_ar.pt:  34%|███▍      | 91.7M/267M [00:02<00:03, 47.3MB/s]p030_ar.pt:  36%|███▋      | 97.0M/267M [00:02<00:04, 41.0MB/s]p030_ar.pt:  38%|███▊      | 102M/267M [00:02<00:04, 40.5MB/s] p030_ar.pt:  40%|████      | 108M/267M [00:02<00:03, 45.2MB/s]p030_ar.pt:  42%|████▏     | 113M/267M [00:02<00:04, 35.8MB/s]p030_ar.pt:  46%|████▌     | 123M/267M [00:02<00:03, 47.6MB/s]p030_ar.pt:  48%|████▊     | 128M/267M [00:03<00:03, 40.4MB/s]p030_ar.pt:  51%|█████▏    | 137M/267M [00:03<00:02, 51.4MB/s]p030_ar.pt:  54%|█████▍    | 144M/267M [00:03<00:02, 43.5MB/s]p030_ar.pt:  58%|█████▊    | 154M/267M [00:03<00:02, 55.6MB/s]p030_ar.pt:  60%|██████    | 161M/267M [00:03<00:02, 46.8MB/s]p030_ar.pt:  64%|██████▎   | 170M/267M [00:03<00:01, 55.6MB/s]p030_ar.pt:  66%|██████▌   | 177M/267M [00:03<00:02, 44.3MB/s]p030_ar.pt:  70%|██████▉   | 187M/267M [00:04<00:01, 54.3MB/s]p030_ar.pt:  72%|███████▏  | 193M/267M [00:04<00:01, 47.2MB/s]p030_ar.pt:  76%|███████▌  | 203M/267M [00:04<00:01, 55.6MB/s]p030_ar.pt:  78%|███████▊  | 209M/267M [00:04<00:01, 47.9MB/s]p030_ar.pt:  82%|████████▏ | 218M/267M [00:04<00:00, 55.5MB/s]p030_ar.pt:  84%|████████▍ | 225M/267M [00:04<00:00, 45.5MB/s]p030_ar.pt:  87%|████████▋ | 233M/267M [00:05<00:00, 52.1MB/s]p030_ar.pt:  90%|████████▉ | 240M/267M [00:05<00:00, 39.0MB/s]p030_ar.pt:  94%|█████████▍| 251M/267M [00:05<00:00, 50.2MB/s]p030_ar.pt:  96%|█████████▋| 257M/267M [00:05<00:00, 44.6MB/s]p030_ar.pt: 100%|█████████▉| 267M/267M [00:05<00:00, 53.4MB/s]p030_ar.pt: 100%|██████████| 267M/267M [00:05<00:00, 44.9MB/s]
+No files have been modified since last commit. Skipping to prevent empty commit.
+HF CHECK v19_hi_distant_s2: 31 of 31 checkpoints on HF with the right size | all there
+RUN COMPLETE: v19_hi_distant_s2

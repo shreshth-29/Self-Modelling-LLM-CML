@@ -1100,3 +1100,90 @@ No files have been modified since last commit. Skipping to prevent empty commit.
   [p30 ru] step  8,000 | lr 1.6e-04 | train 2.070 | val 1.303 (best 1.303) | window Δ +0.44% | cooldown (plateau, ends at 9,500) | 116k tok/s | phase 17m24s | run ETA ~24m08s | health {'wnorm': 222.358, 'rank_enc1': 1080.7, 'rank_dec1': 1012.0, 'rarely_active': 0.0684}
   [p30 ru] step  8,500 | lr 1.1e-04 | train 1.984 | val 1.311 (best 1.303) | window Δ +0.49% | cooldown (plateau, ends at 9,500) | 114k tok/s | phase 18m30s | run ETA ~24m08s | health {'wnorm': 221.971, 'rank_enc1': 1085.9, 'rank_dec1': 1027.8, 'rarely_active': 0.0723}
   [p30 ru] step  9,000 | lr 6.5e-05 | train 1.986 | val 1.299 (best 1.299) | window Δ +1.01% | cooldown (plateau, ends at 9,500) | 116k tok/s | phase 19m34s | run ETA ~24m08s | health {'wnorm': 221.485, 'rank_enc1': 1086.8, 'rank_dec1': 1029.8, 'rarely_active': 0.0752}
+
+===== Wed 07:51 | GPU 3 | /venv/main/bin/python -u train_v14.py --family es_europe --seed 2 --n_phases 30
+RunConfig(run_name='v19_es_europe_s2', mode='continual', order=('es', 'de', 'ru'), init_ckpt=None, n_phases=30, seed=2, max_tokens=16000, lr=0.0002, min_lr=2e-05, warmup_steps=500, cooldown_steps=2000, min_steps=2000, max_stable_steps=60000, eval_every=500, plateau_window=4, plateau_tol=0.005, weight_decay=0.1, grad_clip=1.0, masked=True, diverge_factor=1.15, max_retries=2, time_cap_h=240.0, hf_repo=None, start_phase=None, noise_per_step=0.0, boundary_push=0.0, health_every=1, redo_every=0, redo_thresh=0.01)
+family es_europe | languages ['es', 'de', 'ru'] | trains ['es', 'de', 'ru'] | tokenizer tokenizer_v19 | device cuda
+/venv/main/lib/python3.12/site-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+  es: 856,115 train / 2,000 val
+  de: 830,032 train / 2,000 val
+  ru: 817,631 train / 2,000 val
+data loaded in 38s
+checkpoints go to HF repo s8n29/cml-lang-self-checkpoints under v19_es_europe_s2/
+======================================================================================
+ RUN v19_es_europe_s2 | mode continual | 30 phases after phase 0 | device cuda
+ phase order: init (random) → es → de → ru → es → de → ru → es → ...
+ each phase: fresh AdamW (wd 0.1 on matrices), warmup 500 → lr 0.0002 → plateau (<0.5% over 4-eval windows, after 2,000, cap 60,000) → cooldown 2,000 steps to 2e-05
+ masked (script-restricted) loss & decoding: True | divergence guard: >1.15x best twice → retry at half lr (max 2)
+======================================================================================
+RESUMING after phase 29 (de)
+
+▶ PHASE 30/30 | training ru (817,631 pairs)
+  [p30 ru] step    500 | lr 2.0e-04 | train 3.101 | val 1.557 (best 1.557) | window Δ n/a | stable | 114k tok/s | phase 1m06s | run ETA: after first phase | health {'wnorm': 220.004, 'rank_enc1': 1039.3, 'rank_dec1': 883.6, 'rarely_active': 0.0695}
+  [p30 ru] step  1,000 | lr 2.0e-04 | train 2.422 | val 1.426 (best 1.426) | window Δ n/a | stable | 118k tok/s | phase 2m09s | run ETA: after first phase | health {'wnorm': 220.101, 'rank_enc1': 1041.9, 'rank_dec1': 900.4, 'rarely_active': 0.0652}
+  [p30 ru] step  1,500 | lr 2.0e-04 | train 2.291 | val 1.395 (best 1.395) | window Δ n/a | stable | 116k tok/s | phase 3m14s | run ETA: after first phase | health {'wnorm': 220.263, 'rank_enc1': 1044.0, 'rank_dec1': 926.6, 'rarely_active': 0.0699}
+  [p30 ru] step  2,000 | lr 2.0e-04 | train 2.258 | val 1.363 (best 1.363) | window Δ n/a | stable | 119k tok/s | phase 4m17s | run ETA: after first phase | health {'wnorm': 220.436, 'rank_enc1': 1048.8, 'rank_dec1': 933.7, 'rarely_active': 0.0642}
+  [p30 ru] step  2,500 | lr 2.0e-04 | train 2.210 | val 1.355 (best 1.355) | window Δ n/a | stable | 116k tok/s | phase 5m21s | run ETA: after first phase | health {'wnorm': 220.642, 'rank_enc1': 1054.2, 'rank_dec1': 943.1, 'rarely_active': 0.0674}
+  [p30 ru] step  3,000 | lr 2.0e-04 | train 2.171 | val 1.343 (best 1.343) | window Δ n/a | stable | 119k tok/s | phase 6m25s | run ETA: after first phase | health {'wnorm': 220.826, 'rank_enc1': 1057.6, 'rank_dec1': 951.6, 'rarely_active': 0.0695}
+  [p30 ru] step  3,500 | lr 2.0e-04 | train 2.182 | val 1.334 (best 1.334) | window Δ n/a | stable | 116k tok/s | phase 7m29s | run ETA: after first phase | health {'wnorm': 221.011, 'rank_enc1': 1066.6, 'rank_dec1': 974.4, 'rarely_active': 0.0688}
+  [p30 ru] step  4,000 | lr 2.0e-04 | train 2.125 | val 1.335 (best 1.334) | window Δ +6.52% | stable | 119k tok/s | phase 8m32s | run ETA: after first phase | health {'wnorm': 221.212, 'rank_enc1': 1062.3, 'rank_dec1': 978.6, 'rarely_active': 0.069}
+  [p30 ru] step  4,500 | lr 2.0e-04 | train 2.142 | val 1.323 (best 1.323) | window Δ +3.68% | stable | 119k tok/s | phase 9m35s | run ETA: after first phase | health {'wnorm': 221.39, 'rank_enc1': 1059.7, 'rank_dec1': 985.3, 'rarely_active': 0.0695}
+  [p30 ru] step  5,000 | lr 2.0e-04 | train 2.094 | val 1.333 (best 1.323) | window Δ +2.38% | stable | 116k tok/s | phase 10m40s | run ETA: after first phase | health {'wnorm': 221.588, 'rank_enc1': 1076.2, 'rank_dec1': 998.9, 'rarely_active': 0.0722}
+  [p30 ru] step  5,500 | lr 2.0e-04 | train 2.105 | val 1.321 (best 1.321) | window Δ +1.52% | stable | 119k tok/s | phase 11m43s | run ETA: after first phase | health {'wnorm': 221.761, 'rank_enc1': 1071.8, 'rank_dec1': 990.2, 'rarely_active': 0.0727}
+  [p30 ru] step  6,000 | lr 2.0e-04 | train 2.082 | val 1.330 (best 1.321) | window Δ +1.11% | stable | 116k tok/s | phase 12m47s | run ETA: after first phase | health {'wnorm': 221.942, 'rank_enc1': 1083.4, 'rank_dec1': 1005.6, 'rarely_active': 0.0757}
+  [p30 ru] step  6,500 | lr 2.0e-04 | train 2.076 | val 1.327 (best 1.321) | window Δ +0.47% | cooldown (plateau, ends at 8,500) | 119k tok/s | phase 13m50s | run ETA: after first phase | health {'wnorm': 222.1, 'rank_enc1': 1080.6, 'rank_dec1': 1006.3, 'rarely_active': 0.0699}
+  [p30 ru] step  7,000 | lr 1.6e-04 | train 2.069 | val 1.317 (best 1.317) | window Δ +0.60% | cooldown (plateau, ends at 8,500) | 116k tok/s | phase 14m55s | run ETA: after first phase | health {'wnorm': 222.035, 'rank_enc1': 1076.6, 'rank_dec1': 1019.0, 'rarely_active': 0.0735}
+  [p30 ru] step  7,500 | lr 1.1e-04 | train 2.008 | val 1.302 (best 1.302) | window Δ +0.70% | cooldown (plateau, ends at 8,500) | 120k tok/s | phase 15m58s | run ETA: after first phase | health {'wnorm': 221.646, 'rank_enc1': 1085.8, 'rank_dec1': 1020.3, 'rarely_active': 0.0724}
+  [p30 ru] step  8,000 | lr 6.5e-05 | train 2.012 | val 1.288 (best 1.288) | window Δ +1.38% | cooldown (plateau, ends at 8,500) | 119k tok/s | phase 17m01s | run ETA: after first phase | health {'wnorm': 221.159, 'rank_enc1': 1087.1, 'rank_dec1': 1015.3, 'rarely_active': 0.0734}
+  phase 30 finished (plateau); evaluating all languages...
+
+======================================================================================
+ PHASE 30 DONE | trained: ru | 8,500 steps | stop: plateau | peak lr 2.0e-04 | took 18m19s | run time 18m20s
+--------------------------------------------------------------------------------------
+   lang      val       Δ |   chrF      Δ |  chrF (unrestricted)  val (unrestr.)
+   es      7.651  +1.451 |   11.2   -9.5 |                  1.8           8.521
+   de      4.752  +3.273 |   14.1  -41.4 |                  1.9           6.090
+   ru      1.294  -3.394 |   49.6  +42.3 |                 47.6           2.252  ◀ trained
+======================================================================================
+
+======================================================================================
+ SUMMARY v19_es_europe_s2: 31 phases (incl. phase 0)
+--------------------------------------------------------------------------------------
+  ph lang   steps      stop | chrF es chrF de chrF ru | val es val de val ru   (script-restricted)
+   0 init       0      init |     3.7     3.8     2.2 |  9.580  9.569  8.042
+   1   es  22,000   plateau |    50.4    21.1     0.3 |  1.319  7.450  7.193
+   2   de  17,000   plateau |    20.6    55.1     0.3 |  6.598  1.559  7.116
+   3   ru  17,000   plateau |     5.5     5.8    47.3 |  8.070  6.294  1.352
+   4   es  12,500   plateau |    51.4    21.1     8.9 |  1.247  7.219  4.750
+   5   de  14,500   plateau |    20.7    56.3     1.6 |  6.461  1.517  5.691
+   6   ru  12,500   plateau |     8.1     9.3    47.9 |  7.696  5.414  1.320
+   7   es  10,500   plateau |    51.3    20.9    15.3 |  1.237  7.109  4.226
+   8   de  12,000   plateau |    20.6    55.3     4.3 |  6.367  1.498  5.304
+   9   ru   9,500   plateau |    10.1    12.4    48.2 |  7.628  4.879  1.313
+  10   es   9,500   plateau |    51.3    21.0    17.0 |  1.224  6.999  4.036
+  11   de  12,000   plateau |    20.6    55.9     3.5 |  6.368  1.492  5.244
+  12   ru  11,500   plateau |     9.7    11.2    49.0 |  7.737  5.180  1.304
+  13   es   8,500   plateau |    51.3    20.9    18.1 |  1.221  7.046  3.783
+  14   de  10,000   plateau |    20.7    56.0     5.4 |  6.304  1.487  4.883
+  15   ru   9,500   plateau |    11.1    13.8    49.6 |  7.634  4.884  1.302
+  16   es   8,500   plateau |    51.2    21.0    19.5 |  1.218  7.018  3.776
+  17   de  10,500   plateau |    20.7    56.7     5.0 |  6.327  1.485  4.925
+  18   ru  10,500   plateau |    10.8    12.6    49.0 |  7.688  5.075  1.297
+  19   es   8,500   plateau |    52.2    21.0    18.4 |  1.220  7.011  3.767
+  20   de  10,000   plateau |    20.7    55.9     5.4 |  6.293  1.490  4.850
+  21   ru   9,500   plateau |    11.2    13.6    49.8 |  7.682  4.892  1.294
+  22   es   8,000   plateau |    51.8    21.1    19.8 |  1.214  6.966  3.656
+  23   de  10,000   plateau |    20.5    56.2     6.7 |  6.259  1.492  4.830
+  24   ru   9,500   plateau |    10.8    13.7    48.5 |  7.798  4.913  1.293
+  25   es   8,000   plateau |    51.2    20.9    20.7 |  1.215  6.972  3.637
+  26   de   9,500   plateau |    20.6    55.7     5.9 |  6.235  1.476  4.746
+  27   ru   9,000   plateau |    11.8    14.5    48.9 |  7.712  4.792  1.288
+  28   es   8,000   plateau |    51.5    21.2    19.5 |  1.220  6.949  3.634
+  29   de   9,500   plateau |    20.7    55.5     7.3 |  6.199  1.479  4.688
+  30   ru   8,500   plateau |    11.2    14.1    49.6 |  7.651  4.752  1.294
+======================================================================================
+p030_ru.pt:   0%|          | 0.00/267M [00:00<?, ?B/s]p030_ru.pt:   0%|          | 197k/267M [00:00<02:59, 1.49MB/s]p030_ru.pt:   2%|▏         | 4.06M/267M [00:00<00:13, 20.0MB/s]p030_ru.pt:   5%|▌         | 13.8M/267M [00:00<00:05, 50.0MB/s]p030_ru.pt:   7%|▋         | 19.0M/267M [00:00<00:05, 43.0MB/s]p030_ru.pt:  10%|▉         | 25.9M/267M [00:00<00:04, 49.6MB/s]p030_ru.pt:  12%|█▏        | 32.1M/267M [00:00<00:06, 36.5MB/s]p030_ru.pt:  16%|█▌        | 41.6M/267M [00:00<00:04, 46.8MB/s]p030_ru.pt:  18%|█▊        | 48.1M/267M [00:01<00:05, 40.5MB/s]p030_ru.pt:  21%|██▏       | 57.4M/267M [00:01<00:04, 48.7MB/s]p030_ru.pt:  24%|██▍       | 64.0M/267M [00:01<00:03, 51.7MB/s]p030_ru.pt:  26%|██▌       | 69.7M/267M [00:01<00:04, 42.5MB/s]p030_ru.pt:  28%|██▊       | 75.2M/267M [00:01<00:04, 44.5MB/s]p030_ru.pt:  30%|██▉       | 80.1M/267M [00:01<00:04, 38.7MB/s]p030_ru.pt:  33%|███▎      | 89.4M/267M [00:02<00:03, 48.8MB/s]p030_ru.pt:  36%|███▌      | 95.7M/267M [00:02<00:03, 51.7MB/s]p030_ru.pt:  38%|███▊      | 101M/267M [00:02<00:03, 44.3MB/s] p030_ru.pt:  41%|████      | 108M/267M [00:02<00:03, 47.7MB/s]p030_ru.pt:  43%|████▎     | 114M/267M [00:02<00:03, 39.6MB/s]p030_ru.pt:  46%|████▌     | 122M/267M [00:02<00:03, 47.0MB/s]p030_ru.pt:  48%|████▊     | 128M/267M [00:02<00:03, 41.1MB/s]p030_ru.pt:  51%|█████▏    | 137M/267M [00:03<00:02, 50.6MB/s]p030_ru.pt:  54%|█████▍    | 144M/267M [00:03<00:02, 53.6MB/s]p030_ru.pt:  56%|█████▌    | 150M/267M [00:03<00:02, 50.9MB/s]p030_ru.pt:  58%|█████▊    | 156M/267M [00:03<00:02, 52.5MB/s]p030_ru.pt:  61%|██████    | 162M/267M [00:03<00:02, 41.0MB/s]p030_ru.pt:  64%|██████▎   | 170M/267M [00:03<00:02, 48.3MB/s]p030_ru.pt:  66%|██████▌   | 176M/267M [00:03<00:02, 42.4MB/s]p030_ru.pt:  69%|██████▉   | 185M/267M [00:04<00:01, 48.9MB/s]p030_ru.pt:  71%|███████   | 190M/267M [00:04<00:01, 49.9MB/s]p030_ru.pt:  73%|███████▎  | 196M/267M [00:04<00:01, 47.2MB/s]p030_ru.pt:  75%|███████▌  | 201M/267M [00:04<00:01, 46.7MB/s]p030_ru.pt:  77%|███████▋  | 206M/267M [00:04<00:01, 46.6MB/s]p030_ru.pt:  79%|███████▊  | 210M/267M [00:04<00:01, 35.1MB/s]p030_ru.pt:  81%|████████  | 216M/267M [00:04<00:01, 38.4MB/s]p030_ru.pt:  83%|████████▎ | 221M/267M [00:04<00:01, 41.0MB/s]p030_ru.pt:  84%|████████▍ | 225M/267M [00:05<00:01, 37.1MB/s]p030_ru.pt:  87%|████████▋ | 231M/267M [00:05<00:00, 42.4MB/s]p030_ru.pt:  89%|████████▉ | 238M/267M [00:05<00:00, 45.2MB/s]p030_ru.pt:  91%|█████████ | 243M/267M [00:05<00:00, 41.7MB/s]p030_ru.pt:  93%|█████████▎| 248M/267M [00:05<00:00, 42.6MB/s]p030_ru.pt:  95%|█████████▌| 254M/267M [00:05<00:00, 45.4MB/s]p030_ru.pt:  97%|█████████▋| 259M/267M [00:05<00:00, 42.9MB/s]p030_ru.pt:  99%|█████████▊| 264M/267M [00:05<00:00, 43.4MB/s]p030_ru.pt: 100%|██████████| 267M/267M [00:06<00:00, 43.4MB/s]
+No files have been modified since last commit. Skipping to prevent empty commit.
+HF CHECK v19_es_europe_s2: 31 of 31 checkpoints on HF with the right size | all there
+RUN COMPLETE: v19_es_europe_s2
