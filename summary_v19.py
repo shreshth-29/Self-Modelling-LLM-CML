@@ -186,7 +186,10 @@ for label in list(R):
             for r in rows:
                 if r.get("phase", 0) > 0 and isinstance(r.get("chrf_masked"), dict) and r.get("lang") in r["chrf_masked"]:
                     ch[r["lang"]] = r["chrf_masked"][r["lang"]]            # chrF of each language right after its own latest phase
-            onset = CFG.plasticity_onset(rows)
+            onset = CFG.plasticity_onset(rows) if len(CFG.FAMILIES[fam]["order"]) > 1 else None      # not defined for a one-language run
+            vl = [(r.get("val_masked") or {}).get(r.get("lang")) for r in rows if r.get("phase", 0) > 0]
+            vl = [v for v in vl if v is not None]
+            put(label, val_loss_last_vs_best_pct=100 * (vl[-1] / min(vl) - 1) if vl else np.nan)
             put(label, chrf_after_own_phase=float(np.mean(list(ch.values()))) if ch else np.nan, phases_trained=max(r["phase"] for r in rows),
                 plasticity_lost_at=onset if onset is not None else np.nan)
 
@@ -235,7 +238,7 @@ lines = ["RELATEDNESS CAMPAIGN: importance of the self (self minus task, the sam
          f"Lesion: {CFG.FIXED_N} neurons per layer, self against the same number of task neurons; weights shuffled unless it says re-initialised. Checkpoints from phase {FIRST} on, before any loss of plasticity.", "",
          "=== relatedness of every kind of run (average distance between its languages; 0 = one language) ===", X.round(3).to_string(), "",
          "=== every measure, average over the seeds (mean) ==="]
-show = [c for c in YS + extra + ["self_size_pct", "chrf_after_own_phase", "plasticity_lost_at"] if c in P.columns]
+show = [c for c in YS + extra + ["self_size_pct", "chrf_after_own_phase", "val_loss_last_vs_best_pct", "plasticity_lost_at"] if c in P.columns]
 if len(P):
     lines += [P.groupby("family")[show].mean().reindex([f for f in CFG.FAMILIES if f in set(P["family"])]).round(3).to_string(), "",
               "=== spread over the seeds (standard deviation) ===", P.groupby("family")[show].std().reindex([f for f in CFG.FAMILIES if f in set(P["family"])]).round(3).to_string(), ""]

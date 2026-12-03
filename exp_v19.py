@@ -374,7 +374,19 @@ def stage_analyze():
     for m in mods:
         pr = phase_rows(m["run"])
         onset = CFG.plasticity_onset(pr) if pr else None
+        if len(CFG.FAMILIES[m["family"]]["order"]) == 1:              # one-language run: nothing is switched, so there is no "coming back" to test.
+            onset = None                                               # (its validation loss can creep up from overfitting the same data; chrF stays flat)
         m["last"] = min(N, onset - 1) if onset is not None else N
+        for part in ("sizes", "static"):                             # these two are one job per run: if an earlier pass stopped at an earlier phase, do them again
+            mk = f"analysis/{CFG.OUTROOT}/{part}/{m['label']}/.done"; tb = f"analysis/{CFG.OUTROOT}/{part}/{m['label']}/{part}.csv"
+            if os.path.exists(mk) and os.path.exists(tb):
+                try:
+                    import csv as _csv
+                    top = max(int(float(r["phase"])) for r in _csv.DictReader(open(tb)))
+                    if top < min(m["last"], max(here(m["run"]) or {0})):
+                        os.remove(mk); say(f"  {m['label']}: {part} was measured only up to phase {top}; it is done again up to phase {m['last']}")
+                except Exception:
+                    pass
         trained_to = max([r["phase"] for r in pr], default=None)
         say(f"  {m['label']}: " + ("no training log found, so all checkpoints are used" if not pr else
                                    f"lost plasticity at phase {onset}: checkpoints up to phase {m['last']} are used" if onset is not None and onset <= N else
