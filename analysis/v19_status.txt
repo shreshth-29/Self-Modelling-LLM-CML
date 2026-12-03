@@ -1,4 +1,4 @@
-checked: Thu 2026-12-03 04:14 UTC
+checked: Thu 2026-12-03 04:45 UTC
 
 --- data step, last 6 lines
   id Indonesian   1.79 | 3.61 |  0.13%
@@ -9,21 +9,21 @@ wrote analysis/v19/token_overlap.csv and tokenizer_check.csv
 PREP OK: data, held-out languages, FLORES and the tokenizer are here
 
 --- main log, last 15 lines
-Thu 03:51     v19_es_only_s2: phase 30 of 30 finished (es)
-Thu 03:51     v19_es_only_s3: phase 23 of 30 finished (es)
-Thu 03:51     v19_es_close_s1: phase 30 of 30 finished (it)
-Thu 03:51     v19_es_close_s2: phase 30 of 30 finished (it)
-Thu 03:51     v19_es_close_s3: phase 30 of 30 finished (it)
-Thu 03:51     v19_es_romance_s1: phase 30 of 30 finished (ro)
-Thu 03:51     v19_es_romance_s2: phase 30 of 30 finished (ro)
-Thu 03:51     v19_es_romance_s3: phase 30 of 30 finished (ro)
-Thu 03:51     v19_es_europe_s1: phase 30 of 30 finished (ru)
-Thu 03:51     v19_es_europe_s2: phase 30 of 30 finished (ru)
-Thu 03:51     v19_es_europe_s3: phase 30 of 30 finished (ru)
-Thu 03:51     v19_es_distant_s1: phase 30 of 30 finished (ar)
-Thu 03:51     v19_es_distant_s2: phase 30 of 30 finished (ar)
-Thu 03:51     v19_es_distant_s3: phase 30 of 30 finished (ar)
-Thu 03:57   finished training v19_hi_only_s3  (17 of 18 done)
+Thu 04:21     v19_es_only_s1: phase 30 of 30 finished (es)
+Thu 04:21     v19_es_only_s2: phase 30 of 30 finished (es)
+Thu 04:21     v19_es_only_s3: phase 26 of 30 finished (es)
+Thu 04:21     v19_es_close_s1: phase 30 of 30 finished (it)
+Thu 04:21     v19_es_close_s2: phase 30 of 30 finished (it)
+Thu 04:21     v19_es_close_s3: phase 30 of 30 finished (it)
+Thu 04:21     v19_es_romance_s1: phase 30 of 30 finished (ro)
+Thu 04:21     v19_es_romance_s2: phase 30 of 30 finished (ro)
+Thu 04:21     v19_es_romance_s3: phase 30 of 30 finished (ro)
+Thu 04:21     v19_es_europe_s1: phase 30 of 30 finished (ru)
+Thu 04:21     v19_es_europe_s2: phase 30 of 30 finished (ru)
+Thu 04:21     v19_es_europe_s3: phase 30 of 30 finished (ru)
+Thu 04:21     v19_es_distant_s1: phase 30 of 30 finished (ar)
+Thu 04:21     v19_es_distant_s2: phase 30 of 30 finished (ar)
+Thu 04:21     v19_es_distant_s3: phase 30 of 30 finished (ar)
 
 --- last phase finished, per run
 v19_es_close_s1: phase 30 (it) | hours so far 9.1
@@ -37,7 +37,7 @@ v19_es_europe_s2: phase 30 (ru) | hours so far 0.3
 v19_es_europe_s3: phase 30 (ru) | hours so far 12.1
 v19_es_only_s1: phase 30 (es) | hours so far 7.5
 v19_es_only_s2: phase 30 (es) | hours so far 7.6
-v19_es_only_s3: phase 25 (es) | hours so far 6.1
+v19_es_only_s3: phase 27 (es) | hours so far 6.5
 v19_es_romance_s1: phase 30 (ro) | hours so far 10.4
 v19_es_romance_s2: phase 30 (ro) | hours so far 10.3
 v19_es_romance_s3: phase 30 (ro) | hours so far 9.6
@@ -69,7 +69,7 @@ v19_hi_distant_s2 | 31 | 31
 v19_hi_distant_s3 | 31 | 31 
 v19_es_only_s1 | 31 | 31 
 v19_es_only_s2 | 31 | 31 
-v19_es_only_s3 | 26 | 26 
+v19_es_only_s3 | 28 | 28 
 v19_es_close_s1 | 31 | 31 
 v19_es_close_s2 | 31 | 31 
 v19_es_close_s3 | 31 | 31 
@@ -95,7 +95,7 @@ v19_es_distant_s3 | 31 | 31
   [p30 ru] step  8,500 | lr 6.5e-05 | train 1.954 | val 1.296 (best 1.293) | window Δ +1.19% | cooldown (plateau, ends at 9,000) | 115k tok/s | phase 18m23s | run ETA ~24m22s
   [p30 es] step  6,000 | lr 6.5e-05 | train 1.819 | val 1.512 (best 1.491) | window Δ -0.29% | cooldown (plateau, ends at 6,500) | 113k tok/s | phase 13m07s | run ETA ~14m54s
   [p30 es] step  6,000 | lr 6.5e-05 | train 1.825 | val 1.513 (best 1.490) | window Δ -0.30% | cooldown (plateau, ends at 6,500) | 111k tok/s | phase 13m13s | run ETA ~15m11s
-  [p26 es] step  3,000 | lr 2.0e-04 | train 1.945 | val 1.490 (best 1.484) | window Δ n/a | stable | 115k tok/s | phase 6m23s | run ETA ~1h12m | health {'wnorm': 216.661, 'ra
+  [p28 es] step  5,000 | lr 1.6e-04 | train 1.921 | val 1.482 (best 1.479) | window Δ -0.13% | cooldown (plateau, ends at 6,500) | 116k tok/s | phase 10m37s | run ETA ~43m24s
   [p30 ro] step  6,500 | lr 6.5e-05 | train 2.027 | val 1.341 (best 1.324) | window Δ -0.12% | cooldown (plateau, ends at 7,000) | 106k tok/s | phase 14m21s | run ETA ~20m58s
   [p30 ro] step  6,500 | lr 6.5e-05 | train 2.039 | val 1.325 (best 1.313) | window Δ +0.81% | cooldown (plateau, ends at 7,000) | 106k tok/s | phase 14m25s | run ETA ~20m50s
   [p30 ro] step  6,500 | lr 6.5e-05 | train 2.043 | val 1.333 (best 1.326) | window Δ +0.17% | cooldown (plateau, ends at 7,000) | 106k tok/s | phase 14m23s | run ETA ~20m06s
@@ -137,4 +137,4 @@ v19_es_distant_s3 | 31 | 31
 7, 0 %, 2 MiB
 
 --- disk
-overlay         534G  231G  304G  44% /
+overlay         534G  232G  303G  44% /
