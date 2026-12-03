@@ -501,3 +501,195 @@ Thu 16:13   finished lesion + next language, from phase 26 es_distant_s1  (229 o
 Thu 16:13   finished lesion + turkish, from phase 28 es_only_s3  (230 of 232 done)
 Thu 16:13   finished lesion + next language, from phase 30 es_distant_s1  (231 of 232 done)
 Thu 16:13   finished lesion + next language, from phase 30 es_distant_s2  (232 of 232 done)
+Thu 16:14 pushed
+Thu 16:14 STAGE summary
+RELATEDNESS CAMPAIGN: importance of the self (self minus task, the same lesion everywhere) against how related a run's languages are.
+Lesion: 640 neurons per layer, self against the same number of task neurons; weights shuffled unless it says re-initialised. Checkpoints from phase 6 on, before any loss of plasticity.
+
+=== relatedness of every kind of run (average distance between its languages; 0 = one language) ===
+             ladder                     languages  rung  token_distance  genetic  syntactic  phonological  inventory  featural  geographic
+hi_only       hindi                         Hindi   0.0           0.000    0.000      0.000         0.000      0.000     0.000       0.000
+hi_same       hindi        Hindi, Marathi, Nepali   1.0           0.450    0.453      0.231         0.091      0.232     0.219       0.002
+hi_indic      hindi      Hindi, Gujarati, Punjabi   2.0           0.919    0.453      0.117         0.089      0.202     0.159       0.001
+hi_distant    hindi        Hindi, Chinese, Arabic   3.0           0.925    1.000      0.370         0.254      0.340     0.342       0.045
+es_only     romance                       Spanish   0.0           0.000    0.000      0.000         0.000      0.000     0.000       0.000
+es_close    romance  Spanish, Portuguese, Italian   1.0           0.430    0.222      0.042         0.103      0.232     0.134       0.002
+es_romance  romance     Spanish, French, Romanian   2.0           0.498    0.342      0.145         0.208      0.300     0.222       0.006
+es_europe   romance      Spanish, German, Russian   3.0           0.748    0.845      0.190         0.165      0.350     0.257       0.031
+es_distant  romance      Spanish, Chinese, Arabic   4.0           0.905    1.000      0.365         0.261      0.366     0.352       0.084
+
+=== every measure, average over the seeds (mean) ===
+            unseen_avg  unseen_end  next_end  forgetting  static_shuffle  static_reinit  static_chrf  persistence_gap  unseen_indonesian  unseen_turkish  unseen_finnish  unseen_korean  self_size_pct  chrf_after_own_phase  val_loss_last_vs_best_pct  plasticity_lost_at
+family                                                                                                                                                                                                                                                                     
+hi_only          2.534       1.969     0.532         NaN          96.487         69.321        2.209            0.020              2.626           2.670           2.464          2.376         47.606                48.207                      0.482                 NaN
+hi_same          3.488       2.715     1.211       1.397          22.944         17.333        0.905            0.077              3.706           3.363           3.480          3.404         51.278                46.573                     18.558                 NaN
+hi_indic         3.389       2.694     1.107       2.151          26.359         23.437        0.834            0.086              3.608           3.427           3.081          3.440         52.680                46.994                     33.198                 NaN
+hi_distant       3.007       2.187     0.853       2.971          19.564         13.402        0.663            0.076              3.511           2.749           2.964          2.805         52.607                43.544                     34.853                 NaN
+es_only          1.483       1.114     0.107         NaN         158.499         35.266        4.529            0.017              1.539           1.502           1.697          1.194         45.802                49.447                     15.356                 NaN
+es_close         2.059       1.299     0.748       1.186          44.947          6.850        4.557            0.060              2.302           1.940           2.274          1.721         54.911                55.741                     17.787                 NaN
+es_romance       2.036       1.304     0.856       0.877          41.401          5.923        3.484            0.063              2.447           1.927           2.233          1.536         57.665                56.509                      9.643                 NaN
+es_europe        2.342       1.450     1.174       3.491          28.616          9.950        1.054            0.065              2.539           2.103           2.654          2.072         54.790                52.299                      6.340                 NaN
+es_distant       2.081       1.465     0.728       2.868          25.284          8.165        1.077            0.071              2.334           1.742           2.191          2.055         53.116                43.559                     23.472                 NaN
+
+=== spread over the seeds (standard deviation) ===
+            unseen_avg  unseen_end  next_end  forgetting  static_shuffle  static_reinit  static_chrf  persistence_gap  unseen_indonesian  unseen_turkish  unseen_finnish  unseen_korean  self_size_pct  chrf_after_own_phase  val_loss_last_vs_best_pct  plasticity_lost_at
+family                                                                                                                                                                                                                                                                     
+hi_only          0.198       0.098     0.222         NaN          14.485          4.693        0.512            0.000              0.009           0.232           0.200          0.357          0.511                 0.326                      0.130                 NaN
+hi_same          0.096       0.058     0.058       0.105           5.117          0.998        0.603            0.001              0.319           0.119           0.175          0.039          0.457                 0.159                      0.511                 NaN
+hi_indic         0.102       0.054     0.083       0.236           2.698          0.541        0.471            0.000              0.131           0.104           0.073          0.315          0.277                 0.187                      0.413                 NaN
+hi_distant       0.251       0.071     0.071       0.183           2.993          0.528        0.229            0.000              0.209           0.364           0.231          0.227          0.387                 0.306                      0.254                 NaN
+es_only          0.048       0.068     0.174         NaN          16.507          2.482        0.893            0.000              0.091           0.099           0.123          0.065          0.348                 0.237                      0.368                 NaN
+es_close         0.095       0.026     0.027       0.143           5.004          0.255        0.621            0.001              0.095           0.164           0.158          0.120          0.232                 0.308                      0.542                 NaN
+es_romance       0.100       0.038     0.023       0.145           3.576          0.324        0.646            0.001              0.161           0.089           0.207          0.093          0.093                 0.276                      0.472                 NaN
+es_europe        0.152       0.069     0.086       0.079           2.797          0.278        0.286            0.001              0.194           0.177           0.189          0.236          0.126                 0.086                      0.311                 NaN
+es_distant       0.291       0.081     0.074       0.236           4.180          0.763        0.060            0.001              0.422           0.267           0.371          0.152          0.317                 0.233                      0.545                 NaN
+
+=== trend (Spearman rank correlation over the runs; +1 = importance rises with distance). 'continual only' leaves the one-language runs out ===
+                y              x  ladder  runs  spearman     p  spearman_continual_only  p_continual_only
+       unseen_avg           rung   hindi    12     0.238 0.457                   -0.843             0.004
+       unseen_avg           rung romance    15     0.480 0.070                   -0.022             0.947
+       unseen_avg           rung    both    27     0.092 0.649                   -0.317             0.161
+       unseen_avg token_distance   hindi    12     0.238 0.457                   -0.843             0.004
+       unseen_avg token_distance romance    15     0.480 0.070                   -0.022             0.947
+       unseen_avg token_distance    both    27     0.405 0.036                    0.220             0.338
+       unseen_avg        genetic   hindi    12     0.238 0.457                   -0.843             0.004
+       unseen_avg        genetic romance    15     0.480 0.070                   -0.022             0.947
+       unseen_avg        genetic    both    27     0.329 0.094                    0.095             0.681
+       unseen_avg       featural   hindi    12     0.345 0.271                   -0.580             0.102
+       unseen_avg       featural romance    15     0.480 0.070                   -0.022             0.947
+       unseen_avg       featural    both    27     0.117 0.563                   -0.267             0.241
+       unseen_end           rung   hindi    12     0.281 0.377                   -0.738             0.023
+       unseen_end           rung romance    15     0.895 0.000                    0.799             0.002
+       unseen_end           rung    both    27     0.191 0.340                   -0.024             0.917
+       unseen_end token_distance   hindi    12     0.281 0.377                   -0.738             0.023
+       unseen_end token_distance romance    15     0.895 0.000                    0.799             0.002
+       unseen_end token_distance    both    27     0.482 0.011                    0.440             0.046
+       unseen_end        genetic   hindi    12     0.281 0.377                   -0.738             0.023
+       unseen_end        genetic romance    15     0.895 0.000                    0.799             0.002
+       unseen_end        genetic    both    27     0.432 0.025                    0.387             0.083
+       unseen_end       featural   hindi    12     0.302 0.340                   -0.685             0.042
+       unseen_end       featural romance    15     0.895 0.000                    0.799             0.002
+       unseen_end       featural    both    27     0.214 0.285                    0.012             0.960
+         next_end           rung   hindi    12     0.216 0.500                   -0.896             0.001
+         next_end           rung romance    15     0.524 0.045                    0.065             0.841
+         next_end           rung    both    27     0.396 0.041                   -0.222             0.333
+         next_end token_distance   hindi    12     0.216 0.500                   -0.896             0.001
+         next_end token_distance romance    15     0.524 0.045                    0.065             0.841
+         next_end token_distance    both    27     0.509 0.007                    0.016             0.946
+         next_end        genetic   hindi    12     0.216 0.500                   -0.896             0.001
+         next_end        genetic romance    15     0.524 0.045                    0.065             0.841
+         next_end        genetic    both    27     0.489 0.010                   -0.018             0.939
+         next_end       featural   hindi    12     0.367 0.241                   -0.527             0.145
+         next_end       featural romance    15     0.524 0.045                    0.065             0.841
+         next_end       featural    both    27     0.416 0.031                   -0.165             0.474
+       forgetting           rung   hindi     9     0.949 0.000                    0.949             0.000
+       forgetting           rung romance    12     0.583 0.047                    0.583             0.047
+       forgetting           rung    both    21     0.734 0.000                    0.734             0.000
+       forgetting token_distance   hindi     9     0.949 0.000                    0.949             0.000
+       forgetting token_distance romance    12     0.583 0.047                    0.583             0.047
+       forgetting token_distance    both    21     0.602 0.004                    0.602             0.004
+       forgetting        genetic   hindi     9     0.949 0.000                    0.949             0.000
+       forgetting        genetic romance    12     0.583 0.047                    0.583             0.047
+       forgetting        genetic    both    21     0.831 0.000                    0.831             0.000
+       forgetting       featural   hindi     9     0.474 0.197                    0.474             0.197
+       forgetting       featural romance    12     0.583 0.047                    0.583             0.047
+       forgetting       featural    both    21     0.609 0.003                    0.609             0.003
+   static_shuffle           rung   hindi    12    -0.756 0.004                   -0.422             0.258
+   static_shuffle           rung romance    15    -0.927 0.000                   -0.864             0.000
+   static_shuffle           rung    both    27    -0.707 0.000                   -0.380             0.089
+   static_shuffle token_distance   hindi    12    -0.756 0.004                   -0.422             0.258
+   static_shuffle token_distance romance    15    -0.927 0.000                   -0.864             0.000
+   static_shuffle token_distance    both    27    -0.820 0.000                   -0.629             0.002
+   static_shuffle        genetic   hindi    12    -0.756 0.004                   -0.422             0.258
+   static_shuffle        genetic romance    15    -0.927 0.000                   -0.864             0.000
+   static_shuffle        genetic    both    27    -0.862 0.000                   -0.716             0.000
+   static_shuffle       featural   hindi    12    -0.864 0.000                   -0.685             0.042
+   static_shuffle       featural romance    15    -0.927 0.000                   -0.864             0.000
+   static_shuffle       featural    both    27    -0.750 0.000                   -0.480             0.028
+    static_reinit           rung   hindi    12    -0.777 0.003                   -0.474             0.197
+    static_reinit           rung romance    15    -0.196 0.483                    0.583             0.047
+    static_reinit           rung    both    27    -0.556 0.003                   -0.055             0.814
+    static_reinit token_distance   hindi    12    -0.777 0.003                   -0.474             0.197
+    static_reinit token_distance romance    15    -0.196 0.483                    0.583             0.047
+    static_reinit token_distance    both    27    -0.308 0.118                    0.460             0.036
+    static_reinit        genetic   hindi    12    -0.777 0.003                   -0.474             0.197
+    static_reinit        genetic romance    15    -0.196 0.483                    0.583             0.047
+    static_reinit        genetic    both    27    -0.359 0.066                    0.357             0.112
+    static_reinit       featural   hindi    12    -0.972 0.000                   -0.949             0.000
+    static_reinit       featural romance    15    -0.196 0.483                    0.583             0.047
+    static_reinit       featural    both    27    -0.574 0.002                   -0.106             0.647
+      static_chrf           rung   hindi    12    -0.626 0.029                   -0.105             0.787
+      static_chrf           rung romance    15    -0.829 0.000                   -0.820             0.001
+      static_chrf           rung    both    27    -0.539 0.004                   -0.291             0.201
+      static_chrf token_distance   hindi    12    -0.626 0.029                   -0.105             0.787
+      static_chrf token_distance romance    15    -0.829 0.000                   -0.820             0.001
+      static_chrf token_distance    both    27    -0.707 0.000                   -0.609             0.003
+      static_chrf        genetic   hindi    12    -0.626 0.029                   -0.105             0.787
+      static_chrf        genetic romance    15    -0.829 0.000                   -0.820             0.001
+      static_chrf        genetic    both    27    -0.725 0.000                   -0.607             0.004
+      static_chrf       featural   hindi    12    -0.605 0.037                   -0.053             0.893
+      static_chrf       featural romance    15    -0.829 0.000                   -0.820             0.001
+      static_chrf       featural    both    27    -0.550 0.003                   -0.315             0.165
+  persistence_gap           rung   hindi    12     0.389 0.212                   -0.474             0.197
+  persistence_gap           rung romance    15     0.971 0.000                    0.950             0.000
+  persistence_gap           rung    both    27     0.561 0.002                    0.065             0.781
+  persistence_gap token_distance   hindi    12     0.389 0.212                   -0.474             0.197
+  persistence_gap token_distance romance    15     0.971 0.000                    0.950             0.000
+  persistence_gap token_distance    both    27     0.789 0.000                    0.562             0.008
+  persistence_gap        genetic   hindi    12     0.389 0.212                   -0.474             0.197
+  persistence_gap        genetic romance    15     0.971 0.000                    0.950             0.000
+  persistence_gap        genetic    both    27     0.730 0.000                    0.434             0.049
+  persistence_gap       featural   hindi    12     0.194 0.545                   -0.949             0.000
+  persistence_gap       featural romance    15     0.971 0.000                    0.950             0.000
+  persistence_gap       featural    both    27     0.556 0.003                    0.067             0.773
+unseen_indonesian           rung   hindi    12     0.432 0.161                   -0.369             0.329
+unseen_indonesian           rung romance    15     0.535 0.040                    0.086             0.790
+unseen_indonesian           rung    both    27     0.183 0.362                   -0.206             0.370
+unseen_indonesian token_distance   hindi    12     0.432 0.161                   -0.369             0.329
+unseen_indonesian token_distance romance    15     0.535 0.040                    0.086             0.790
+unseen_indonesian token_distance    both    27     0.487 0.010                    0.334             0.139
+unseen_indonesian        genetic   hindi    12     0.432 0.161                   -0.369             0.329
+unseen_indonesian        genetic romance    15     0.535 0.040                    0.086             0.790
+unseen_indonesian        genetic    both    27     0.401 0.038                    0.173             0.454
+unseen_indonesian       featural   hindi    12     0.540 0.070                   -0.105             0.787
+unseen_indonesian       featural romance    15     0.535 0.040                    0.086             0.790
+unseen_indonesian       featural    both    27     0.227 0.256                   -0.114             0.623
+   unseen_turkish           rung   hindi    12     0.108 0.738                   -0.685             0.042
+   unseen_turkish           rung romance    15     0.426 0.114                   -0.043             0.894
+   unseen_turkish           rung    both    27     0.017 0.933                   -0.297             0.191
+   unseen_turkish token_distance   hindi    12     0.108 0.738                   -0.685             0.042
+   unseen_turkish token_distance romance    15     0.426 0.114                   -0.043             0.894
+   unseen_turkish token_distance    both    27     0.352 0.071                    0.275             0.227
+   unseen_turkish        genetic   hindi    12     0.108 0.738                   -0.685             0.042
+   unseen_turkish        genetic romance    15     0.426 0.114                   -0.043             0.894
+   unseen_turkish        genetic    both    27     0.238 0.232                    0.083             0.720
+   unseen_turkish       featural   hindi    12     0.086 0.790                   -0.738             0.023
+   unseen_turkish       featural romance    15     0.426 0.114                   -0.043             0.894
+   unseen_turkish       featural    both    27     0.032 0.873                   -0.267             0.241
+   unseen_finnish           rung   hindi    12     0.259 0.416                   -0.791             0.011
+   unseen_finnish           rung romance    15     0.546 0.035                    0.108             0.738
+   unseen_finnish           rung    both    27     0.206 0.302                   -0.263             0.250
+   unseen_finnish token_distance   hindi    12     0.259 0.416                   -0.791             0.011
+   unseen_finnish token_distance romance    15     0.546 0.035                    0.108             0.738
+   unseen_finnish token_distance    both    27     0.469 0.014                    0.212             0.355
+   unseen_finnish        genetic   hindi    12     0.259 0.416                   -0.791             0.011
+   unseen_finnish        genetic romance    15     0.546 0.035                    0.108             0.738
+   unseen_finnish        genetic    both    27     0.429 0.026                    0.147             0.525
+   unseen_finnish       featural   hindi    12     0.518 0.084                   -0.158             0.685
+   unseen_finnish       featural romance    15     0.546 0.035                    0.108             0.738
+   unseen_finnish       featural    both    27     0.247 0.214                   -0.169             0.464
+    unseen_korean           rung   hindi    12     0.130 0.688                   -0.791             0.011
+    unseen_korean           rung romance    15     0.851 0.000                    0.713             0.009
+    unseen_korean           rung    both    27     0.200 0.316                   -0.065             0.781
+    unseen_korean token_distance   hindi    12     0.130 0.688                   -0.791             0.011
+    unseen_korean token_distance romance    15     0.851 0.000                    0.713             0.009
+    unseen_korean token_distance    both    27     0.469 0.014                    0.393             0.078
+    unseen_korean        genetic   hindi    12     0.130 0.688                   -0.791             0.011
+    unseen_korean        genetic romance    15     0.851 0.000                    0.713             0.009
+    unseen_korean        genetic    both    27     0.443 0.021                    0.367             0.102
+    unseen_korean       featural   hindi    12     0.194 0.545                   -0.632             0.068
+    unseen_korean       featural romance    15     0.851 0.000                    0.713             0.009
+    unseen_korean       featural    both    27     0.217 0.276                   -0.031             0.892
+
+written: /workspace/shreshth/analysis/v19/summary
+
