@@ -1,0 +1,17 @@
+layer,n_self,n_task,n_max,dose,n,note,family,start,seed
+enc0,1578,982,640,1.0,640,,es_distant,es_distant_s3_p10,0
+enc1,1359,1201,640,1.0,640,,es_distant,es_distant_s3_p10,0
+enc2,1390,1170,640,1.0,640,,es_distant,es_distant_s3_p10,0
+enc3,1565,995,640,1.0,640,,es_distant,es_distant_s3_p10,0
+dec0,1298,1262,640,1.0,640,,es_distant,es_distant_s3_p10,0
+dec1,1242,1318,640,1.0,640,,es_distant,es_distant_s3_p10,0
+dec2,1319,1241,640,1.0,640,,es_distant,es_distant_s3_p10,0
+dec3,1581,979,640,1.0,640,,es_distant,es_distant_s3_p10,0
+enc0,1578,982,640,1.0,640,,es_distant,es_distant_s3_p10,0
+enc1,1359,1201,640,1.0,640,,es_distant,es_distant_s3_p10,0
+enc2,1390,1170,640,1.0,640,,es_distant,es_distant_s3_p10,0
+enc3,1565,995,640,1.0,640,,es_distant,es_distant_s3_p10,0
+dec0,1298,1262,640,1.0,640,,es_distant,es_distant_s3_p10,0
+dec1,1242,1318,640,1.0,640,,es_distant,es_distant_s3_p10,0
+dec2,1319,1241,640,1.0,640,,es_distant,es_distant_s3_p10,0
+dec3,1581,979,640,1.0,640,,es_distant,es_distant_s3_p10,0

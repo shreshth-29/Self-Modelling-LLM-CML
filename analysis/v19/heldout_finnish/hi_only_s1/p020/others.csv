@@ -1,0 +1,4 @@
+family,start,task,mode,cond,seed,lang,intact,before,after
+hi_only,hi_only_s1_p20,finnish,none,none,0,hi,1.128803713791277,1.128803713791277,9.623472201928697
+hi_only,hi_only_s1_p20,finnish,shuffle,self@1.0,0,hi,1.128803713791277,6.771533688267096,9.364143318965517
+hi_only,hi_only_s1_p20,finnish,shuffle,task@1.0,0,hi,1.128803713791277,6.607646866781122,9.723601535103741

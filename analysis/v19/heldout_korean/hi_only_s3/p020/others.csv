@@ -1,0 +1,4 @@
+family,start,task,mode,cond,seed,lang,intact,before,after
+hi_only,hi_only_s3_p20,korean,none,none,0,hi,1.1118071742813047,1.1118071742813047,9.903712878068381
+hi_only,hi_only_s3_p20,korean,shuffle,self@1.0,0,hi,1.1118071742813047,7.379616041423144,9.860173486813267
+hi_only,hi_only_s3_p20,korean,shuffle,task@1.0,0,hi,1.1118071742813047,7.095585891839567,10.10387394524401

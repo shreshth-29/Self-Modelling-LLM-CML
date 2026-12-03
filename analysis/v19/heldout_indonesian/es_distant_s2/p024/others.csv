@@ -1,0 +1,10 @@
+family,start,task,mode,cond,seed,lang,intact,before,after
+es_distant,es_distant_s2_p24,indonesian,none,none,0,es,5.962127933657266,5.962127933657266,7.646670705903836
+es_distant,es_distant_s2_p24,indonesian,none,none,0,zh,5.401685292462796,5.401685292462796,9.289090578638849
+es_distant,es_distant_s2_p24,indonesian,none,none,0,ar,1.416875692468842,1.416875692468842,9.145533666686019
+es_distant,es_distant_s2_p24,indonesian,shuffle,self@1.0,0,es,5.962127933657266,9.359262688696223,7.824240914528286
+es_distant,es_distant_s2_p24,indonesian,shuffle,self@1.0,0,zh,5.401685292462796,7.626068782438453,9.17974320873714
+es_distant,es_distant_s2_p24,indonesian,shuffle,self@1.0,0,ar,1.416875692468842,6.365002140908035,8.978490829172472
+es_distant,es_distant_s2_p24,indonesian,shuffle,task@1.0,0,es,5.962127933657266,8.747015728213922,7.805331181058393
+es_distant,es_distant_s2_p24,indonesian,shuffle,task@1.0,0,zh,5.401685292462796,7.424195210591585,9.028309457818528
+es_distant,es_distant_s2_p24,indonesian,shuffle,task@1.0,0,ar,1.416875692468842,5.73071927857447,9.03137579346648

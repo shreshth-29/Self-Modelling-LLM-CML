@@ -1,0 +1,10 @@
+family,start,task,mode,cond,seed,lang,intact,before,after
+es_romance,es_romance_s1_p12,finnish,none,none,0,es,7.025269050908283,7.025269050908283,8.127138380758808
+es_romance,es_romance_s1_p12,finnish,none,none,0,fr,6.612045004481926,6.612045004481926,7.697902327171447
+es_romance,es_romance_s1_p12,finnish,none,none,0,ro,1.376129755078027,1.376129755078027,6.664895529611863
+es_romance,es_romance_s1_p12,finnish,shuffle,self@1.0,0,es,7.025269050908283,8.501310684493564,8.112179639862806
+es_romance,es_romance_s1_p12,finnish,shuffle,self@1.0,0,fr,6.612045004481926,8.659609157763793,7.798179274751208
+es_romance,es_romance_s1_p12,finnish,shuffle,self@1.0,0,ro,1.376129755078027,6.346306557101596,7.083223387385957
+es_romance,es_romance_s1_p12,finnish,shuffle,task@1.0,0,es,7.025269050908283,7.8446392276422765,8.137167995215108
+es_romance,es_romance_s1_p12,finnish,shuffle,task@1.0,0,fr,6.612045004481926,7.710929067805137,7.789098229639251
+es_romance,es_romance_s1_p12,finnish,shuffle,task@1.0,0,ro,1.376129755078027,4.125351269800681,7.035195072462064

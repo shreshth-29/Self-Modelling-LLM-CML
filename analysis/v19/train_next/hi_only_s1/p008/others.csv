@@ -1,0 +1,4 @@
+family,start,task,mode,cond,seed,lang,intact,before,after
+hi_only,hi_only_s1_p8,next,none,none,0,hi,1.1210318515761981,1.1210318515761981,1.2004355577193526
+hi_only,hi_only_s1_p8,next,shuffle,self@1.0,0,hi,1.1210318515761981,7.075761958467271,1.3077028864242402
+hi_only,hi_only_s1_p8,next,shuffle,task@1.0,0,hi,1.1210318515761981,5.175372589129164,1.290688853261068

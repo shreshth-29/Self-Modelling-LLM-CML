@@ -1,0 +1,17 @@
+layer,n_self,n_task,n_max,dose,n,note,family,start,seed
+enc0,1240,1320,640,1.0,640,,hi_only,hi_only_s2_p18,0
+enc1,1200,1360,640,1.0,640,,hi_only,hi_only_s2_p18,0
+enc2,1068,1492,640,1.0,640,,hi_only,hi_only_s2_p18,0
+enc3,1338,1222,640,1.0,640,,hi_only,hi_only_s2_p18,0
+dec0,1418,1142,640,1.0,640,,hi_only,hi_only_s2_p18,0
+dec1,1009,1551,640,1.0,640,,hi_only,hi_only_s2_p18,0
+dec2,1065,1495,640,1.0,640,,hi_only,hi_only_s2_p18,0
+dec3,1387,1173,640,1.0,640,,hi_only,hi_only_s2_p18,0
+enc0,1240,1320,640,1.0,640,,hi_only,hi_only_s2_p18,0
+enc1,1200,1360,640,1.0,640,,hi_only,hi_only_s2_p18,0
+enc2,1068,1492,640,1.0,640,,hi_only,hi_only_s2_p18,0
+enc3,1338,1222,640,1.0,640,,hi_only,hi_only_s2_p18,0
+dec0,1418,1142,640,1.0,640,,hi_only,hi_only_s2_p18,0
+dec1,1009,1551,640,1.0,640,,hi_only,hi_only_s2_p18,0
+dec2,1065,1495,640,1.0,640,,hi_only,hi_only_s2_p18,0
+dec3,1387,1173,640,1.0,640,,hi_only,hi_only_s2_p18,0

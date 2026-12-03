@@ -1,0 +1,10 @@
+family,start,task,mode,cond,seed,lang,intact,before,after
+es_europe,es_europe_s2_p28,indonesian,none,none,0,es,1.1787476474999736,1.1787476474999736,6.029581540322239
+es_europe,es_europe_s2_p28,indonesian,none,none,0,de,7.091739632355755,7.091739632355755,7.6089619711556855
+es_europe,es_europe_s2_p28,indonesian,none,none,0,ru,3.6826691466919113,3.6826691466919113,8.56437233296171
+es_europe,es_europe_s2_p28,indonesian,shuffle,self@1.0,0,es,1.1787476474999736,6.722607289549458,6.781578580861492
+es_europe,es_europe_s2_p28,indonesian,shuffle,self@1.0,0,de,7.091739632355755,8.711965700446703,7.650898036950949
+es_europe,es_europe_s2_p28,indonesian,shuffle,self@1.0,0,ru,3.6826691466919113,6.973194162790251,8.55876794844687
+es_europe,es_europe_s2_p28,indonesian,shuffle,task@1.0,0,es,1.1787476474999736,6.902709712827109,6.589400955655065
+es_europe,es_europe_s2_p28,indonesian,shuffle,task@1.0,0,de,7.091739632355755,8.886210590756045,7.6203226930765995
+es_europe,es_europe_s2_p28,indonesian,shuffle,task@1.0,0,ru,3.6826691466919113,7.045567610622021,8.463667009457174

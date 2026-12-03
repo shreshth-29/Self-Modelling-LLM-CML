@@ -1,0 +1,497 @@
+family,run,phase,lang,self_def,layer,n_alive,n_self,n_task,second
+hi_only,v19_hi_only_s3,0,init,all the model's languages,enc0,2560,2547,13,1
+hi_only,v19_hi_only_s3,0,init,all the model's languages,enc1,2560,2521,39,1
+hi_only,v19_hi_only_s3,0,init,all the model's languages,enc2,2560,2505,55,1
+hi_only,v19_hi_only_s3,0,init,all the model's languages,enc3,2560,2495,65,2
+hi_only,v19_hi_only_s3,0,init,all the model's languages,dec0,2560,2216,344,3
+hi_only,v19_hi_only_s3,0,init,all the model's languages,dec1,2560,2405,155,1
+hi_only,v19_hi_only_s3,0,init,all the model's languages,dec2,2560,2452,108,1
+hi_only,v19_hi_only_s3,0,init,all the model's languages,dec3,2560,2450,110,1
+hi_only,v19_hi_only_s3,0,init,Hindi only,enc0,2560,2547,13,1
+hi_only,v19_hi_only_s3,0,init,Hindi only,enc1,2560,2521,39,1
+hi_only,v19_hi_only_s3,0,init,Hindi only,enc2,2560,2505,55,1
+hi_only,v19_hi_only_s3,0,init,Hindi only,enc3,2560,2495,65,2
+hi_only,v19_hi_only_s3,0,init,Hindi only,dec0,2560,2216,344,3
+hi_only,v19_hi_only_s3,0,init,Hindi only,dec1,2560,2405,155,1
+hi_only,v19_hi_only_s3,0,init,Hindi only,dec2,2560,2452,108,1
+hi_only,v19_hi_only_s3,0,init,Hindi only,dec3,2560,2450,110,1
+hi_only,v19_hi_only_s3,1,hi,all the model's languages,enc0,2560,1718,842,8
+hi_only,v19_hi_only_s3,1,hi,all the model's languages,enc1,2560,1644,916,7
+hi_only,v19_hi_only_s3,1,hi,all the model's languages,enc2,2560,1572,988,7
+hi_only,v19_hi_only_s3,1,hi,all the model's languages,enc3,2560,1860,700,10
+hi_only,v19_hi_only_s3,1,hi,all the model's languages,dec0,2560,1472,1088,7
+hi_only,v19_hi_only_s3,1,hi,all the model's languages,dec1,2560,1161,1399,7
+hi_only,v19_hi_only_s3,1,hi,all the model's languages,dec2,2560,1363,1197,3
+hi_only,v19_hi_only_s3,1,hi,all the model's languages,dec3,2560,1545,1015,6
+hi_only,v19_hi_only_s3,1,hi,Hindi only,enc0,2560,1718,842,8
+hi_only,v19_hi_only_s3,1,hi,Hindi only,enc1,2560,1644,916,7
+hi_only,v19_hi_only_s3,1,hi,Hindi only,enc2,2560,1572,988,7
+hi_only,v19_hi_only_s3,1,hi,Hindi only,enc3,2560,1860,700,10
+hi_only,v19_hi_only_s3,1,hi,Hindi only,dec0,2560,1472,1088,7
+hi_only,v19_hi_only_s3,1,hi,Hindi only,dec1,2560,1161,1399,7
+hi_only,v19_hi_only_s3,1,hi,Hindi only,dec2,2560,1363,1197,3
+hi_only,v19_hi_only_s3,1,hi,Hindi only,dec3,2560,1545,1015,6
+hi_only,v19_hi_only_s3,2,hi,all the model's languages,enc0,2560,1671,889,13
+hi_only,v19_hi_only_s3,2,hi,all the model's languages,enc1,2560,1575,985,9
+hi_only,v19_hi_only_s3,2,hi,all the model's languages,enc2,2560,1519,1041,9
+hi_only,v19_hi_only_s3,2,hi,all the model's languages,enc3,2560,1771,789,5
+hi_only,v19_hi_only_s3,2,hi,all the model's languages,dec0,2560,1449,1111,5
+hi_only,v19_hi_only_s3,2,hi,all the model's languages,dec1,2560,1176,1384,5
+hi_only,v19_hi_only_s3,2,hi,all the model's languages,dec2,2560,1358,1202,3
+hi_only,v19_hi_only_s3,2,hi,all the model's languages,dec3,2560,1478,1082,6
+hi_only,v19_hi_only_s3,2,hi,Hindi only,enc0,2560,1671,889,13
+hi_only,v19_hi_only_s3,2,hi,Hindi only,enc1,2560,1575,985,9
+hi_only,v19_hi_only_s3,2,hi,Hindi only,enc2,2560,1519,1041,9
+hi_only,v19_hi_only_s3,2,hi,Hindi only,enc3,2560,1771,789,5
+hi_only,v19_hi_only_s3,2,hi,Hindi only,dec0,2560,1449,1111,5
+hi_only,v19_hi_only_s3,2,hi,Hindi only,dec1,2560,1176,1384,5
+hi_only,v19_hi_only_s3,2,hi,Hindi only,dec2,2560,1358,1202,3
+hi_only,v19_hi_only_s3,2,hi,Hindi only,dec3,2560,1478,1082,6
+hi_only,v19_hi_only_s3,3,hi,all the model's languages,enc0,2560,1596,964,5
+hi_only,v19_hi_only_s3,3,hi,all the model's languages,enc1,2560,1515,1045,6
+hi_only,v19_hi_only_s3,3,hi,all the model's languages,enc2,2560,1464,1096,9
+hi_only,v19_hi_only_s3,3,hi,all the model's languages,enc3,2560,1720,840,8
+hi_only,v19_hi_only_s3,3,hi,all the model's languages,dec0,2560,1473,1087,7
+hi_only,v19_hi_only_s3,3,hi,all the model's languages,dec1,2560,1104,1456,4
+hi_only,v19_hi_only_s3,3,hi,all the model's languages,dec2,2560,1308,1252,7
+hi_only,v19_hi_only_s3,3,hi,all the model's languages,dec3,2560,1481,1079,7
+hi_only,v19_hi_only_s3,3,hi,Hindi only,enc0,2560,1596,964,5
+hi_only,v19_hi_only_s3,3,hi,Hindi only,enc1,2560,1515,1045,6
+hi_only,v19_hi_only_s3,3,hi,Hindi only,enc2,2560,1464,1096,9
+hi_only,v19_hi_only_s3,3,hi,Hindi only,enc3,2560,1720,840,8
+hi_only,v19_hi_only_s3,3,hi,Hindi only,dec0,2560,1473,1087,7
+hi_only,v19_hi_only_s3,3,hi,Hindi only,dec1,2560,1104,1456,4
+hi_only,v19_hi_only_s3,3,hi,Hindi only,dec2,2560,1308,1252,7
+hi_only,v19_hi_only_s3,3,hi,Hindi only,dec3,2560,1481,1079,7
+hi_only,v19_hi_only_s3,4,hi,all the model's languages,enc0,2560,1556,1004,12
+hi_only,v19_hi_only_s3,4,hi,all the model's languages,enc1,2560,1440,1120,11
+hi_only,v19_hi_only_s3,4,hi,all the model's languages,enc2,2560,1439,1121,12
+hi_only,v19_hi_only_s3,4,hi,all the model's languages,enc3,2560,1689,871,4
+hi_only,v19_hi_only_s3,4,hi,all the model's languages,dec0,2560,1473,1087,4
+hi_only,v19_hi_only_s3,4,hi,all the model's languages,dec1,2560,1112,1448,4
+hi_only,v19_hi_only_s3,4,hi,all the model's languages,dec2,2560,1253,1307,4
+hi_only,v19_hi_only_s3,4,hi,all the model's languages,dec3,2560,1458,1102,5
+hi_only,v19_hi_only_s3,4,hi,Hindi only,enc0,2560,1556,1004,12
+hi_only,v19_hi_only_s3,4,hi,Hindi only,enc1,2560,1440,1120,11
+hi_only,v19_hi_only_s3,4,hi,Hindi only,enc2,2560,1439,1121,12
+hi_only,v19_hi_only_s3,4,hi,Hindi only,enc3,2560,1689,871,4
+hi_only,v19_hi_only_s3,4,hi,Hindi only,dec0,2560,1473,1087,4
+hi_only,v19_hi_only_s3,4,hi,Hindi only,dec1,2560,1112,1448,4
+hi_only,v19_hi_only_s3,4,hi,Hindi only,dec2,2560,1253,1307,4
+hi_only,v19_hi_only_s3,4,hi,Hindi only,dec3,2560,1458,1102,5
+hi_only,v19_hi_only_s3,5,hi,all the model's languages,enc0,2560,1564,996,7
+hi_only,v19_hi_only_s3,5,hi,all the model's languages,enc1,2560,1443,1117,5
+hi_only,v19_hi_only_s3,5,hi,all the model's languages,enc2,2560,1410,1150,15
+hi_only,v19_hi_only_s3,5,hi,all the model's languages,enc3,2560,1657,903,11
+hi_only,v19_hi_only_s3,5,hi,all the model's languages,dec0,2560,1421,1139,9
+hi_only,v19_hi_only_s3,5,hi,all the model's languages,dec1,2560,1104,1456,8
+hi_only,v19_hi_only_s3,5,hi,all the model's languages,dec2,2560,1229,1331,5
+hi_only,v19_hi_only_s3,5,hi,all the model's languages,dec3,2560,1433,1127,6
+hi_only,v19_hi_only_s3,5,hi,Hindi only,enc0,2560,1564,996,7
+hi_only,v19_hi_only_s3,5,hi,Hindi only,enc1,2560,1443,1117,5
+hi_only,v19_hi_only_s3,5,hi,Hindi only,enc2,2560,1410,1150,15
+hi_only,v19_hi_only_s3,5,hi,Hindi only,enc3,2560,1657,903,11
+hi_only,v19_hi_only_s3,5,hi,Hindi only,dec0,2560,1421,1139,9
+hi_only,v19_hi_only_s3,5,hi,Hindi only,dec1,2560,1104,1456,8
+hi_only,v19_hi_only_s3,5,hi,Hindi only,dec2,2560,1229,1331,5
+hi_only,v19_hi_only_s3,5,hi,Hindi only,dec3,2560,1433,1127,6
+hi_only,v19_hi_only_s3,6,hi,all the model's languages,enc0,2560,1502,1058,3
+hi_only,v19_hi_only_s3,6,hi,all the model's languages,enc1,2560,1371,1189,8
+hi_only,v19_hi_only_s3,6,hi,all the model's languages,enc2,2560,1395,1165,13
+hi_only,v19_hi_only_s3,6,hi,all the model's languages,enc3,2560,1626,934,6
+hi_only,v19_hi_only_s3,6,hi,all the model's languages,dec0,2560,1429,1131,5
+hi_only,v19_hi_only_s3,6,hi,all the model's languages,dec1,2560,1072,1488,5
+hi_only,v19_hi_only_s3,6,hi,all the model's languages,dec2,2560,1229,1331,4
+hi_only,v19_hi_only_s3,6,hi,all the model's languages,dec3,2560,1384,1176,5
+hi_only,v19_hi_only_s3,6,hi,Hindi only,enc0,2560,1502,1058,3
+hi_only,v19_hi_only_s3,6,hi,Hindi only,enc1,2560,1371,1189,8
+hi_only,v19_hi_only_s3,6,hi,Hindi only,enc2,2560,1395,1165,13
+hi_only,v19_hi_only_s3,6,hi,Hindi only,enc3,2560,1626,934,6
+hi_only,v19_hi_only_s3,6,hi,Hindi only,dec0,2560,1429,1131,5
+hi_only,v19_hi_only_s3,6,hi,Hindi only,dec1,2560,1072,1488,5
+hi_only,v19_hi_only_s3,6,hi,Hindi only,dec2,2560,1229,1331,4
+hi_only,v19_hi_only_s3,6,hi,Hindi only,dec3,2560,1384,1176,5
+hi_only,v19_hi_only_s3,7,hi,all the model's languages,enc0,2560,1457,1103,4
+hi_only,v19_hi_only_s3,7,hi,all the model's languages,enc1,2560,1341,1219,9
+hi_only,v19_hi_only_s3,7,hi,all the model's languages,enc2,2560,1325,1235,13
+hi_only,v19_hi_only_s3,7,hi,all the model's languages,enc3,2560,1568,992,8
+hi_only,v19_hi_only_s3,7,hi,all the model's languages,dec0,2560,1451,1109,3
+hi_only,v19_hi_only_s3,7,hi,all the model's languages,dec1,2560,1128,1432,6
+hi_only,v19_hi_only_s3,7,hi,all the model's languages,dec2,2560,1212,1348,5
+hi_only,v19_hi_only_s3,7,hi,all the model's languages,dec3,2560,1376,1184,6
+hi_only,v19_hi_only_s3,7,hi,Hindi only,enc0,2560,1457,1103,4
+hi_only,v19_hi_only_s3,7,hi,Hindi only,enc1,2560,1341,1219,9
+hi_only,v19_hi_only_s3,7,hi,Hindi only,enc2,2560,1325,1235,13
+hi_only,v19_hi_only_s3,7,hi,Hindi only,enc3,2560,1568,992,8
+hi_only,v19_hi_only_s3,7,hi,Hindi only,dec0,2560,1451,1109,3
+hi_only,v19_hi_only_s3,7,hi,Hindi only,dec1,2560,1128,1432,6
+hi_only,v19_hi_only_s3,7,hi,Hindi only,dec2,2560,1212,1348,5
+hi_only,v19_hi_only_s3,7,hi,Hindi only,dec3,2560,1376,1184,6
+hi_only,v19_hi_only_s3,8,hi,all the model's languages,enc0,2560,1439,1121,10
+hi_only,v19_hi_only_s3,8,hi,all the model's languages,enc1,2559,1325,1234,17
+hi_only,v19_hi_only_s3,8,hi,all the model's languages,enc2,2560,1311,1249,13
+hi_only,v19_hi_only_s3,8,hi,all the model's languages,enc3,2560,1558,1002,8
+hi_only,v19_hi_only_s3,8,hi,all the model's languages,dec0,2560,1432,1128,8
+hi_only,v19_hi_only_s3,8,hi,all the model's languages,dec1,2560,1110,1450,3
+hi_only,v19_hi_only_s3,8,hi,all the model's languages,dec2,2560,1199,1361,5
+hi_only,v19_hi_only_s3,8,hi,all the model's languages,dec3,2560,1415,1145,6
+hi_only,v19_hi_only_s3,8,hi,Hindi only,enc0,2560,1439,1121,10
+hi_only,v19_hi_only_s3,8,hi,Hindi only,enc1,2559,1325,1234,17
+hi_only,v19_hi_only_s3,8,hi,Hindi only,enc2,2560,1311,1249,13
+hi_only,v19_hi_only_s3,8,hi,Hindi only,enc3,2560,1558,1002,8
+hi_only,v19_hi_only_s3,8,hi,Hindi only,dec0,2560,1432,1128,8
+hi_only,v19_hi_only_s3,8,hi,Hindi only,dec1,2560,1110,1450,3
+hi_only,v19_hi_only_s3,8,hi,Hindi only,dec2,2560,1199,1361,5
+hi_only,v19_hi_only_s3,8,hi,Hindi only,dec3,2560,1415,1145,6
+hi_only,v19_hi_only_s3,9,hi,all the model's languages,enc0,2560,1418,1142,6
+hi_only,v19_hi_only_s3,9,hi,all the model's languages,enc1,2559,1284,1275,8
+hi_only,v19_hi_only_s3,9,hi,all the model's languages,enc2,2560,1277,1283,6
+hi_only,v19_hi_only_s3,9,hi,all the model's languages,enc3,2560,1482,1078,9
+hi_only,v19_hi_only_s3,9,hi,all the model's languages,dec0,2560,1442,1118,4
+hi_only,v19_hi_only_s3,9,hi,all the model's languages,dec1,2560,1042,1518,11
+hi_only,v19_hi_only_s3,9,hi,all the model's languages,dec2,2560,1181,1379,4
+hi_only,v19_hi_only_s3,9,hi,all the model's languages,dec3,2560,1374,1186,6
+hi_only,v19_hi_only_s3,9,hi,Hindi only,enc0,2560,1418,1142,6
+hi_only,v19_hi_only_s3,9,hi,Hindi only,enc1,2559,1284,1275,8
+hi_only,v19_hi_only_s3,9,hi,Hindi only,enc2,2560,1277,1283,6
+hi_only,v19_hi_only_s3,9,hi,Hindi only,enc3,2560,1482,1078,9
+hi_only,v19_hi_only_s3,9,hi,Hindi only,dec0,2560,1442,1118,4
+hi_only,v19_hi_only_s3,9,hi,Hindi only,dec1,2560,1042,1518,11
+hi_only,v19_hi_only_s3,9,hi,Hindi only,dec2,2560,1181,1379,4
+hi_only,v19_hi_only_s3,9,hi,Hindi only,dec3,2560,1374,1186,6
+hi_only,v19_hi_only_s3,10,hi,all the model's languages,enc0,2560,1405,1155,5
+hi_only,v19_hi_only_s3,10,hi,all the model's languages,enc1,2560,1249,1311,9
+hi_only,v19_hi_only_s3,10,hi,all the model's languages,enc2,2560,1265,1295,19
+hi_only,v19_hi_only_s3,10,hi,all the model's languages,enc3,2560,1448,1112,9
+hi_only,v19_hi_only_s3,10,hi,all the model's languages,dec0,2560,1466,1094,3
+hi_only,v19_hi_only_s3,10,hi,all the model's languages,dec1,2560,1069,1491,5
+hi_only,v19_hi_only_s3,10,hi,all the model's languages,dec2,2560,1152,1408,7
+hi_only,v19_hi_only_s3,10,hi,all the model's languages,dec3,2560,1385,1175,7
+hi_only,v19_hi_only_s3,10,hi,Hindi only,enc0,2560,1405,1155,5
+hi_only,v19_hi_only_s3,10,hi,Hindi only,enc1,2560,1249,1311,9
+hi_only,v19_hi_only_s3,10,hi,Hindi only,enc2,2560,1265,1295,19
+hi_only,v19_hi_only_s3,10,hi,Hindi only,enc3,2560,1448,1112,9
+hi_only,v19_hi_only_s3,10,hi,Hindi only,dec0,2560,1466,1094,3
+hi_only,v19_hi_only_s3,10,hi,Hindi only,dec1,2560,1069,1491,5
+hi_only,v19_hi_only_s3,10,hi,Hindi only,dec2,2560,1152,1408,7
+hi_only,v19_hi_only_s3,10,hi,Hindi only,dec3,2560,1385,1175,7
+hi_only,v19_hi_only_s3,11,hi,all the model's languages,enc0,2560,1394,1166,14
+hi_only,v19_hi_only_s3,11,hi,all the model's languages,enc1,2560,1239,1321,12
+hi_only,v19_hi_only_s3,11,hi,all the model's languages,enc2,2560,1245,1315,18
+hi_only,v19_hi_only_s3,11,hi,all the model's languages,enc3,2560,1441,1119,8
+hi_only,v19_hi_only_s3,11,hi,all the model's languages,dec0,2560,1436,1124,6
+hi_only,v19_hi_only_s3,11,hi,all the model's languages,dec1,2560,1022,1538,12
+hi_only,v19_hi_only_s3,11,hi,all the model's languages,dec2,2560,1171,1389,5
+hi_only,v19_hi_only_s3,11,hi,all the model's languages,dec3,2560,1366,1194,5
+hi_only,v19_hi_only_s3,11,hi,Hindi only,enc0,2560,1394,1166,14
+hi_only,v19_hi_only_s3,11,hi,Hindi only,enc1,2560,1239,1321,12
+hi_only,v19_hi_only_s3,11,hi,Hindi only,enc2,2560,1245,1315,18
+hi_only,v19_hi_only_s3,11,hi,Hindi only,enc3,2560,1441,1119,8
+hi_only,v19_hi_only_s3,11,hi,Hindi only,dec0,2560,1436,1124,6
+hi_only,v19_hi_only_s3,11,hi,Hindi only,dec1,2560,1022,1538,12
+hi_only,v19_hi_only_s3,11,hi,Hindi only,dec2,2560,1171,1389,5
+hi_only,v19_hi_only_s3,11,hi,Hindi only,dec3,2560,1366,1194,5
+hi_only,v19_hi_only_s3,12,hi,all the model's languages,enc0,2560,1352,1208,10
+hi_only,v19_hi_only_s3,12,hi,all the model's languages,enc1,2560,1219,1341,10
+hi_only,v19_hi_only_s3,12,hi,all the model's languages,enc2,2560,1217,1343,13
+hi_only,v19_hi_only_s3,12,hi,all the model's languages,enc3,2560,1445,1115,8
+hi_only,v19_hi_only_s3,12,hi,all the model's languages,dec0,2560,1439,1121,4
+hi_only,v19_hi_only_s3,12,hi,all the model's languages,dec1,2560,1047,1513,13
+hi_only,v19_hi_only_s3,12,hi,all the model's languages,dec2,2560,1131,1429,4
+hi_only,v19_hi_only_s3,12,hi,all the model's languages,dec3,2560,1349,1211,6
+hi_only,v19_hi_only_s3,12,hi,Hindi only,enc0,2560,1352,1208,10
+hi_only,v19_hi_only_s3,12,hi,Hindi only,enc1,2560,1219,1341,10
+hi_only,v19_hi_only_s3,12,hi,Hindi only,enc2,2560,1217,1343,13
+hi_only,v19_hi_only_s3,12,hi,Hindi only,enc3,2560,1445,1115,8
+hi_only,v19_hi_only_s3,12,hi,Hindi only,dec0,2560,1439,1121,4
+hi_only,v19_hi_only_s3,12,hi,Hindi only,dec1,2560,1047,1513,13
+hi_only,v19_hi_only_s3,12,hi,Hindi only,dec2,2560,1131,1429,4
+hi_only,v19_hi_only_s3,12,hi,Hindi only,dec3,2560,1349,1211,6
+hi_only,v19_hi_only_s3,13,hi,all the model's languages,enc0,2560,1348,1212,17
+hi_only,v19_hi_only_s3,13,hi,all the model's languages,enc1,2557,1211,1346,12
+hi_only,v19_hi_only_s3,13,hi,all the model's languages,enc2,2560,1221,1339,9
+hi_only,v19_hi_only_s3,13,hi,all the model's languages,enc3,2560,1381,1179,5
+hi_only,v19_hi_only_s3,13,hi,all the model's languages,dec0,2560,1429,1131,3
+hi_only,v19_hi_only_s3,13,hi,all the model's languages,dec1,2560,1039,1521,13
+hi_only,v19_hi_only_s3,13,hi,all the model's languages,dec2,2560,1129,1431,5
+hi_only,v19_hi_only_s3,13,hi,all the model's languages,dec3,2560,1357,1203,5
+hi_only,v19_hi_only_s3,13,hi,Hindi only,enc0,2560,1348,1212,17
+hi_only,v19_hi_only_s3,13,hi,Hindi only,enc1,2557,1211,1346,12
+hi_only,v19_hi_only_s3,13,hi,Hindi only,enc2,2560,1221,1339,9
+hi_only,v19_hi_only_s3,13,hi,Hindi only,enc3,2560,1381,1179,5
+hi_only,v19_hi_only_s3,13,hi,Hindi only,dec0,2560,1429,1131,3
+hi_only,v19_hi_only_s3,13,hi,Hindi only,dec1,2560,1039,1521,13
+hi_only,v19_hi_only_s3,13,hi,Hindi only,dec2,2560,1129,1431,5
+hi_only,v19_hi_only_s3,13,hi,Hindi only,dec3,2560,1357,1203,5
+hi_only,v19_hi_only_s3,14,hi,all the model's languages,enc0,2560,1323,1237,6
+hi_only,v19_hi_only_s3,14,hi,all the model's languages,enc1,2558,1179,1379,14
+hi_only,v19_hi_only_s3,14,hi,all the model's languages,enc2,2560,1198,1362,12
+hi_only,v19_hi_only_s3,14,hi,all the model's languages,enc3,2560,1375,1185,11
+hi_only,v19_hi_only_s3,14,hi,all the model's languages,dec0,2560,1419,1141,9
+hi_only,v19_hi_only_s3,14,hi,all the model's languages,dec1,2560,1036,1524,8
+hi_only,v19_hi_only_s3,14,hi,all the model's languages,dec2,2560,1136,1424,4
+hi_only,v19_hi_only_s3,14,hi,all the model's languages,dec3,2560,1340,1220,6
+hi_only,v19_hi_only_s3,14,hi,Hindi only,enc0,2560,1323,1237,6
+hi_only,v19_hi_only_s3,14,hi,Hindi only,enc1,2558,1179,1379,14
+hi_only,v19_hi_only_s3,14,hi,Hindi only,enc2,2560,1198,1362,12
+hi_only,v19_hi_only_s3,14,hi,Hindi only,enc3,2560,1375,1185,11
+hi_only,v19_hi_only_s3,14,hi,Hindi only,dec0,2560,1419,1141,9
+hi_only,v19_hi_only_s3,14,hi,Hindi only,dec1,2560,1036,1524,8
+hi_only,v19_hi_only_s3,14,hi,Hindi only,dec2,2560,1136,1424,4
+hi_only,v19_hi_only_s3,14,hi,Hindi only,dec3,2560,1340,1220,6
+hi_only,v19_hi_only_s3,15,hi,all the model's languages,enc0,2560,1336,1224,7
+hi_only,v19_hi_only_s3,15,hi,all the model's languages,enc1,2560,1184,1376,13
+hi_only,v19_hi_only_s3,15,hi,all the model's languages,enc2,2560,1181,1379,7
+hi_only,v19_hi_only_s3,15,hi,all the model's languages,enc3,2560,1405,1155,6
+hi_only,v19_hi_only_s3,15,hi,all the model's languages,dec0,2560,1460,1100,4
+hi_only,v19_hi_only_s3,15,hi,all the model's languages,dec1,2560,1019,1541,14
+hi_only,v19_hi_only_s3,15,hi,all the model's languages,dec2,2560,1128,1432,4
+hi_only,v19_hi_only_s3,15,hi,all the model's languages,dec3,2560,1348,1212,5
+hi_only,v19_hi_only_s3,15,hi,Hindi only,enc0,2560,1336,1224,7
+hi_only,v19_hi_only_s3,15,hi,Hindi only,enc1,2560,1184,1376,13
+hi_only,v19_hi_only_s3,15,hi,Hindi only,enc2,2560,1181,1379,7
+hi_only,v19_hi_only_s3,15,hi,Hindi only,enc3,2560,1405,1155,6
+hi_only,v19_hi_only_s3,15,hi,Hindi only,dec0,2560,1460,1100,4
+hi_only,v19_hi_only_s3,15,hi,Hindi only,dec1,2560,1019,1541,14
+hi_only,v19_hi_only_s3,15,hi,Hindi only,dec2,2560,1128,1432,4
+hi_only,v19_hi_only_s3,15,hi,Hindi only,dec3,2560,1348,1212,5
+hi_only,v19_hi_only_s3,16,hi,all the model's languages,enc0,2560,1314,1246,6
+hi_only,v19_hi_only_s3,16,hi,all the model's languages,enc1,2560,1190,1370,14
+hi_only,v19_hi_only_s3,16,hi,all the model's languages,enc2,2560,1178,1382,7
+hi_only,v19_hi_only_s3,16,hi,all the model's languages,enc3,2560,1361,1199,9
+hi_only,v19_hi_only_s3,16,hi,all the model's languages,dec0,2560,1416,1144,7
+hi_only,v19_hi_only_s3,16,hi,all the model's languages,dec1,2560,990,1570,9
+hi_only,v19_hi_only_s3,16,hi,all the model's languages,dec2,2560,1105,1455,6
+hi_only,v19_hi_only_s3,16,hi,all the model's languages,dec3,2560,1344,1216,5
+hi_only,v19_hi_only_s3,16,hi,Hindi only,enc0,2560,1314,1246,6
+hi_only,v19_hi_only_s3,16,hi,Hindi only,enc1,2560,1190,1370,14
+hi_only,v19_hi_only_s3,16,hi,Hindi only,enc2,2560,1178,1382,7
+hi_only,v19_hi_only_s3,16,hi,Hindi only,enc3,2560,1361,1199,9
+hi_only,v19_hi_only_s3,16,hi,Hindi only,dec0,2560,1416,1144,7
+hi_only,v19_hi_only_s3,16,hi,Hindi only,dec1,2560,990,1570,9
+hi_only,v19_hi_only_s3,16,hi,Hindi only,dec2,2560,1105,1455,6
+hi_only,v19_hi_only_s3,16,hi,Hindi only,dec3,2560,1344,1216,5
+hi_only,v19_hi_only_s3,17,hi,all the model's languages,enc0,2560,1310,1250,7
+hi_only,v19_hi_only_s3,17,hi,all the model's languages,enc1,2560,1209,1351,6
+hi_only,v19_hi_only_s3,17,hi,all the model's languages,enc2,2560,1169,1391,6
+hi_only,v19_hi_only_s3,17,hi,all the model's languages,enc3,2560,1364,1196,8
+hi_only,v19_hi_only_s3,17,hi,all the model's languages,dec0,2560,1428,1132,4
+hi_only,v19_hi_only_s3,17,hi,all the model's languages,dec1,2560,987,1573,16
+hi_only,v19_hi_only_s3,17,hi,all the model's languages,dec2,2560,1104,1456,7
+hi_only,v19_hi_only_s3,17,hi,all the model's languages,dec3,2560,1317,1243,5
+hi_only,v19_hi_only_s3,17,hi,Hindi only,enc0,2560,1310,1250,7
+hi_only,v19_hi_only_s3,17,hi,Hindi only,enc1,2560,1209,1351,6
+hi_only,v19_hi_only_s3,17,hi,Hindi only,enc2,2560,1169,1391,6
+hi_only,v19_hi_only_s3,17,hi,Hindi only,enc3,2560,1364,1196,8
+hi_only,v19_hi_only_s3,17,hi,Hindi only,dec0,2560,1428,1132,4
+hi_only,v19_hi_only_s3,17,hi,Hindi only,dec1,2560,987,1573,16
+hi_only,v19_hi_only_s3,17,hi,Hindi only,dec2,2560,1104,1456,7
+hi_only,v19_hi_only_s3,17,hi,Hindi only,dec3,2560,1317,1243,5
+hi_only,v19_hi_only_s3,18,hi,all the model's languages,enc0,2560,1269,1291,7
+hi_only,v19_hi_only_s3,18,hi,all the model's languages,enc1,2560,1197,1363,9
+hi_only,v19_hi_only_s3,18,hi,all the model's languages,enc2,2560,1130,1430,7
+hi_only,v19_hi_only_s3,18,hi,all the model's languages,enc3,2560,1330,1230,7
+hi_only,v19_hi_only_s3,18,hi,all the model's languages,dec0,2560,1416,1144,6
+hi_only,v19_hi_only_s3,18,hi,all the model's languages,dec1,2560,977,1583,13
+hi_only,v19_hi_only_s3,18,hi,all the model's languages,dec2,2560,1086,1474,5
+hi_only,v19_hi_only_s3,18,hi,all the model's languages,dec3,2560,1312,1248,5
+hi_only,v19_hi_only_s3,18,hi,Hindi only,enc0,2560,1269,1291,7
+hi_only,v19_hi_only_s3,18,hi,Hindi only,enc1,2560,1197,1363,9
+hi_only,v19_hi_only_s3,18,hi,Hindi only,enc2,2560,1130,1430,7
+hi_only,v19_hi_only_s3,18,hi,Hindi only,enc3,2560,1330,1230,7
+hi_only,v19_hi_only_s3,18,hi,Hindi only,dec0,2560,1416,1144,6
+hi_only,v19_hi_only_s3,18,hi,Hindi only,dec1,2560,977,1583,13
+hi_only,v19_hi_only_s3,18,hi,Hindi only,dec2,2560,1086,1474,5
+hi_only,v19_hi_only_s3,18,hi,Hindi only,dec3,2560,1312,1248,5
+hi_only,v19_hi_only_s3,19,hi,all the model's languages,enc0,2560,1296,1264,7
+hi_only,v19_hi_only_s3,19,hi,all the model's languages,enc1,2560,1151,1409,8
+hi_only,v19_hi_only_s3,19,hi,all the model's languages,enc2,2560,1125,1435,6
+hi_only,v19_hi_only_s3,19,hi,all the model's languages,enc3,2560,1335,1225,5
+hi_only,v19_hi_only_s3,19,hi,all the model's languages,dec0,2560,1416,1144,4
+hi_only,v19_hi_only_s3,19,hi,all the model's languages,dec1,2560,976,1584,13
+hi_only,v19_hi_only_s3,19,hi,all the model's languages,dec2,2560,1081,1479,4
+hi_only,v19_hi_only_s3,19,hi,all the model's languages,dec3,2560,1334,1226,5
+hi_only,v19_hi_only_s3,19,hi,Hindi only,enc0,2560,1296,1264,7
+hi_only,v19_hi_only_s3,19,hi,Hindi only,enc1,2560,1151,1409,8
+hi_only,v19_hi_only_s3,19,hi,Hindi only,enc2,2560,1125,1435,6
+hi_only,v19_hi_only_s3,19,hi,Hindi only,enc3,2560,1335,1225,5
+hi_only,v19_hi_only_s3,19,hi,Hindi only,dec0,2560,1416,1144,4
+hi_only,v19_hi_only_s3,19,hi,Hindi only,dec1,2560,976,1584,13
+hi_only,v19_hi_only_s3,19,hi,Hindi only,dec2,2560,1081,1479,4
+hi_only,v19_hi_only_s3,19,hi,Hindi only,dec3,2560,1334,1226,5
+hi_only,v19_hi_only_s3,20,hi,all the model's languages,enc0,2560,1258,1302,13
+hi_only,v19_hi_only_s3,20,hi,all the model's languages,enc1,2559,1124,1435,14
+hi_only,v19_hi_only_s3,20,hi,all the model's languages,enc2,2560,1061,1499,13
+hi_only,v19_hi_only_s3,20,hi,all the model's languages,enc3,2560,1301,1259,18
+hi_only,v19_hi_only_s3,20,hi,all the model's languages,dec0,2560,1433,1127,5
+hi_only,v19_hi_only_s3,20,hi,all the model's languages,dec1,2560,968,1592,14
+hi_only,v19_hi_only_s3,20,hi,all the model's languages,dec2,2560,1060,1500,7
+hi_only,v19_hi_only_s3,20,hi,all the model's languages,dec3,2560,1318,1242,5
+hi_only,v19_hi_only_s3,20,hi,Hindi only,enc0,2560,1258,1302,13
+hi_only,v19_hi_only_s3,20,hi,Hindi only,enc1,2559,1124,1435,14
+hi_only,v19_hi_only_s3,20,hi,Hindi only,enc2,2560,1061,1499,13
+hi_only,v19_hi_only_s3,20,hi,Hindi only,enc3,2560,1301,1259,18
+hi_only,v19_hi_only_s3,20,hi,Hindi only,dec0,2560,1433,1127,5
+hi_only,v19_hi_only_s3,20,hi,Hindi only,dec1,2560,968,1592,14
+hi_only,v19_hi_only_s3,20,hi,Hindi only,dec2,2560,1060,1500,7
+hi_only,v19_hi_only_s3,20,hi,Hindi only,dec3,2560,1318,1242,5
+hi_only,v19_hi_only_s3,21,hi,all the model's languages,enc0,2560,1273,1287,11
+hi_only,v19_hi_only_s3,21,hi,all the model's languages,enc1,2558,1125,1433,16
+hi_only,v19_hi_only_s3,21,hi,all the model's languages,enc2,2560,1068,1492,10
+hi_only,v19_hi_only_s3,21,hi,all the model's languages,enc3,2560,1289,1271,11
+hi_only,v19_hi_only_s3,21,hi,all the model's languages,dec0,2560,1407,1153,10
+hi_only,v19_hi_only_s3,21,hi,all the model's languages,dec1,2560,958,1602,15
+hi_only,v19_hi_only_s3,21,hi,all the model's languages,dec2,2560,1090,1470,3
+hi_only,v19_hi_only_s3,21,hi,all the model's languages,dec3,2560,1303,1257,7
+hi_only,v19_hi_only_s3,21,hi,Hindi only,enc0,2560,1273,1287,11
+hi_only,v19_hi_only_s3,21,hi,Hindi only,enc1,2558,1125,1433,16
+hi_only,v19_hi_only_s3,21,hi,Hindi only,enc2,2560,1068,1492,10
+hi_only,v19_hi_only_s3,21,hi,Hindi only,enc3,2560,1289,1271,11
+hi_only,v19_hi_only_s3,21,hi,Hindi only,dec0,2560,1407,1153,10
+hi_only,v19_hi_only_s3,21,hi,Hindi only,dec1,2560,958,1602,15
+hi_only,v19_hi_only_s3,21,hi,Hindi only,dec2,2560,1090,1470,3
+hi_only,v19_hi_only_s3,21,hi,Hindi only,dec3,2560,1303,1257,7
+hi_only,v19_hi_only_s3,22,hi,all the model's languages,enc0,2560,1239,1321,15
+hi_only,v19_hi_only_s3,22,hi,all the model's languages,enc1,2560,1100,1460,15
+hi_only,v19_hi_only_s3,22,hi,all the model's languages,enc2,2560,1044,1516,10
+hi_only,v19_hi_only_s3,22,hi,all the model's languages,enc3,2560,1266,1294,11
+hi_only,v19_hi_only_s3,22,hi,all the model's languages,dec0,2560,1429,1131,5
+hi_only,v19_hi_only_s3,22,hi,all the model's languages,dec1,2560,997,1563,13
+hi_only,v19_hi_only_s3,22,hi,all the model's languages,dec2,2560,1067,1493,3
+hi_only,v19_hi_only_s3,22,hi,all the model's languages,dec3,2560,1318,1242,5
+hi_only,v19_hi_only_s3,22,hi,Hindi only,enc0,2560,1239,1321,15
+hi_only,v19_hi_only_s3,22,hi,Hindi only,enc1,2560,1100,1460,15
+hi_only,v19_hi_only_s3,22,hi,Hindi only,enc2,2560,1044,1516,10
+hi_only,v19_hi_only_s3,22,hi,Hindi only,enc3,2560,1266,1294,11
+hi_only,v19_hi_only_s3,22,hi,Hindi only,dec0,2560,1429,1131,5
+hi_only,v19_hi_only_s3,22,hi,Hindi only,dec1,2560,997,1563,13
+hi_only,v19_hi_only_s3,22,hi,Hindi only,dec2,2560,1067,1493,3
+hi_only,v19_hi_only_s3,22,hi,Hindi only,dec3,2560,1318,1242,5
+hi_only,v19_hi_only_s3,23,hi,all the model's languages,enc0,2560,1260,1300,12
+hi_only,v19_hi_only_s3,23,hi,all the model's languages,enc1,2558,1094,1464,8
+hi_only,v19_hi_only_s3,23,hi,all the model's languages,enc2,2560,1045,1515,12
+hi_only,v19_hi_only_s3,23,hi,all the model's languages,enc3,2560,1251,1309,17
+hi_only,v19_hi_only_s3,23,hi,all the model's languages,dec0,2560,1423,1137,4
+hi_only,v19_hi_only_s3,23,hi,all the model's languages,dec1,2560,941,1619,13
+hi_only,v19_hi_only_s3,23,hi,all the model's languages,dec2,2560,1034,1526,5
+hi_only,v19_hi_only_s3,23,hi,all the model's languages,dec3,2560,1350,1210,5
+hi_only,v19_hi_only_s3,23,hi,Hindi only,enc0,2560,1260,1300,12
+hi_only,v19_hi_only_s3,23,hi,Hindi only,enc1,2558,1094,1464,8
+hi_only,v19_hi_only_s3,23,hi,Hindi only,enc2,2560,1045,1515,12
+hi_only,v19_hi_only_s3,23,hi,Hindi only,enc3,2560,1251,1309,17
+hi_only,v19_hi_only_s3,23,hi,Hindi only,dec0,2560,1423,1137,4
+hi_only,v19_hi_only_s3,23,hi,Hindi only,dec1,2560,941,1619,13
+hi_only,v19_hi_only_s3,23,hi,Hindi only,dec2,2560,1034,1526,5
+hi_only,v19_hi_only_s3,23,hi,Hindi only,dec3,2560,1350,1210,5
+hi_only,v19_hi_only_s3,24,hi,all the model's languages,enc0,2560,1251,1309,18
+hi_only,v19_hi_only_s3,24,hi,all the model's languages,enc1,2560,1092,1468,13
+hi_only,v19_hi_only_s3,24,hi,all the model's languages,enc2,2560,1014,1546,13
+hi_only,v19_hi_only_s3,24,hi,all the model's languages,enc3,2560,1236,1324,13
+hi_only,v19_hi_only_s3,24,hi,all the model's languages,dec0,2560,1399,1161,6
+hi_only,v19_hi_only_s3,24,hi,all the model's languages,dec1,2560,964,1596,10
+hi_only,v19_hi_only_s3,24,hi,all the model's languages,dec2,2560,1052,1508,6
+hi_only,v19_hi_only_s3,24,hi,all the model's languages,dec3,2560,1308,1252,5
+hi_only,v19_hi_only_s3,24,hi,Hindi only,enc0,2560,1251,1309,18
+hi_only,v19_hi_only_s3,24,hi,Hindi only,enc1,2560,1092,1468,13
+hi_only,v19_hi_only_s3,24,hi,Hindi only,enc2,2560,1014,1546,13
+hi_only,v19_hi_only_s3,24,hi,Hindi only,enc3,2560,1236,1324,13
+hi_only,v19_hi_only_s3,24,hi,Hindi only,dec0,2560,1399,1161,6
+hi_only,v19_hi_only_s3,24,hi,Hindi only,dec1,2560,964,1596,10
+hi_only,v19_hi_only_s3,24,hi,Hindi only,dec2,2560,1052,1508,6
+hi_only,v19_hi_only_s3,24,hi,Hindi only,dec3,2560,1308,1252,5
+hi_only,v19_hi_only_s3,25,hi,all the model's languages,enc0,2560,1255,1305,13
+hi_only,v19_hi_only_s3,25,hi,all the model's languages,enc1,2558,1050,1508,13
+hi_only,v19_hi_only_s3,25,hi,all the model's languages,enc2,2560,1029,1531,6
+hi_only,v19_hi_only_s3,25,hi,all the model's languages,enc3,2560,1261,1299,7
+hi_only,v19_hi_only_s3,25,hi,all the model's languages,dec0,2560,1405,1155,6
+hi_only,v19_hi_only_s3,25,hi,all the model's languages,dec1,2560,971,1589,9
+hi_only,v19_hi_only_s3,25,hi,all the model's languages,dec2,2560,1018,1542,5
+hi_only,v19_hi_only_s3,25,hi,all the model's languages,dec3,2560,1320,1240,5
+hi_only,v19_hi_only_s3,25,hi,Hindi only,enc0,2560,1255,1305,13
+hi_only,v19_hi_only_s3,25,hi,Hindi only,enc1,2558,1050,1508,13
+hi_only,v19_hi_only_s3,25,hi,Hindi only,enc2,2560,1029,1531,6
+hi_only,v19_hi_only_s3,25,hi,Hindi only,enc3,2560,1261,1299,7
+hi_only,v19_hi_only_s3,25,hi,Hindi only,dec0,2560,1405,1155,6
+hi_only,v19_hi_only_s3,25,hi,Hindi only,dec1,2560,971,1589,9
+hi_only,v19_hi_only_s3,25,hi,Hindi only,dec2,2560,1018,1542,5
+hi_only,v19_hi_only_s3,25,hi,Hindi only,dec3,2560,1320,1240,5
+hi_only,v19_hi_only_s3,26,hi,all the model's languages,enc0,2560,1227,1333,16
+hi_only,v19_hi_only_s3,26,hi,all the model's languages,enc1,2557,1096,1461,8
+hi_only,v19_hi_only_s3,26,hi,all the model's languages,enc2,2560,1020,1540,7
+hi_only,v19_hi_only_s3,26,hi,all the model's languages,enc3,2560,1214,1346,13
+hi_only,v19_hi_only_s3,26,hi,all the model's languages,dec0,2560,1416,1144,6
+hi_only,v19_hi_only_s3,26,hi,all the model's languages,dec1,2560,923,1637,13
+hi_only,v19_hi_only_s3,26,hi,all the model's languages,dec2,2560,1033,1527,8
+hi_only,v19_hi_only_s3,26,hi,all the model's languages,dec3,2560,1322,1238,5
+hi_only,v19_hi_only_s3,26,hi,Hindi only,enc0,2560,1227,1333,16
+hi_only,v19_hi_only_s3,26,hi,Hindi only,enc1,2557,1096,1461,8
+hi_only,v19_hi_only_s3,26,hi,Hindi only,enc2,2560,1020,1540,7
+hi_only,v19_hi_only_s3,26,hi,Hindi only,enc3,2560,1214,1346,13
+hi_only,v19_hi_only_s3,26,hi,Hindi only,dec0,2560,1416,1144,6
+hi_only,v19_hi_only_s3,26,hi,Hindi only,dec1,2560,923,1637,13
+hi_only,v19_hi_only_s3,26,hi,Hindi only,dec2,2560,1033,1527,8
+hi_only,v19_hi_only_s3,26,hi,Hindi only,dec3,2560,1322,1238,5
+hi_only,v19_hi_only_s3,27,hi,all the model's languages,enc0,2560,1197,1363,9
+hi_only,v19_hi_only_s3,27,hi,all the model's languages,enc1,2558,1063,1495,12
+hi_only,v19_hi_only_s3,27,hi,all the model's languages,enc2,2560,988,1572,17
+hi_only,v19_hi_only_s3,27,hi,all the model's languages,enc3,2560,1227,1333,10
+hi_only,v19_hi_only_s3,27,hi,all the model's languages,dec0,2560,1386,1174,5
+hi_only,v19_hi_only_s3,27,hi,all the model's languages,dec1,2560,952,1608,9
+hi_only,v19_hi_only_s3,27,hi,all the model's languages,dec2,2560,1032,1528,6
+hi_only,v19_hi_only_s3,27,hi,all the model's languages,dec3,2560,1328,1232,5
+hi_only,v19_hi_only_s3,27,hi,Hindi only,enc0,2560,1197,1363,9
+hi_only,v19_hi_only_s3,27,hi,Hindi only,enc1,2558,1063,1495,12
+hi_only,v19_hi_only_s3,27,hi,Hindi only,enc2,2560,988,1572,17
+hi_only,v19_hi_only_s3,27,hi,Hindi only,enc3,2560,1227,1333,10
+hi_only,v19_hi_only_s3,27,hi,Hindi only,dec0,2560,1386,1174,5
+hi_only,v19_hi_only_s3,27,hi,Hindi only,dec1,2560,952,1608,9
+hi_only,v19_hi_only_s3,27,hi,Hindi only,dec2,2560,1032,1528,6
+hi_only,v19_hi_only_s3,27,hi,Hindi only,dec3,2560,1328,1232,5
+hi_only,v19_hi_only_s3,28,hi,all the model's languages,enc0,2560,1208,1352,13
+hi_only,v19_hi_only_s3,28,hi,all the model's languages,enc1,2560,1077,1483,17
+hi_only,v19_hi_only_s3,28,hi,all the model's languages,enc2,2560,1045,1515,7
+hi_only,v19_hi_only_s3,28,hi,all the model's languages,enc3,2560,1233,1327,8
+hi_only,v19_hi_only_s3,28,hi,all the model's languages,dec0,2560,1403,1157,6
+hi_only,v19_hi_only_s3,28,hi,all the model's languages,dec1,2560,940,1620,14
+hi_only,v19_hi_only_s3,28,hi,all the model's languages,dec2,2560,1019,1541,6
+hi_only,v19_hi_only_s3,28,hi,all the model's languages,dec3,2560,1337,1223,4
+hi_only,v19_hi_only_s3,28,hi,Hindi only,enc0,2560,1208,1352,13
+hi_only,v19_hi_only_s3,28,hi,Hindi only,enc1,2560,1077,1483,17
+hi_only,v19_hi_only_s3,28,hi,Hindi only,enc2,2560,1045,1515,7
+hi_only,v19_hi_only_s3,28,hi,Hindi only,enc3,2560,1233,1327,8
+hi_only,v19_hi_only_s3,28,hi,Hindi only,dec0,2560,1403,1157,6
+hi_only,v19_hi_only_s3,28,hi,Hindi only,dec1,2560,940,1620,14
+hi_only,v19_hi_only_s3,28,hi,Hindi only,dec2,2560,1019,1541,6
+hi_only,v19_hi_only_s3,28,hi,Hindi only,dec3,2560,1337,1223,4
+hi_only,v19_hi_only_s3,29,hi,all the model's languages,enc0,2560,1258,1302,11
+hi_only,v19_hi_only_s3,29,hi,all the model's languages,enc1,2560,1057,1503,18
+hi_only,v19_hi_only_s3,29,hi,all the model's languages,enc2,2560,969,1591,15
+hi_only,v19_hi_only_s3,29,hi,all the model's languages,enc3,2560,1235,1325,11
+hi_only,v19_hi_only_s3,29,hi,all the model's languages,dec0,2560,1431,1129,6
+hi_only,v19_hi_only_s3,29,hi,all the model's languages,dec1,2560,939,1621,12
+hi_only,v19_hi_only_s3,29,hi,all the model's languages,dec2,2560,1017,1543,5
+hi_only,v19_hi_only_s3,29,hi,all the model's languages,dec3,2560,1325,1235,5
+hi_only,v19_hi_only_s3,29,hi,Hindi only,enc0,2560,1258,1302,11
+hi_only,v19_hi_only_s3,29,hi,Hindi only,enc1,2560,1057,1503,18
+hi_only,v19_hi_only_s3,29,hi,Hindi only,enc2,2560,969,1591,15
+hi_only,v19_hi_only_s3,29,hi,Hindi only,enc3,2560,1235,1325,11
+hi_only,v19_hi_only_s3,29,hi,Hindi only,dec0,2560,1431,1129,6
+hi_only,v19_hi_only_s3,29,hi,Hindi only,dec1,2560,939,1621,12
+hi_only,v19_hi_only_s3,29,hi,Hindi only,dec2,2560,1017,1543,5
+hi_only,v19_hi_only_s3,29,hi,Hindi only,dec3,2560,1325,1235,5
+hi_only,v19_hi_only_s3,30,hi,all the model's languages,enc0,2560,1242,1318,12
+hi_only,v19_hi_only_s3,30,hi,all the model's languages,enc1,2560,1041,1519,13
+hi_only,v19_hi_only_s3,30,hi,all the model's languages,enc2,2560,990,1570,10
+hi_only,v19_hi_only_s3,30,hi,all the model's languages,enc3,2560,1199,1361,7
+hi_only,v19_hi_only_s3,30,hi,all the model's languages,dec0,2560,1403,1157,11
+hi_only,v19_hi_only_s3,30,hi,all the model's languages,dec1,2560,944,1616,12
+hi_only,v19_hi_only_s3,30,hi,all the model's languages,dec2,2560,1015,1545,4
+hi_only,v19_hi_only_s3,30,hi,all the model's languages,dec3,2560,1313,1247,5
+hi_only,v19_hi_only_s3,30,hi,Hindi only,enc0,2560,1242,1318,12
+hi_only,v19_hi_only_s3,30,hi,Hindi only,enc1,2560,1041,1519,13
+hi_only,v19_hi_only_s3,30,hi,Hindi only,enc2,2560,990,1570,10
+hi_only,v19_hi_only_s3,30,hi,Hindi only,enc3,2560,1199,1361,7
+hi_only,v19_hi_only_s3,30,hi,Hindi only,dec0,2560,1403,1157,11
+hi_only,v19_hi_only_s3,30,hi,Hindi only,dec1,2560,944,1616,12
+hi_only,v19_hi_only_s3,30,hi,Hindi only,dec2,2560,1015,1545,4
+hi_only,v19_hi_only_s3,30,hi,Hindi only,dec3,2560,1313,1247,5

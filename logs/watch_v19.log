@@ -183,3 +183,4 @@ error: cannot pull with rebase: You have unstaged changes.
 error: Please commit or stash them.
 fatal: No rebase in progress?
 Thu 05:15 status pushed
+Thu 05:45 training is over: run_v19.sh pushes from here on; watcher stops

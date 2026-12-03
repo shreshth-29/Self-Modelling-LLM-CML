@@ -1,0 +1,4 @@
+family,start,task,mode,cond,seed,lang,intact,before,after
+es_only,es_only_s3_p4,turkish,none,none,0,es,1.331013769961308,1.331013769961308,6.4044294486523965
+es_only,es_only_s3_p4,turkish,shuffle,self@1.0,0,es,1.331013769961308,4.3679965879859,7.115730016858274
+es_only,es_only_s3_p4,turkish,shuffle,task@1.0,0,es,1.331013769961308,2.490582225768547,6.935133688495088

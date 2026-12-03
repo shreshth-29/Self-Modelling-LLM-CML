@@ -1,0 +1,4 @@
+family,start,task,mode,cond,seed,lang,intact,before,after
+hi_only,hi_only_s3_p28,indonesian,none,none,0,hi,1.1086434770647648,1.1086434770647648,9.436848539779369
+hi_only,hi_only_s3_p28,indonesian,shuffle,self@1.0,0,hi,1.1086434770647648,7.278724293176505,9.262445549934249
+hi_only,hi_only_s3_p28,indonesian,shuffle,task@1.0,0,hi,1.1086434770647648,6.842704033642606,9.400327385300994

@@ -1,0 +1,1131 @@
+
+===== Thu 05:32 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out sizes/hi_indic_s3 --part sizes --model hi_indic=v19_hi_indic_s3:0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30
+
+===== Thu 05:32 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out persistence/hi_indic_s3 --part matrix --compact --model hi_indic_s3=v19_hi_indic_s3:3 --extra_taus 0.15,0.25,0.30
+  hi_indic phase 0 (init): self % per layer 99 98 98 97 76 92 95 95 | 40s
+
+===== Thu 05:33 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out persistence/hi_indic_s3 --part matrix --compact --model hi_indic_s3=v19_hi_indic_s3:4 --extra_taus 0.15,0.25,0.30
+
+===== Thu 05:33 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out persistence/hi_indic_s3 --part matrix --compact --model hi_indic_s3=v19_hi_indic_s3:5 --extra_taus 0.15,0.25,0.30
+
+===== Thu 05:33 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out persistence/hi_indic_s3 --part matrix --compact --model hi_indic_s3=v19_hi_indic_s3:6 --extra_taus 0.15,0.25,0.30
+
+===== Thu 05:33 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out persistence/hi_indic_s3 --part matrix --compact --model hi_indic_s3=v19_hi_indic_s3:7 --extra_taus 0.15,0.25,0.30
+
+===== Thu 05:33 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out persistence/hi_indic_s3 --part matrix --compact --model hi_indic_s3=v19_hi_indic_s3:8 --extra_taus 0.15,0.25,0.30
+
+===== Thu 05:33 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out persistence/hi_indic_s3 --part matrix --compact --model hi_indic_s3=v19_hi_indic_s3:9 --extra_taus 0.15,0.25,0.30
+  hi_indic phase 1 (hi): self % per layer 67 64 61 73 63 59 58 63 | 25s
+
+===== Thu 05:34 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out persistence/hi_indic_s3 --part matrix --compact --model hi_indic_s3=v19_hi_indic_s3:10 --extra_taus 0.15,0.25,0.30
+
+===== Thu 05:34 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out persistence/hi_indic_s3 --part matrix --compact --model hi_indic_s3=v19_hi_indic_s3:11 --extra_taus 0.15,0.25,0.30
+
+===== Thu 05:34 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out persistence/hi_indic_s3 --part matrix --compact --model hi_indic_s3=v19_hi_indic_s3:12 --extra_taus 0.15,0.25,0.30
+
+===== Thu 05:34 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out persistence/hi_indic_s3 --part matrix --compact --model hi_indic_s3=v19_hi_indic_s3:13 --extra_taus 0.15,0.25,0.30
+
+===== Thu 05:34 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out persistence/hi_indic_s3 --part matrix --compact --model hi_indic_s3=v19_hi_indic_s3:14 --extra_taus 0.15,0.25,0.30
+
+===== Thu 05:34 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out persistence/hi_indic_s3 --part matrix --compact --model hi_indic_s3=v19_hi_indic_s3:15 --extra_taus 0.15,0.25,0.30
+
+===== Thu 05:34 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out persistence/hi_indic_s3 --part matrix --compact --model hi_indic_s3=v19_hi_indic_s3:16 --extra_taus 0.15,0.25,0.30
+
+===== Thu 05:34 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out persistence/hi_indic_s3 --part matrix --compact --model hi_indic_s3=v19_hi_indic_s3:17 --extra_taus 0.15,0.25,0.30
+  hi_indic phase 2 (gu): self % per layer 57 54 57 67 57 45 53 66 | 35s
+
+===== Thu 05:34 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out persistence/hi_indic_s3 --part matrix --compact --model hi_indic_s3=v19_hi_indic_s3:18 --extra_taus 0.15,0.25,0.30
+  hi_indic_s3 3->4 enc0: self 1411/2560 | persistence self 0.778 vs task 0.714
+  hi_indic_s3 3->4 enc1: self 1420/2559 | persistence self 0.722 vs task 0.620
+
+===== Thu 05:34 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out persistence/hi_indic_s3 --part matrix --compact --model hi_indic_s3=v19_hi_indic_s3:19 --extra_taus 0.15,0.25,0.30
+
+===== Thu 05:34 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out persistence/hi_indic_s3 --part matrix --compact --model hi_indic_s3=v19_hi_indic_s3:20 --extra_taus 0.15,0.25,0.30
+  hi_indic_s3 3->4 enc2: self 1492/2560 | persistence self 0.703 vs task 0.565
+  hi_indic_s3 3->4 enc3: self 1725/2560 | persistence self 0.679 vs task 0.548
+  hi_indic_s3 3->4 dec0: self 1445/2560 | persistence self 0.529 vs task 0.443
+  hi_indic_s3 3->4 dec1: self 1158/2560 | persistence self 0.526 vs task 0.420
+  hi_indic_s3 3->4 dec2: self 1296/2560 | persistence self 0.571 vs task 0.495
+  hi_indic_s3 3->4 dec3: self 1864/2560 | persistence self 0.571 vs task 0.475
+done
+  hi_indic_s3 6->7 enc0: self 1337/2560 | persistence self 0.807 vs task 0.746
+  hi_indic_s3 6->7 enc1: self 1383/2560 | persistence self 0.740 vs task 0.635
+  hi_indic_s3 6->7 enc2: self 1403/2560 | persistence self 0.718 vs task 0.579
+
+===== Thu 05:35 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out persistence/hi_indic_s3 --part matrix --compact --model hi_indic_s3=v19_hi_indic_s3:21 --extra_taus 0.15,0.25,0.30
+  hi_indic_s3 6->7 enc3: self 1685/2560 | persistence self 0.691 vs task 0.566
+  hi_indic_s3 6->7 dec0: self 1545/2560 | persistence self 0.618 vs task 0.547
+  hi_indic_s3 6->7 dec1: self 1125/2560 | persistence self 0.596 vs task 0.488
+  hi_indic_s3 5->6 enc0: self 1343/2560 | persistence self 0.834 vs task 0.779
+  hi_indic phase 3 (pa): self % per layer 55 55 58 67 56 45 51 73 | 37s
+  hi_indic_s3 6->7 dec2: self 1206/2560 | persistence self 0.615 vs task 0.530
+  hi_indic_s3 5->6 enc1: self 1351/2560 | persistence self 0.791 vs task 0.682
+  hi_indic_s3 4->5 enc0: self 1411/2560 | persistence self 0.819 vs task 0.769
+  hi_indic_s3 6->7 dec3: self 1906/2560 | persistence self 0.624 vs task 0.530
+  hi_indic_s3 4->5 enc1: self 1385/2560 | persistence self 0.763 vs task 0.672
+  hi_indic_s3 5->6 enc2: self 1391/2560 | persistence self 0.769 vs task 0.649
+  hi_indic_s3 4->5 enc2: self 1460/2560 | persistence self 0.741 vs task 0.620
+  hi_indic_s3 4->5 enc3: self 1744/2560 | persistence self 0.706 vs task 0.594
+  hi_indic_s3 5->6 enc3: self 1658/2560 | persistence self 0.728 vs task 0.625
+done
+  hi_indic_s3 4->5 dec0: self 1546/2560 | persistence self 0.616 vs task 0.580
+  hi_indic_s3 5->6 dec0: self 1613/2560 | persistence self 0.675 vs task 0.618
+  hi_indic_s3 4->5 dec1: self 1082/2560 | persistence self 0.596 vs task 0.501
+  hi_indic_s3 4->5 dec2: self 1187/2560 | persistence self 0.620 vs task 0.542
+  hi_indic_s3 5->6 dec1: self 1098/2560 | persistence self 0.636 vs task 0.541
+  hi_indic_s3 4->5 dec3: self 1796/2560 | persistence self 0.616 vs task 0.520
+  hi_indic_s3 5->6 dec2: self 1152/2560 | persistence self 0.645 vs task 0.575
+  hi_indic_s3 8->9 enc0: self 1403/2560 | persistence self 0.852 vs task 0.801
+  hi_indic_s3 5->6 dec3: self 1768/2560 | persistence self 0.640 vs task 0.569
+done
+  hi_indic_s3 8->9 enc1: self 1345/2560 | persistence self 0.808 vs task 0.697
+done
+
+===== Thu 05:35 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out persistence/hi_indic_s3 --part matrix --compact --model hi_indic_s3=v19_hi_indic_s3:22 --extra_taus 0.15,0.25,0.30
+  hi_indic_s3 8->9 enc2: self 1360/2560 | persistence self 0.781 vs task 0.658
+  hi_indic_s3 8->9 enc3: self 1654/2560 | persistence self 0.738 vs task 0.638
+  hi_indic_s3 8->9 dec0: self 1651/2560 | persistence self 0.722 vs task 0.672
+  hi_indic_s3 8->9 dec1: self 1052/2560 | persistence self 0.672 vs task 0.577
+  hi_indic_s3 8->9 dec2: self 1099/2560 | persistence self 0.664 vs task 0.597
+  hi_indic_s3 8->9 dec3: self 1763/2560 | persistence self 0.663 vs task 0.592
+done
+
+===== Thu 05:35 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out persistence/hi_indic_s3 --part matrix --compact --model hi_indic_s3=v19_hi_indic_s3:23 --extra_taus 0.15,0.25,0.30
+
+===== Thu 05:35 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out persistence/hi_indic_s3 --part matrix --compact --model hi_indic_s3=v19_hi_indic_s3:24 --extra_taus 0.15,0.25,0.30
+
+===== Thu 05:35 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out persistence/hi_indic_s3 --part matrix --compact --model hi_indic_s3=v19_hi_indic_s3:25 --extra_taus 0.15,0.25,0.30
+  hi_indic phase 4 (hi): self % per layer 55 54 57 68 60 42 46 70 | 25s
+  hi_indic_s3 7->8 enc0: self 1317/2560 | persistence self 0.839 vs task 0.790
+  hi_indic_s3 7->8 enc1: self 1316/2560 | persistence self 0.786 vs task 0.670
+  hi_indic_s3 16->17 enc0: self 1295/2560 | persistence self 0.859 vs task 0.817
+  hi_indic_s3 7->8 enc2: self 1335/2560 | persistence self 0.752 vs task 0.625
+  hi_indic_s3 16->17 enc1: self 1293/2560 | persistence self 0.792 vs task 0.703
+  hi_indic_s3 7->8 enc3: self 1709/2560 | persistence self 0.712 vs task 0.598
+  hi_indic_s3 7->8 dec0: self 1625/2560 | persistence self 0.653 vs task 0.629
+  hi_indic_s3 16->17 enc2: self 1306/2560 | persistence self 0.751 vs task 0.623
+  hi_indic_s3 16->17 enc3: self 1555/2560 | persistence self 0.719 vs task 0.601
+  hi_indic_s3 7->8 dec1: self 992/2560 | persistence self 0.632 vs task 0.536
+  hi_indic_s3 16->17 dec0: self 1630/2560 | persistence self 0.720 vs task 0.703
+  hi_indic_s3 7->8 dec2: self 1064/2560 | persistence self 0.646 vs task 0.559
+  hi_indic_s3 16->17 dec1: self 937/2560 | persistence self 0.672 vs task 0.583
+  hi_indic_s3 16->17 dec2: self 999/2560 | persistence self 0.668 vs task 0.578
+  hi_indic_s3 16->17 dec3: self 1757/2560 | persistence self 0.670 vs task 0.578
+  hi_indic_s3 7->8 dec3: self 1768/2560 | persistence self 0.640 vs task 0.550
+done
+done
+  hi_indic_s3 18->19 enc0: self 1289/2560 | persistence self 0.849 vs task 0.797
+
+===== Thu 05:35 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out persistence/hi_indic_s3 --part matrix --compact --model hi_indic_s3=v19_hi_indic_s3:26 --extra_taus 0.15,0.25,0.30
+  hi_indic_s3 18->19 enc1: self 1329/2560 | persistence self 0.779 vs task 0.666
+  hi_indic_s3 18->19 enc2: self 1285/2560 | persistence self 0.733 vs task 0.593
+  hi_indic_s3 18->19 enc3: self 1566/2560 | persistence self 0.702 vs task 0.582
+  hi_indic_s3 18->19 dec0: self 1514/2560 | persistence self 0.715 vs task 0.673
+  hi_indic_s3 18->19 dec1: self 956/2560 | persistence self 0.663 vs task 0.571
+  hi_indic_s3 18->19 dec2: self 955/2560 | persistence self 0.660 vs task 0.564
+  hi_indic_s3 18->19 dec3: self 1837/2560 | persistence self 0.672 vs task 0.586
+done
+
+===== Thu 05:36 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out persistence/hi_indic_s3 --part matrix --compact --model hi_indic_s3=v19_hi_indic_s3:27 --extra_taus 0.15,0.25,0.30
+
+===== Thu 05:36 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out persistence/hi_indic_s3 --part matrix --compact --model hi_indic_s3=v19_hi_indic_s3:28 --extra_taus 0.15,0.25,0.30
+  hi_indic phase 5 (gu): self % per layer 52 53 54 65 63 43 45 69 | 35s
+  hi_indic_s3 9->10 enc0: self 1354/2560 | persistence self 0.821 vs task 0.764
+  hi_indic_s3 9->10 enc1: self 1419/2560 | persistence self 0.750 vs task 0.637
+  hi_indic_s3 9->10 enc2: self 1414/2560 | persistence self 0.720 vs task 0.576
+  hi_indic_s3 9->10 enc3: self 1679/2560 | persistence self 0.693 vs task 0.573
+  hi_indic_s3 11->12 enc0: self 1315/2560 | persistence self 0.851 vs task 0.801
+  hi_indic_s3 11->12 enc1: self 1357/2560 | persistence self 0.801 vs task 0.684
+  hi_indic_s3 9->10 dec0: self 1614/2560 | persistence self 0.636 vs task 0.573
+  hi_indic_s3 11->12 enc2: self 1318/2560 | persistence self 0.764 vs task 0.636
+  hi_indic_s3 9->10 dec1: self 1057/2560 | persistence self 0.614 vs task 0.511
+  hi_indic_s3 11->12 enc3: self 1551/2560 | persistence self 0.727 vs task 0.618
+  hi_indic_s3 9->10 dec2: self 1086/2560 | persistence self 0.633 vs task 0.541
+  hi_indic_s3 12->13 enc0: self 1331/2560 | persistence self 0.841 vs task 0.786
+  hi_indic_s3 11->12 dec0: self 1609/2560 | persistence self 0.712 vs task 0.680
+  hi_indic_s3 11->12 dec1: self 1050/2560 | persistence self 0.653 vs task 0.566
+  hi_indic_s3 12->13 enc1: self 1358/2560 | persistence self 0.766 vs task 0.659
+  hi_indic_s3 9->10 dec3: self 1866/2560 | persistence self 0.644 vs task 0.556
+  hi_indic_s3 11->12 dec2: self 998/2560 | persistence self 0.652 vs task 0.576
+done
+  hi_indic_s3 10->11 enc0: self 1300/2560 | persistence self 0.846 vs task 0.799
+  hi_indic_s3 12->13 enc2: self 1307/2560 | persistence self 0.735 vs task 0.593
+  hi_indic_s3 11->12 dec3: self 1769/2560 | persistence self 0.659 vs task 0.587
+  hi_indic_s3 10->11 enc1: self 1325/2560 | persistence self 0.787 vs task 0.672
+  hi_indic_s3 15->16 enc0: self 1305/2560 | persistence self 0.843 vs task 0.792
+  hi_indic_s3 12->13 enc3: self 1575/2560 | persistence self 0.707 vs task 0.591
+  hi_indic_s3 10->11 enc2: self 1260/2560 | persistence self 0.749 vs task 0.620
+  hi_indic_s3 13->14 enc0: self 1354/2560 | persistence self 0.854 vs task 0.810
+  hi_indic_s3 12->13 dec0: self 1497/2560 | persistence self 0.686 vs task 0.640
+  hi_indic_s3 15->16 enc1: self 1384/2560 | persistence self 0.774 vs task 0.658
+done
+  hi_indic_s3 13->14 enc1: self 1376/2560 | persistence self 0.784 vs task 0.689
+  hi_indic_s3 15->16 enc2: self 1379/2560 | persistence self 0.732 vs task 0.586
+  hi_indic_s3 10->11 enc3: self 1630/2560 | persistence self 0.711 vs task 0.599
+  hi_indic_s3 12->13 dec1: self 965/2560 | persistence self 0.650 vs task 0.553
+  hi_indic_s3 10->11 dec0: self 1623/2560 | persistence self 0.666 vs task 0.651
+  hi_indic_s3 13->14 enc2: self 1327/2560 | persistence self 0.752 vs task 0.621
+  hi_indic_s3 12->13 dec2: self 1022/2560 | persistence self 0.652 vs task 0.560
+  hi_indic_s3 12->13 dec3: self 1864/2560 | persistence self 0.665 vs task 0.575
+  hi_indic_s3 10->11 dec1: self 982/2560 | persistence self 0.640 vs task 0.544
+  hi_indic_s3 13->14 enc3: self 1655/2560 | persistence self 0.718 vs task 0.603
+  hi_indic_s3 15->16 enc3: self 1592/2560 | persistence self 0.702 vs task 0.583
+  hi_indic_s3 13->14 dec0: self 1632/2560 | persistence self 0.708 vs task 0.689
+done
+  hi_indic_s3 15->16 dec0: self 1522/2560 | persistence self 0.697 vs task 0.653
+  hi_indic_s3 10->11 dec2: self 996/2560 | persistence self 0.643 vs task 0.558
+  hi_indic_s3 13->14 dec1: self 977/2560 | persistence self 0.665 vs task 0.574
+  hi_indic_s3 13->14 dec2: self 1073/2560 | persistence self 0.658 vs task 0.574
+  hi_indic_s3 14->15 enc0: self 1342/2560 | persistence self 0.861 vs task 0.812
+  hi_indic_s3 17->18 enc0: self 1297/2560 | persistence self 0.863 vs task 0.814
+
+===== Thu 05:36 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out persistence/hi_indic_s3 --part matrix --compact --model hi_indic_s3=v19_hi_indic_s3:29 --extra_taus 0.15,0.25,0.30
+
+===== Thu 05:36 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out static/hi_indic_s3 --part static --static_modes lesion,shuffle --conds self@1.0,task@1.0 --model hi_indic=v19_hi_indic_s3:4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30 --draws 0,1
+  hi_indic_s3 10->11 dec3: self 1780/2560 | persistence self 0.647 vs task 0.562
+  hi_indic_s3 15->16 dec1: self 941/2560 | persistence self 0.652 vs task 0.558
+done
+  hi_indic_s3 17->18 enc1: self 1305/2560 | persistence self 0.812 vs task 0.701
+  hi_indic_s3 15->16 dec2: self 1001/2560 | persistence self 0.657 vs task 0.556
+  hi_indic_s3 13->14 dec3: self 1780/2560 | persistence self 0.663 vs task 0.574
+  hi_indic_s3 17->18 enc2: self 1295/2560 | persistence self 0.771 vs task 0.640
+  hi_indic_s3 17->18 enc3: self 1475/2560 | persistence self 0.731 vs task 0.627
+  hi_indic_s3 14->15 enc1: self 1369/2560 | persistence self 0.807 vs task 0.703
+  hi_indic phase 6 (pa): self % per layer 52 54 55 66 60 44 47 74 | 33s
+  hi_indic_s3 15->16 dec3: self 1845/2560 | persistence self 0.670 vs task 0.579
+done
+  hi_indic_s3 17->18 dec0: self 1637/2560 | persistence self 0.745 vs task 0.715
+  hi_indic_s3 14->15 enc2: self 1280/2560 | persistence self 0.777 vs task 0.648
+  hi_indic_s3 17->18 dec1: self 1021/2560 | persistence self 0.672 vs task 0.590
+done
+  hi_indic_s3 14->15 enc3: self 1539/2560 | persistence self 0.733 vs task 0.634
+  hi_indic_s3 24->25 enc0: self 1406/2560 | persistence self 0.848 vs task 0.799
+  hi_indic_s3 17->18 dec2: self 975/2560 | persistence self 0.667 vs task 0.585
+  hi_indic_s3 24->25 enc1: self 1316/2560 | persistence self 0.769 vs task 0.673
+  hi_indic_s3 17->18 dec3: self 1740/2560 | persistence self 0.671 vs task 0.604
+  hi_indic_s3 14->15 dec0: self 1617/2560 | persistence self 0.740 vs task 0.710
+  hi_indic_s3 24->25 enc2: self 1219/2560 | persistence self 0.728 vs task 0.585
+  hi_indic_s3 14->15 dec1: self 1044/2560 | persistence self 0.675 vs task 0.590
+  hi_indic_s3 24->25 enc3: self 1486/2560 | persistence self 0.693 vs task 0.567
+  hi_indic_s3 24->25 dec0: self 1530/2560 | persistence self 0.722 vs task 0.688
+done
+  hi_indic_s3 14->15 dec2: self 962/2560 | persistence self 0.666 vs task 0.592
+  hi_indic_s3 24->25 dec1: self 938/2560 | persistence self 0.664 vs task 0.566
+  hi_indic_s3 24->25 dec2: self 950/2560 | persistence self 0.656 vs task 0.548
+  hi_indic_s3 24->25 dec3: self 1803/2560 | persistence self 0.673 vs task 0.583
+  hi_indic_s3 14->15 dec3: self 1756/2560 | persistence self 0.672 vs task 0.606
+  hi_indic_s3 25->26 enc0: self 1412/2560 | persistence self 0.864 vs task 0.821
+done
+  hi_indic_s3 25->26 enc1: self 1354/2560 | persistence self 0.790 vs task 0.703
+done
+  hi_indic_s3 23->24 enc0: self 1378/2560 | persistence self 0.866 vs task 0.820
+  hi_indic_s3 25->26 enc2: self 1187/2560 | persistence self 0.746 vs task 0.617
+  hi_indic_s3 23->24 enc1: self 1281/2560 | persistence self 0.810 vs task 0.705
+  hi_indic_s3 25->26 enc3: self 1466/2560 | persistence self 0.706 vs task 0.588
+  hi_indic_s3 25->26 dec0: self 1630/2560 | persistence self 0.739 vs task 0.723
+  hi_indic_s3 23->24 enc2: self 1193/2560 | persistence self 0.767 vs task 0.644
+  hi_indic_s3 23->24 enc3: self 1398/2560 | persistence self 0.725 vs task 0.615
+  hi_indic_s3 25->26 dec1: self 920/2560 | persistence self 0.671 vs task 0.579
+  hi_indic_s3 23->24 dec0: self 1563/2560 | persistence self 0.749 vs task 0.723
+  hi_indic_s3 25->26 dec2: self 942/2560 | persistence self 0.654 vs task 0.563
+  hi_indic_s3 23->24 dec1: self 954/2560 | persistence self 0.675 vs task 0.599
+  hi_indic_s3 25->26 dec3: self 1715/2560 | persistence self 0.668 vs task 0.577
+  hi_indic_s3 20->21 enc0: self 1327/2560 | persistence self 0.870 vs task 0.825
+  hi_indic_s3 23->24 dec2: self 892/2560 | persistence self 0.668 vs task 0.575
+  hi_indic_s3 20->21 enc1: self 1345/2560 | persistence self 0.806 vs task 0.723
+  hi_indic_s3 23->24 dec3: self 1700/2560 | persistence self 0.676 vs task 0.603
+done
+  hi_indic_s3 20->21 enc2: self 1260/2560 | persistence self 0.780 vs task 0.657
+done
+  hi_indic_s3 20->21 enc3: self 1430/2560 | persistence self 0.740 vs task 0.641
+  hi_indic_s3 20->21 dec0: self 1691/2560 | persistence self 0.758 vs task 0.730
+  hi_indic_s3 20->21 dec1: self 987/2560 | persistence self 0.692 vs task 0.616
+  hi_indic_s3 20->21 dec2: self 950/2560 | persistence self 0.680 vs task 0.596
+  hi_indic_s3 20->21 dec3: self 1738/2560 | persistence self 0.686 vs task 0.616
+done
+  hi_indic_s3 19->20 enc0: self 1363/2560 | persistence self 0.862 vs task 0.819
+  hi_indic_s3 19->20 enc1: self 1357/2560 | persistence self 0.791 vs task 0.703
+  hi_indic_s3 19->20 enc2: self 1257/2560 | persistence self 0.754 vs task 0.623
+  hi_indic_s3 19->20 enc3: self 1547/2560 | persistence self 0.717 vs task 0.599
+  hi_indic phase 7 (hi): self % per layer 51 51 52 67 63 39 42 69 | 27s
+  hi_indic_s3 19->20 dec0: self 1666/2560 | persistence self 0.733 vs task 0.715
+  hi_indic_s3 19->20 dec1: self 932/2560 | persistence self 0.677 vs task 0.588
+  hi_indic_s3 19->20 dec2: self 948/2560 | persistence self 0.666 vs task 0.578
+  hi_indic_s3 21->22 enc0: self 1390/2560 | persistence self 0.849 vs task 0.799
+  hi_indic_s3 21->22 enc1: self 1329/2560 | persistence self 0.774 vs task 0.675
+  hi_indic_s3 19->20 dec3: self 1747/2560 | persistence self 0.673 vs task 0.579
+done
+  hi_indic_s3 21->22 enc2: self 1301/2560 | persistence self 0.731 vs task 0.593
+  hi_indic_s3 21->22 enc3: self 1515/2560 | persistence self 0.703 vs task 0.581
+  hi_indic_s3 21->22 dec0: self 1527/2560 | persistence self 0.719 vs task 0.683
+  hi_indic_s3 21->22 dec1: self 986/2560 | persistence self 0.671 vs task 0.575
+  hi_indic_s3 21->22 dec2: self 989/2560 | persistence self 0.660 vs task 0.561
+  hi_indic_s3 21->22 dec3: self 1833/2560 | persistence self 0.676 vs task 0.588
+done
+  hi_indic_s3 22->23 enc0: self 1391/2560 | persistence self 0.860 vs task 0.816
+  hi_indic_s3 22->23 enc1: self 1332/2560 | persistence self 0.787 vs task 0.696
+  hi_indic_s3 22->23 enc2: self 1224/2560 | persistence self 0.744 vs task 0.612
+  hi_indic_s3 22->23 enc3: self 1484/2560 | persistence self 0.706 vs task 0.589
+  hi_indic_s3 22->23 dec0: self 1667/2560 | persistence self 0.733 vs task 0.709
+  hi_indic_s3 22->23 dec1: self 955/2560 | persistence self 0.666 vs task 0.582
+  hi_indic_s3 22->23 dec2: self 969/2560 | persistence self 0.656 vs task 0.565
+  hi_indic_s3 22->23 dec3: self 1741/2560 | persistence self 0.668 vs task 0.576
+done
+[W1203 05:37:34.544931867 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1977614336 bytes (free: 298123264, total: 33670758400).
+[W1203 05:37:34.561800834 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1977614336 bytes (free: 1130692608, total: 33670758400).
+Traceback (most recent call last):
+  File "/workspace/shreshth/core_v11.py", line 527, in <module>
+    base, base_c = ev_loss(model), ev_chrf(model)
+                   ^^^^^^^^^^^^^^
+  File "/workspace/shreshth/core_v11.py", line 518, in ev_loss
+    return {l: val_loss(model, VAL[l], l, masked=True) for l in EV}
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shreshth/common_v8.py", line 334, in val_loss
+    logits = logits.float().view(-1, logits.size(-1))
+             ^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.84 GiB. GPU 0 has a total capacity of 31.36 GiB of which 1.05 GiB is free. Process 468959 has 6.92 GiB memory in use. Process 501925 has 6.92 GiB memory in use. Process 541071 has 10.54 GiB memory in use. Process 550864 has 3.74 GiB memory in use. Including non-PyTorch memory, this process has 2.15 GiB memory in use. Of the allocated memory 1.45 GiB is allocated by PyTorch, and 34.50 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+  hi_indic phase 8 (gu): self % per layer 55 53 53 65 64 41 43 69 | 36s
+  hi_indic_s3 28->29 enc0: self 1394/2560 | persistence self 0.865 vs task 0.824
+  hi_indic_s3 26->27 enc0: self 1349/2560 | persistence self 0.871 vs task 0.825
+  hi_indic_s3 27->28 enc0: self 1395/2560 | persistence self 0.848 vs task 0.800
+  hi_indic_s3 26->27 enc1: self 1273/2560 | persistence self 0.814 vs task 0.711
+  hi_indic_s3 27->28 enc1: self 1345/2560 | persistence self 0.769 vs task 0.664
+  hi_indic_s3 28->29 enc1: self 1306/2560 | persistence self 0.792 vs task 0.709
+  hi_indic_s3 28->29 enc2: self 1144/2560 | persistence self 0.754 vs task 0.622
+  hi_indic_s3 27->28 enc2: self 1193/2560 | persistence self 0.725 vs task 0.582
+  hi_indic_s3 26->27 enc2: self 1136/2560 | persistence self 0.769 vs task 0.648
+  hi_indic_s3 27->28 enc3: self 1460/2560 | persistence self 0.687 vs task 0.557
+  hi_indic_s3 26->27 enc3: self 1374/2560 | persistence self 0.723 vs task 0.620
+  hi_indic_s3 28->29 enc3: self 1454/2560 | persistence self 0.708 vs task 0.588
+  hi_indic_s3 27->28 dec0: self 1536/2560 | persistence self 0.712 vs task 0.683
+  hi_indic_s3 28->29 dec0: self 1678/2560 | persistence self 0.736 vs task 0.724
+  hi_indic_s3 27->28 dec1: self 876/2560 | persistence self 0.662 vs task 0.565
+  hi_indic_s3 28->29 dec1: self 873/2560 | persistence self 0.674 vs task 0.593
+  hi_indic_s3 28->29 dec2: self 918/2560 | persistence self 0.665 vs task 0.564
+  hi_indic_s3 26->27 dec0: self 1556/2560 | persistence self 0.755 vs task 0.730
+  hi_indic_s3 27->28 dec2: self 907/2560 | persistence self 0.656 vs task 0.543
+  hi_indic_s3 28->29 dec3: self 1724/2560 | persistence self 0.667 vs task 0.572
+  hi_indic_s3 26->27 dec1: self 966/2560 | persistence self 0.679 vs task 0.599
+  hi_indic_s3 27->28 dec3: self 1803/2560 | persistence self 0.667 vs task 0.573
+  hi_indic_s3 26->27 dec2: self 874/2560 | persistence self 0.674 vs task 0.580
+done
+done
+  hi_indic_s3 26->27 dec3: self 1691/2560 | persistence self 0.678 vs task 0.603
+done
+  hi_indic phase 9 (pa): self % per layer 53 55 55 66 63 41 42 73 | 42s
+  hi_indic_s3 29->30 enc0: self 1408/2560 | persistence self 0.871 vs task 0.824
+  hi_indic_s3 29->30 enc1: self 1293/2560 | persistence self 0.813 vs task 0.713
+  hi_indic_s3 29->30 enc2: self 1112/2560 | persistence self 0.773 vs task 0.650
+  hi_indic_s3 29->30 enc3: self 1352/2560 | persistence self 0.723 vs task 0.617
+  hi_indic_s3 29->30 dec0: self 1604/2560 | persistence self 0.761 vs task 0.734
+  hi_indic_s3 29->30 dec1: self 958/2560 | persistence self 0.682 vs task 0.605
+  hi_indic_s3 29->30 dec2: self 955/2560 | persistence self 0.663 vs task 0.577
+  hi_indic_s3 29->30 dec3: self 1692/2560 | persistence self 0.676 vs task 0.601
+done
+  hi_indic phase 10 (hi): self % per layer 51 52 49 64 63 38 39 70 | 40s
+  hi_indic phase 11 (gu): self % per layer 51 53 51 61 63 41 39 69 | 23s
+  hi_indic phase 12 (pa): self % per layer 52 53 51 62 58 38 40 73 | 24s
+  hi_indic phase 13 (hi): self % per layer 53 54 52 65 64 38 42 70 | 39s
+  hi_indic phase 14 (gu): self % per layer 52 53 50 60 63 41 38 69 | 32s
+  hi_indic phase 15 (pa): self % per layer 51 54 54 62 59 37 39 72 | 30s
+  hi_indic phase 16 (hi): self % per layer 51 51 51 61 64 37 39 69 | 28s
+  hi_indic phase 17 (gu): self % per layer 51 51 51 58 64 40 38 68 | 30s
+  hi_indic phase 18 (pa): self % per layer 50 52 50 61 59 37 37 72 | 38s
+  hi_indic phase 19 (hi): self % per layer 53 53 49 60 65 36 37 68 | 32s
+  hi_indic phase 20 (gu): self % per layer 52 53 49 56 66 39 37 68 | 27s
+  hi_indic phase 21 (pa): self % per layer 54 52 51 59 60 39 39 72 | 36s
+  hi_indic phase 22 (hi): self % per layer 54 52 48 58 65 37 38 68 | 29s
+  hi_indic phase 23 (gu): self % per layer 54 50 47 55 61 37 35 66 | 26s
+  hi_indic phase 24 (pa): self % per layer 55 51 48 58 60 37 37 70 | 25s
+  hi_indic phase 25 (hi): self % per layer 55 53 46 57 64 36 37 67 | 31s
+  hi_indic phase 26 (gu): self % per layer 53 50 44 54 61 38 34 66 | 38s
+  hi_indic phase 27 (pa): self % per layer 54 53 47 57 60 34 35 70 | 33s
+  hi_indic phase 28 (hi): self % per layer 54 51 45 57 66 34 36 67 | 27s
+  hi_indic phase 29 (gu): self % per layer 55 51 43 53 63 37 37 66 | 28s
+  hi_indic phase 30 (pa): self % per layer 55 54 44 56 62 35 36 70 | 24s
+done
+
+===== Thu 06:33 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out static/hi_indic_s3 --part static --static_modes lesion,shuffle --conds self@1.0,task@1.0 --model hi_indic=v19_hi_indic_s3:4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30 --draws 0,1
+[W1203 06:34:00.431123967 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2038431744 bytes (free: 1753546752, total: 33670758400).
+hi_indic phase 4 (hi): intact loss hi 1.068, gu 4.608, pa 3.881 | chrF hi 53.1, gu 10.3, pa 25.5
+  count-matched n per layer (n_max = smaller group): enc0:1149 enc1:1175 enc2:1100 enc3:816 dec0:1014 dec1:1082 dec2:1187 dec3:764
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.708     0.215
+shuffle     3.977     2.626
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 125s
+[W1203 06:35:51.560807976 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1977614336 bytes (free: 331677696, total: 33670758400).
+[W1203 06:35:51.616724347 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1977614336 bytes (free: 356843520, total: 33670758400).
+Traceback (most recent call last):
+  File "/workspace/shreshth/core_v11.py", line 527, in <module>
+    base, base_c = ev_loss(model), ev_chrf(model)
+                   ^^^^^^^^^^^^^^
+  File "/workspace/shreshth/core_v11.py", line 518, in ev_loss
+    return {l: val_loss(model, VAL[l], l, masked=True) for l in EV}
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shreshth/common_v8.py", line 334, in val_loss
+    logits = logits.float().view(-1, logits.size(-1))
+             ^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.84 GiB. GPU 0 has a total capacity of 31.36 GiB of which 340.31 MiB is free. Process 702667 has 10.46 GiB memory in use. Process 714609 has 10.16 GiB memory in use. Including non-PyTorch memory, this process has 2.76 GiB memory in use. Process 753005 has 3.81 GiB memory in use. Process 753007 has 3.81 GiB memory in use. Of the allocated memory 1.57 GiB is allocated by PyTorch, and 533.97 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+===== Thu 09:07 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out train_next/hi_indic_s3/p004 --part train --task next --model hi_indic_s3_p4=v19_hi_indic_s3:4 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+start model: hi_indic_s3_p4 = v19_hi_indic_s3 phase 4 (last trained on hi) | languages hi, gu, pa
+  enc0: working 2560, self 1411, task 1149 -> count-matched n_max 1149
+  enc1: working 2560, self 1385, task 1175 -> count-matched n_max 1175
+  enc2: working 2560, self 1460, task 1100 -> count-matched n_max 1100
+  enc3: working 2560, self 1744, task 816 -> count-matched n_max 816
+  dec0: working 2560, self 1546, task 1014 -> count-matched n_max 1014
+  dec1: working 2560, self 1082, task 1478 -> count-matched n_max 1082
+  dec2: working 2560, self 1187, task 1373 -> count-matched n_max 1187
+  dec3: working 2560, self 1796, task 764 -> count-matched n_max 764
+  self found in 9s
+  next language = gu (phase 5 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+
+===== Thu 09:09 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out train_next/hi_indic_s3/p006 --part train --task next --model hi_indic_s3_p6=v19_hi_indic_s3:6 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+start model: hi_indic_s3_p6 = v19_hi_indic_s3 phase 6 (last trained on pa) | languages hi, gu, pa
+
+===== Thu 09:09 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out train_next/hi_indic_s3/p008 --part train --task next --model hi_indic_s3_p8=v19_hi_indic_s3:8 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+  enc0: working 2560, self 1337, task 1223 -> count-matched n_max 1223
+  enc1: working 2560, self 1383, task 1177 -> count-matched n_max 1177
+  enc2: working 2560, self 1403, task 1157 -> count-matched n_max 1157
+  enc3: working 2560, self 1685, task 875 -> count-matched n_max 875
+  dec0: working 2560, self 1545, task 1015 -> count-matched n_max 1015
+  dec1: working 2560, self 1125, task 1435 -> count-matched n_max 1125
+  dec2: working 2560, self 1206, task 1354 -> count-matched n_max 1206
+  dec3: working 2560, self 1906, task 654 -> count-matched n_max 654
+  self found in 9s
+  next language = hi (phase 7 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+start model: hi_indic_s3_p8 = v19_hi_indic_s3 phase 8 (last trained on gu) | languages hi, gu, pa
+[W1203 09:10:07.169628614 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2004877312 bytes (free: 1648689152, total: 33670758400).
+  enc0: working 2560, self 1403, task 1157 -> count-matched n_max 1157
+  enc1: working 2560, self 1345, task 1215 -> count-matched n_max 1215
+  enc2: working 2560, self 1360, task 1200 -> count-matched n_max 1200
+  enc3: working 2560, self 1654, task 906 -> count-matched n_max 906
+  dec0: working 2560, self 1651, task 909 -> count-matched n_max 909
+  dec1: working 2560, self 1052, task 1508 -> count-matched n_max 1052
+  dec2: working 2560, self 1099, task 1461 -> count-matched n_max 1099
+  dec3: working 2560, self 1763, task 797 -> count-matched n_max 797
+  self found in 9s
+  next language = pa (phase 9 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  hi_indic_s3_p4 | next | none    | none      | seed 0 | 0 neurons | loss 4.687 -> 1.905 | chrF 10.4 -> 41.1 | 144s | left in this call: 2 runs, about 5 min
+
+===== Thu 09:10 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out train_next/hi_indic_s3/p010 --part train --task next --model hi_indic_s3_p10=v19_hi_indic_s3:10 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+start model: hi_indic_s3_p10 = v19_hi_indic_s3 phase 10 (last trained on hi) | languages hi, gu, pa
+  enc0: working 2560, self 1300, task 1260 -> count-matched n_max 1260
+  enc1: working 2560, self 1325, task 1235 -> count-matched n_max 1235
+  enc2: working 2560, self 1260, task 1300 -> count-matched n_max 1260
+  enc3: working 2560, self 1630, task 930 -> count-matched n_max 930
+  dec0: working 2560, self 1623, task 937 -> count-matched n_max 937
+  dec1: working 2560, self 982, task 1578 -> count-matched n_max 982
+  dec2: working 2560, self 996, task 1564 -> count-matched n_max 996
+  dec3: working 2560, self 1780, task 780 -> count-matched n_max 780
+  self found in 9s
+  next language = gu (phase 11 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+
+===== Thu 09:11 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out train_next/hi_indic_s3/p012 --part train --task next --model hi_indic_s3_p12=v19_hi_indic_s3:12 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+start model: hi_indic_s3_p12 = v19_hi_indic_s3 phase 12 (last trained on pa) | languages hi, gu, pa
+  enc0: working 2560, self 1331, task 1229 -> count-matched n_max 1229
+  enc1: working 2560, self 1358, task 1202 -> count-matched n_max 1202
+  enc2: working 2560, self 1307, task 1253 -> count-matched n_max 1253
+  enc3: working 2560, self 1575, task 985 -> count-matched n_max 985
+  dec0: working 2560, self 1497, task 1063 -> count-matched n_max 1063
+  dec1: working 2560, self 965, task 1595 -> count-matched n_max 965
+  dec2: working 2560, self 1022, task 1538 -> count-matched n_max 1022
+  dec3: working 2560, self 1864, task 696 -> count-matched n_max 696
+  self found in 9s
+  next language = hi (phase 13 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+
+===== Thu 09:12 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out train_next/hi_indic_s3/p014 --part train --task next --model hi_indic_s3_p14=v19_hi_indic_s3:14 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+
+===== Thu 09:12 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out train_next/hi_indic_s3/p016 --part train --task next --model hi_indic_s3_p16=v19_hi_indic_s3:16 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+start model: hi_indic_s3_p14 = v19_hi_indic_s3 phase 14 (last trained on gu) | languages hi, gu, pa
+start model: hi_indic_s3_p16 = v19_hi_indic_s3 phase 16 (last trained on hi) | languages hi, gu, pa
+  hi_indic_s3_p6 | next | none    | none      | seed 0 | 0 neurons | loss 3.907 -> 1.660 | chrF 23.8 -> 49.2 | 132s | left in this call: 2 runs, about 4 min
+
+===== Thu 09:12 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out train_next/hi_indic_s3/p018 --part train --task next --model hi_indic_s3_p18=v19_hi_indic_s3:18 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+  enc0: working 2560, self 1342, task 1218 -> count-matched n_max 1218
+  enc1: working 2560, self 1369, task 1191 -> count-matched n_max 1191
+  enc2: working 2560, self 1280, task 1280 -> count-matched n_max 1280
+  enc3: working 2560, self 1539, task 1021 -> count-matched n_max 1021
+  dec0: working 2560, self 1617, task 943 -> count-matched n_max 943
+  dec1: working 2560, self 1044, task 1516 -> count-matched n_max 1044
+  dec2: working 2560, self 962, task 1598 -> count-matched n_max 962
+  dec3: working 2560, self 1756, task 804 -> count-matched n_max 804
+  self found in 8s
+  next language = pa (phase 15 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  enc0: working 2560, self 1295, task 1265 -> count-matched n_max 1265
+  enc1: working 2560, self 1293, task 1267 -> count-matched n_max 1267
+  enc2: working 2560, self 1306, task 1254 -> count-matched n_max 1254
+  enc3: working 2560, self 1555, task 1005 -> count-matched n_max 1005
+  dec0: working 2560, self 1630, task 930 -> count-matched n_max 930
+  dec1: working 2560, self 937, task 1623 -> count-matched n_max 937
+  dec2: working 2560, self 999, task 1561 -> count-matched n_max 999
+  dec3: working 2560, self 1757, task 803 -> count-matched n_max 803
+  self found in 9s
+  next language = gu (phase 17 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+start model: hi_indic_s3_p18 = v19_hi_indic_s3 phase 18 (last trained on pa) | languages hi, gu, pa
+  hi_indic_s3_p4 | next | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 7.088 -> 1.972 | chrF 0.3 -> 40.5 | 123s | left in this call: 1 runs, about 2 min
+  hi_indic_s3_p8 | next | none    | none      | seed 0 | 0 neurons | loss 4.161 -> 1.765 | chrF 12.8 -> 43.6 | 132s | left in this call: 2 runs, about 4 min
+  enc0: working 2560, self 1289, task 1271 -> count-matched n_max 1271
+  enc1: working 2560, self 1329, task 1231 -> count-matched n_max 1231
+  enc2: working 2560, self 1285, task 1275 -> count-matched n_max 1275
+  enc3: working 2560, self 1566, task 994 -> count-matched n_max 994
+  dec0: working 2560, self 1514, task 1046 -> count-matched n_max 1046
+  dec1: working 2560, self 956, task 1604 -> count-matched n_max 956
+  dec2: working 2560, self 955, task 1605 -> count-matched n_max 955
+  dec3: working 2560, self 1837, task 723 -> count-matched n_max 723
+  self found in 8s
+  next language = hi (phase 19 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+[W1203 09:12:41.444952874 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2004877312 bytes (free: 1514536960, total: 33670758400).
+
+===== Thu 09:12 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out train_next/hi_indic_s3/p020 --part train --task next --model hi_indic_s3_p20=v19_hi_indic_s3:20 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+
+===== Thu 09:12 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out train_next/hi_indic_s3/p022 --part train --task next --model hi_indic_s3_p22=v19_hi_indic_s3:22 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+[W1203 09:12:53.158854575 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2004877312 bytes (free: 1789198336, total: 33670758400).
+start model: hi_indic_s3_p20 = v19_hi_indic_s3 phase 20 (last trained on gu) | languages hi, gu, pa
+start model: hi_indic_s3_p22 = v19_hi_indic_s3 phase 22 (last trained on hi) | languages hi, gu, pa
+  enc0: working 2560, self 1391, task 1169 -> count-matched n_max 1169
+  enc1: working 2560, self 1332, task 1228 -> count-matched n_max 1228
+  enc2: working 2560, self 1224, task 1336 -> count-matched n_max 1224
+  enc3: working 2560, self 1484, task 1076 -> count-matched n_max 1076
+  dec0: working 2560, self 1667, task 893 -> count-matched n_max 893
+  dec1: working 2560, self 955, task 1605 -> count-matched n_max 955
+  dec2: working 2560, self 969, task 1591 -> count-matched n_max 969
+  dec3: working 2560, self 1741, task 819 -> count-matched n_max 819
+  self found in 11s
+  enc0: working 2560, self 1327, task 1233 -> count-matched n_max 1233
+  enc1: working 2560, self 1345, task 1215 -> count-matched n_max 1215
+  enc2: working 2560, self 1260, task 1300 -> count-matched n_max 1260
+  enc3: working 2560, self 1430, task 1130 -> count-matched n_max 1130
+  dec0: working 2560, self 1691, task 869 -> count-matched n_max 869
+  dec1: working 2560, self 987, task 1573 -> count-matched n_max 987
+  dec2: working 2560, self 950, task 1610 -> count-matched n_max 950
+  dec3: working 2560, self 1738, task 822 -> count-matched n_max 822
+  self found in 11s
+  next language = gu (phase 23 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  next language = pa (phase 21 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+[W1203 09:13:14.926908734 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2015363072 bytes (free: 1342504960, total: 33670758400).
+
+===== Thu 09:13 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out train_next/hi_indic_s3/p024 --part train --task next --model hi_indic_s3_p24=v19_hi_indic_s3:24 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+
+===== Thu 09:13 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out train_next/hi_indic_s3/p026 --part train --task next --model hi_indic_s3_p26=v19_hi_indic_s3:26 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+start model: hi_indic_s3_p24 = v19_hi_indic_s3 phase 24 (last trained on pa) | languages hi, gu, pa
+start model: hi_indic_s3_p26 = v19_hi_indic_s3 phase 26 (last trained on gu) | languages hi, gu, pa
+  hi_indic_s3_p10 | next | none    | none      | seed 0 | 0 neurons | loss 4.345 -> 1.826 | chrF 15.1 -> 41.5 | 143s | left in this call: 2 runs, about 5 min
+[W1203 09:13:21.917809522 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2015363072 bytes (free: 1998913536, total: 33670758400).
+[W1203 09:13:25.428458660 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1958739968 bytes (free: 694484992, total: 33670758400).
+[W1203 09:13:25.515126059 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2015363072 bytes (free: 1833238528, total: 33670758400).
+  enc0: working 2560, self 1349, task 1211 -> count-matched n_max 1211
+  enc1: working 2560, self 1273, task 1287 -> count-matched n_max 1273
+  enc2: working 2560, self 1136, task 1424 -> count-matched n_max 1136
+  enc3: working 2560, self 1374, task 1186 -> count-matched n_max 1186
+  dec0: working 2560, self 1556, task 1004 -> count-matched n_max 1004
+  dec1: working 2560, self 966, task 1594 -> count-matched n_max 966
+  dec2: working 2560, self 874, task 1686 -> count-matched n_max 874
+  dec3: working 2560, self 1691, task 869 -> count-matched n_max 869
+  self found in 8s
+  next language = pa (phase 27 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  enc0: working 2560, self 1406, task 1154 -> count-matched n_max 1154
+  enc1: working 2560, self 1316, task 1244 -> count-matched n_max 1244
+  enc2: working 2560, self 1219, task 1341 -> count-matched n_max 1219
+  enc3: working 2560, self 1486, task 1074 -> count-matched n_max 1074
+  dec0: working 2560, self 1530, task 1030 -> count-matched n_max 1030
+  dec1: working 2560, self 938, task 1622 -> count-matched n_max 938
+  dec2: working 2560, self 950, task 1610 -> count-matched n_max 950
+  dec3: working 2560, self 1803, task 757 -> count-matched n_max 757
+  self found in 9s
+  next language = hi (phase 25 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+[W1203 09:13:34.935521103 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2015363072 bytes (free: 1030029312, total: 33670758400).
+[W1203 09:13:36.554549153 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2004877312 bytes (free: 1443168256, total: 33670758400).
+
+===== Thu 09:13 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out train_next/hi_indic_s3/p028 --part train --task next --model hi_indic_s3_p28=v19_hi_indic_s3:28 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+start model: hi_indic_s3_p28 = v19_hi_indic_s3 phase 28 (last trained on hi) | languages hi, gu, pa
+  hi_indic_s3_p12 | next | none    | none      | seed 0 | 0 neurons | loss 3.713 -> 1.572 | chrF 27.6 -> 49.2 | 112s | left in this call: 2 runs, about 4 min
+  enc0: working 2560, self 1394, task 1166 -> count-matched n_max 1166
+  enc1: working 2560, self 1306, task 1254 -> count-matched n_max 1254
+  enc2: working 2560, self 1144, task 1416 -> count-matched n_max 1144
+  enc3: working 2560, self 1454, task 1106 -> count-matched n_max 1106
+  dec0: working 2560, self 1678, task 882 -> count-matched n_max 882
+  dec1: working 2560, self 873, task 1687 -> count-matched n_max 873
+  dec2: working 2560, self 918, task 1642 -> count-matched n_max 918
+  dec3: working 2560, self 1724, task 836 -> count-matched n_max 836
+  self found in 9s
+  next language = gu (phase 29 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  hi_indic_s3_p6 | next | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 7.477 -> 1.757 | chrF 4.9 -> 46.8 | 126s | left in this call: 1 runs, about 2 min
+[W1203 09:14:23.675235045 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2004877312 bytes (free: 356843520, total: 33670758400).
+  hi_indic_s3_p8 | next | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 7.192 -> 1.832 | chrF 2.8 -> 42.8 | 127s | left in this call: 1 runs, about 2 min
+  hi_indic_s3_p4 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 6.513 -> 1.949 | chrF 4.1 -> 41.6 | 142s | left in this call: 0 runs, about 0 min
+done
+  hi_indic_s3_p16 | next | none    | none      | seed 0 | 0 neurons | loss 4.023 -> 1.785 | chrF 17.0 -> 42.3 | 140s | left in this call: 2 runs, about 5 min
+
+===== Thu 09:14 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out train_next/hi_indic_s3/p030 --part train --task next --model hi_indic_s3_p30=v19_hi_indic_s3:30 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+
+===== Thu 09:14 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out heldout_indonesian/hi_indic_s3/p004 --part train --task indonesian --model hi_indic_s3_p4=v19_hi_indic_s3:4 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+  hi_indic_s3_p14 | next | none    | none      | seed 0 | 0 neurons | loss 3.738 -> 1.725 | chrF 20.9 -> 44.5 | 143s | left in this call: 2 runs, about 5 min
+start model: hi_indic_s3_p4 = v19_hi_indic_s3 phase 4 (last trained on hi) | languages hi, gu, pa
+start model: hi_indic_s3_p30 = v19_hi_indic_s3 phase 30 (last trained on pa) | languages hi, gu, pa
+  hi_indic_s3_p18 | next | none    | none      | seed 0 | 0 neurons | loss 3.526 -> 1.509 | chrF 30.3 -> 49.4 | 138s | left in this call: 2 runs, about 5 min
+[W1203 09:14:57.761252454 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1994391552 bytes (free: 50659328, total: 33670758400).
+  enc0: working 2560, self 1411, task 1149 -> count-matched n_max 1149
+  enc1: working 2560, self 1385, task 1175 -> count-matched n_max 1175
+  enc2: working 2560, self 1460, task 1100 -> count-matched n_max 1100
+  enc3: working 2560, self 1744, task 816 -> count-matched n_max 816
+  dec0: working 2560, self 1546, task 1014 -> count-matched n_max 1014
+  dec1: working 2560, self 1082, task 1478 -> count-matched n_max 1082
+  dec2: working 2560, self 1187, task 1373 -> count-matched n_max 1187
+  dec3: working 2560, self 1796, task 764 -> count-matched n_max 764
+  self found in 10s
+  enc0: working 2560, self 1401, task 1159 -> count-matched n_max 1159
+  enc1: working 2560, self 1379, task 1181 -> count-matched n_max 1181
+  enc2: working 2560, self 1125, task 1435 -> count-matched n_max 1125
+  enc3: working 2560, self 1430, task 1130 -> count-matched n_max 1130
+  dec0: working 2560, self 1581, task 979 -> count-matched n_max 979
+  dec1: working 2560, self 903, task 1657 -> count-matched n_max 903
+  dec2: working 2560, self 913, task 1647 -> count-matched n_max 913
+  dec3: working 2560, self 1787, task 773 -> count-matched n_max 773
+  self found in 11s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  next language = hi (phase 31 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  hi_indic_s3_p20 | next | none    | none      | seed 0 | 0 neurons | loss 3.652 -> 1.703 | chrF 22.1 -> 44.7 | 119s | left in this call: 2 runs, about 4 min
+[W1203 09:15:15.192628923 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2004877312 bytes (free: 1688469504, total: 33670758400).
+  hi_indic_s3_p10 | next | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 7.090 -> 1.899 | chrF 1.9 -> 40.2 | 121s | left in this call: 1 runs, about 2 min
+
+===== Thu 09:15 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out heldout_turkish/hi_indic_s3/p004 --part train --task turkish --model hi_indic_s3_p4=v19_hi_indic_s3:4 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+[W1203 09:15:27.055896885 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2004877312 bytes (free: 1963196416, total: 33670758400).
+  hi_indic_s3_p22 | next | none    | none      | seed 0 | 0 neurons | loss 3.924 -> 1.767 | chrF 21.9 -> 42.6 | 138s | left in this call: 2 runs, about 5 min
+[W1203 09:15:29.547380675 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1992294400 bytes (free: 1097138176, total: 33670758400).
+[W1203 09:15:29.809364482 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2015363072 bytes (free: 1977942016, total: 33670758400).
+start model: hi_indic_s3_p4 = v19_hi_indic_s3 phase 4 (last trained on hi) | languages hi, gu, pa
+[W1203 09:15:34.745662543 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1023410176 bytes (free: 996474880, total: 33670758400).
+[W1203 09:15:35.591049730 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1025507328 bytes (free: 42270720, total: 33670758400).
+  enc0: working 2560, self 1411, task 1149 -> count-matched n_max 1149
+  enc1: working 2560, self 1385, task 1175 -> count-matched n_max 1175
+  enc2: working 2560, self 1460, task 1100 -> count-matched n_max 1100
+  enc3: working 2560, self 1744, task 816 -> count-matched n_max 816
+  dec0: working 2560, self 1546, task 1014 -> count-matched n_max 1014
+  dec1: working 2560, self 1082, task 1478 -> count-matched n_max 1082
+  dec2: working 2560, self 1187, task 1373 -> count-matched n_max 1187
+  dec3: working 2560, self 1796, task 764 -> count-matched n_max 764
+  self found in 9s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+[W1203 09:15:41.977343604 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1958739968 bytes (free: 1061486592, total: 33670758400).
+[W1203 09:15:41.078117173 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2015363072 bytes (free: 153419776, total: 33670758400).
+
+===== Thu 09:15 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out heldout_finnish/hi_indic_s3/p004 --part train --task finnish --model hi_indic_s3_p4=v19_hi_indic_s3:4 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: hi_indic_s3_p4 = v19_hi_indic_s3 phase 4 (last trained on hi) | languages hi, gu, pa
+  enc0: working 2560, self 1411, task 1149 -> count-matched n_max 1149
+  enc1: working 2560, self 1385, task 1175 -> count-matched n_max 1175
+  enc2: working 2560, self 1460, task 1100 -> count-matched n_max 1100
+  enc3: working 2560, self 1744, task 816 -> count-matched n_max 816
+  dec0: working 2560, self 1546, task 1014 -> count-matched n_max 1014
+  dec1: working 2560, self 1082, task 1478 -> count-matched n_max 1082
+  dec2: working 2560, self 1187, task 1373 -> count-matched n_max 1187
+  dec3: working 2560, self 1796, task 764 -> count-matched n_max 764
+  self found in 8s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  hi_indic_s3_p24 | next | none    | none      | seed 0 | 0 neurons | loss 3.623 -> 1.509 | chrF 29.7 -> 49.4 | 141s | left in this call: 2 runs, about 5 min
+  hi_indic_s3_p26 | next | none    | none      | seed 0 | 0 neurons | loss 3.782 -> 1.706 | chrF 20.6 -> 44.5 | 142s | left in this call: 2 runs, about 5 min
+  hi_indic_s3_p12 | next | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 7.568 -> 1.689 | chrF 4.5 -> 48.0 | 134s | left in this call: 1 runs, about 2 min
+  hi_indic_s3_p28 | next | none    | none      | seed 0 | 0 neurons | loss 4.093 -> 1.765 | chrF 20.6 -> 43.1 | 141s | left in this call: 2 runs, about 5 min
+[W1203 09:16:35.548191549 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2015363072 bytes (free: 1759838208, total: 33670758400).
+  hi_indic_s3_p6 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 7.068 -> 1.736 | chrF 2.9 -> 48.3 | 138s | left in this call: 0 runs, about 0 min
+done
+
+===== Thu 09:16 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out heldout_korean/hi_indic_s3/p004 --part train --task korean --model hi_indic_s3_p4=v19_hi_indic_s3:4 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+[W1203 09:16:47.043176286 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2015363072 bytes (free: 845479936, total: 33670758400).
+  hi_indic_s3_p16 | next | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 7.221 -> 1.863 | chrF 0.2 -> 41.5 | 119s | left in this call: 1 runs, about 2 min
+start model: hi_indic_s3_p4 = v19_hi_indic_s3 phase 4 (last trained on hi) | languages hi, gu, pa
+  hi_indic_s3_p8 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 6.895 -> 1.824 | chrF 0.4 -> 42.1 | 138s | left in this call: 0 runs, about 0 min
+done
+
+===== Thu 09:16 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out heldout_indonesian/hi_indic_s3/p008 --part train --task indonesian --model hi_indic_s3_p8=v19_hi_indic_s3:8 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+  hi_indic_s3_p14 | next | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 7.084 -> 1.797 | chrF 4.8 -> 43.1 | 126s | left in this call: 1 runs, about 2 min
+  enc0: working 2560, self 1411, task 1149 -> count-matched n_max 1149
+  enc1: working 2560, self 1385, task 1175 -> count-matched n_max 1175
+  enc2: working 2560, self 1460, task 1100 -> count-matched n_max 1100
+  enc3: working 2560, self 1744, task 816 -> count-matched n_max 816
+  dec0: working 2560, self 1546, task 1014 -> count-matched n_max 1014
+  dec1: working 2560, self 1082, task 1478 -> count-matched n_max 1082
+  dec2: working 2560, self 1187, task 1373 -> count-matched n_max 1187
+  dec3: working 2560, self 1796, task 764 -> count-matched n_max 764
+  self found in 9s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+start model: hi_indic_s3_p8 = v19_hi_indic_s3 phase 8 (last trained on gu) | languages hi, gu, pa
+  hi_indic_s3_p18 | next | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 7.598 -> 1.656 | chrF 0.2 -> 48.0 | 127s | left in this call: 1 runs, about 2 min
+  enc0: working 2560, self 1403, task 1157 -> count-matched n_max 1157
+  enc1: working 2560, self 1345, task 1215 -> count-matched n_max 1215
+  enc2: working 2560, self 1360, task 1200 -> count-matched n_max 1200
+  enc3: working 2560, self 1654, task 906 -> count-matched n_max 906
+  dec0: working 2560, self 1651, task 909 -> count-matched n_max 909
+  dec1: working 2560, self 1052, task 1508 -> count-matched n_max 1052
+  dec2: working 2560, self 1099, task 1461 -> count-matched n_max 1099
+  dec3: working 2560, self 1763, task 797 -> count-matched n_max 797
+  self found in 8s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  hi_indic_s3_p20 | next | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 7.391 -> 1.782 | chrF 1.9 -> 43.1 | 138s | left in this call: 1 runs, about 2 min
+  hi_indic_s3_p30 | next | none    | none      | seed 0 | 0 neurons | loss 3.475 -> 1.478 | chrF 30.7 -> 49.1 | 140s | left in this call: 2 runs, about 5 min
+[W1203 09:17:33.564359394 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1994391552 bytes (free: 161742848, total: 33670758400).
+  hi_indic_s3_p22 | next | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 7.440 -> 1.847 | chrF 1.8 -> 41.7 | 136s | left in this call: 1 runs, about 2 min
+  hi_indic_s3_p10 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 7.280 -> 1.879 | chrF 1.8 -> 41.3 | 144s | left in this call: 0 runs, about 0 min
+done
+[W1203 09:17:45.732592471 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2015363072 bytes (free: 1321533440, total: 33670758400).
+  hi_indic_s3_p4 | indonesian | none    | none      | seed 0 | 0 neurons | loss 8.932 -> 1.892 | chrF 1.4 -> 50.7 | 159s | left in this call: 2 runs, about 5 min
+
+===== Thu 09:17 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out heldout_turkish/hi_indic_s3/p008 --part train --task turkish --model hi_indic_s3_p8=v19_hi_indic_s3:8 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+[W1203 09:17:51.472138400 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1025507328 bytes (free: 92602368, total: 33670758400).
+start model: hi_indic_s3_p8 = v19_hi_indic_s3 phase 8 (last trained on gu) | languages hi, gu, pa
+[W1203 09:17:56.857975827 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1958739968 bytes (free: 1111818240, total: 33670758400).
+[W1203 09:17:57.941061640 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2015363072 bytes (free: 1222967296, total: 33670758400).
+  enc0: working 2560, self 1403, task 1157 -> count-matched n_max 1157
+  enc1: working 2560, self 1345, task 1215 -> count-matched n_max 1215
+  enc2: working 2560, self 1360, task 1200 -> count-matched n_max 1200
+  enc3: working 2560, self 1654, task 906 -> count-matched n_max 906
+  dec0: working 2560, self 1651, task 909 -> count-matched n_max 909
+  dec1: working 2560, self 1052, task 1508 -> count-matched n_max 1052
+  dec2: working 2560, self 1099, task 1461 -> count-matched n_max 1099
+  dec3: working 2560, self 1763, task 797 -> count-matched n_max 797
+  self found in 9s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  hi_indic_s3_p4 | turkish | none    | none      | seed 0 | 0 neurons | loss 8.999 -> 2.337 | chrF 1.2 -> 37.8 | 151s | left in this call: 2 runs, about 5 min
+  hi_indic_s3_p24 | next | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 7.780 -> 1.643 | chrF 3.5 -> 48.0 | 141s | left in this call: 1 runs, about 2 min
+[W1203 09:18:16.842188067 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1994391552 bytes (free: 457506816, total: 33670758400).
+  hi_indic_s3_p26 | next | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 7.194 -> 1.784 | chrF 0.1 -> 42.1 | 142s | left in this call: 1 runs, about 2 min
+  hi_indic_s3_p12 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 6.933 -> 1.669 | chrF 4.1 -> 48.9 | 134s | left in this call: 0 runs, about 0 min
+done
+
+===== Thu 09:18 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out heldout_finnish/hi_indic_s3/p008 --part train --task finnish --model hi_indic_s3_p8=v19_hi_indic_s3:8 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+  hi_indic_s3_p4 | finnish | none    | none      | seed 0 | 0 neurons | loss 9.050 -> 2.478 | chrF 1.3 -> 37.5 | 160s | left in this call: 2 runs, about 5 min
+start model: hi_indic_s3_p8 = v19_hi_indic_s3 phase 8 (last trained on gu) | languages hi, gu, pa
+  enc0: working 2560, self 1403, task 1157 -> count-matched n_max 1157
+  enc1: working 2560, self 1345, task 1215 -> count-matched n_max 1215
+  enc2: working 2560, self 1360, task 1200 -> count-matched n_max 1200
+  enc3: working 2560, self 1654, task 906 -> count-matched n_max 906
+  dec0: working 2560, self 1651, task 909 -> count-matched n_max 909
+  dec1: working 2560, self 1052, task 1508 -> count-matched n_max 1052
+  dec2: working 2560, self 1099, task 1461 -> count-matched n_max 1099
+  dec3: working 2560, self 1763, task 797 -> count-matched n_max 797
+  self found in 9s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  hi_indic_s3_p28 | next | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 7.193 -> 1.846 | chrF 1.3 -> 41.7 | 141s | left in this call: 1 runs, about 2 min
+  hi_indic_s3_p16 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 6.697 -> 1.848 | chrF 3.2 -> 41.8 | 140s | left in this call: 0 runs, about 0 min
+done
+
+===== Thu 09:19 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out heldout_korean/hi_indic_s3/p008 --part train --task korean --model hi_indic_s3_p8=v19_hi_indic_s3:8 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+  hi_indic_s3_p14 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 6.709 -> 1.788 | chrF 2.2 -> 43.1 | 134s | left in this call: 0 runs, about 0 min
+done
+  hi_indic_s3_p18 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 7.404 -> 1.624 | chrF 4.4 -> 48.2 | 129s | left in this call: 0 runs, about 0 min
+done
+start model: hi_indic_s3_p8 = v19_hi_indic_s3 phase 8 (last trained on gu) | languages hi, gu, pa
+
+===== Thu 09:19 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out heldout_indonesian/hi_indic_s3/p012 --part train --task indonesian --model hi_indic_s3_p12=v19_hi_indic_s3:12 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+
+===== Thu 09:19 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out heldout_turkish/hi_indic_s3/p012 --part train --task turkish --model hi_indic_s3_p12=v19_hi_indic_s3:12 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: hi_indic_s3_p12 = v19_hi_indic_s3 phase 12 (last trained on pa) | languages hi, gu, pa
+start model: hi_indic_s3_p12 = v19_hi_indic_s3 phase 12 (last trained on pa) | languages hi, gu, pa
+  enc0: working 2560, self 1403, task 1157 -> count-matched n_max 1157
+  enc1: working 2560, self 1345, task 1215 -> count-matched n_max 1215
+  enc2: working 2560, self 1360, task 1200 -> count-matched n_max 1200
+  enc3: working 2560, self 1654, task 906 -> count-matched n_max 906
+  dec0: working 2560, self 1651, task 909 -> count-matched n_max 909
+  dec1: working 2560, self 1052, task 1508 -> count-matched n_max 1052
+  dec2: working 2560, self 1099, task 1461 -> count-matched n_max 1099
+  dec3: working 2560, self 1763, task 797 -> count-matched n_max 797
+  self found in 9s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  enc0: working 2560, self 1331, task 1229 -> count-matched n_max 1229
+  enc1: working 2560, self 1358, task 1202 -> count-matched n_max 1202
+  enc2: working 2560, self 1307, task 1253 -> count-matched n_max 1253
+  enc3: working 2560, self 1575, task 985 -> count-matched n_max 985
+  dec0: working 2560, self 1497, task 1063 -> count-matched n_max 1063
+  dec1: working 2560, self 965, task 1595 -> count-matched n_max 965
+  dec2: working 2560, self 1022, task 1538 -> count-matched n_max 1022
+  dec3: working 2560, self 1864, task 696 -> count-matched n_max 696
+  self found in 10s
+  enc0: working 2560, self 1331, task 1229 -> count-matched n_max 1229
+  enc1: working 2560, self 1358, task 1202 -> count-matched n_max 1202
+  enc2: working 2560, self 1307, task 1253 -> count-matched n_max 1253
+  enc3: working 2560, self 1575, task 985 -> count-matched n_max 985
+  dec0: working 2560, self 1497, task 1063 -> count-matched n_max 1063
+  dec1: working 2560, self 965, task 1595 -> count-matched n_max 965
+  dec2: working 2560, self 1022, task 1538 -> count-matched n_max 1022
+  dec3: working 2560, self 1864, task 696 -> count-matched n_max 696
+  self found in 10s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  hi_indic_s3_p4 | korean | none    | none      | seed 0 | 0 neurons | loss 9.708 -> 3.197 | chrF 0.9 -> 14.9 | 148s | left in this call: 2 runs, about 5 min
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  hi_indic_s3_p30 | next | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 7.597 -> 1.628 | chrF 0.2 -> 47.2 | 120s | left in this call: 1 runs, about 2 min
+  hi_indic_s3_p8 | indonesian | none    | none      | seed 0 | 0 neurons | loss 9.234 -> 1.888 | chrF 4.5 -> 50.0 | 143s | left in this call: 2 runs, about 5 min
+  hi_indic_s3_p22 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 6.702 -> 1.832 | chrF 3.7 -> 41.4 | 115s | left in this call: 0 runs, about 0 min
+done
+
+===== Thu 09:19 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out heldout_finnish/hi_indic_s3/p012 --part train --task finnish --model hi_indic_s3_p12=v19_hi_indic_s3:12 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: hi_indic_s3_p12 = v19_hi_indic_s3 phase 12 (last trained on pa) | languages hi, gu, pa
+  hi_indic_s3_p20 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 6.804 -> 1.763 | chrF 2.6 -> 44.6 | 138s | left in this call: 0 runs, about 0 min
+done
+
+===== Thu 09:19 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out heldout_korean/hi_indic_s3/p012 --part train --task korean --model hi_indic_s3_p12=v19_hi_indic_s3:12 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+  enc0: working 2560, self 1331, task 1229 -> count-matched n_max 1229
+  enc1: working 2560, self 1358, task 1202 -> count-matched n_max 1202
+  enc2: working 2560, self 1307, task 1253 -> count-matched n_max 1253
+  enc3: working 2560, self 1575, task 985 -> count-matched n_max 985
+  dec0: working 2560, self 1497, task 1063 -> count-matched n_max 1063
+  dec1: working 2560, self 965, task 1595 -> count-matched n_max 965
+  dec2: working 2560, self 1022, task 1538 -> count-matched n_max 1022
+  dec3: working 2560, self 1864, task 696 -> count-matched n_max 696
+  self found in 9s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+start model: hi_indic_s3_p12 = v19_hi_indic_s3 phase 12 (last trained on pa) | languages hi, gu, pa
+  enc0: working 2560, self 1331, task 1229 -> count-matched n_max 1229
+  enc1: working 2560, self 1358, task 1202 -> count-matched n_max 1202
+  enc2: working 2560, self 1307, task 1253 -> count-matched n_max 1253
+  enc3: working 2560, self 1575, task 985 -> count-matched n_max 985
+  dec0: working 2560, self 1497, task 1063 -> count-matched n_max 1063
+  dec1: working 2560, self 965, task 1595 -> count-matched n_max 965
+  dec2: working 2560, self 1022, task 1538 -> count-matched n_max 1022
+  dec3: working 2560, self 1864, task 696 -> count-matched n_max 696
+  self found in 9s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  hi_indic_s3_p4 | indonesian | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.404 -> 1.935 | chrF 4.7 -> 49.1 | 145s | left in this call: 1 runs, about 3 min
+  hi_indic_s3_p24 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 7.208 -> 1.625 | chrF 3.2 -> 48.2 | 140s | left in this call: 0 runs, about 0 min
+done
+  hi_indic_s3_p26 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 7.159 -> 1.763 | chrF 1.0 -> 43.1 | 141s | left in this call: 0 runs, about 0 min
+done
+
+===== Thu 09:20 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out heldout_indonesian/hi_indic_s3/p016 --part train --task indonesian --model hi_indic_s3_p16=v19_hi_indic_s3:16 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+
+===== Thu 09:20 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out heldout_turkish/hi_indic_s3/p016 --part train --task turkish --model hi_indic_s3_p16=v19_hi_indic_s3:16 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: hi_indic_s3_p16 = v19_hi_indic_s3 phase 16 (last trained on hi) | languages hi, gu, pa
+start model: hi_indic_s3_p16 = v19_hi_indic_s3 phase 16 (last trained on hi) | languages hi, gu, pa
+  hi_indic_s3_p8 | turkish | none    | none      | seed 0 | 0 neurons | loss 9.375 -> 2.331 | chrF 3.9 -> 36.9 | 163s | left in this call: 2 runs, about 5 min
+  hi_indic_s3_p28 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 6.849 -> 1.826 | chrF 0.0 -> 42.3 | 120s | left in this call: 0 runs, about 0 min
+done
+  hi_indic_s3_p4 | turkish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.445 -> 2.435 | chrF 3.8 -> 34.1 | 161s | left in this call: 1 runs, about 3 min
+  enc0: working 2560, self 1295, task 1265 -> count-matched n_max 1265
+  enc1: working 2560, self 1293, task 1267 -> count-matched n_max 1267
+  enc2: working 2560, self 1306, task 1254 -> count-matched n_max 1254
+  enc3: working 2560, self 1555, task 1005 -> count-matched n_max 1005
+  dec0: working 2560, self 1630, task 930 -> count-matched n_max 930
+  dec1: working 2560, self 937, task 1623 -> count-matched n_max 937
+  dec2: working 2560, self 999, task 1561 -> count-matched n_max 999
+  dec3: working 2560, self 1757, task 803 -> count-matched n_max 803
+  self found in 10s
+  enc0: working 2560, self 1295, task 1265 -> count-matched n_max 1265
+  enc1: working 2560, self 1293, task 1267 -> count-matched n_max 1267
+  enc2: working 2560, self 1306, task 1254 -> count-matched n_max 1254
+  enc3: working 2560, self 1555, task 1005 -> count-matched n_max 1005
+  dec0: working 2560, self 1630, task 930 -> count-matched n_max 930
+  dec1: working 2560, self 937, task 1623 -> count-matched n_max 937
+  dec2: working 2560, self 999, task 1561 -> count-matched n_max 999
+  dec3: working 2560, self 1757, task 803 -> count-matched n_max 803
+  self found in 10s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+
+===== Thu 09:20 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out heldout_finnish/hi_indic_s3/p016 --part train --task finnish --model hi_indic_s3_p16=v19_hi_indic_s3:16 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: hi_indic_s3_p16 = v19_hi_indic_s3 phase 16 (last trained on hi) | languages hi, gu, pa
+  enc0: working 2560, self 1295, task 1265 -> count-matched n_max 1265
+  enc1: working 2560, self 1293, task 1267 -> count-matched n_max 1267
+  enc2: working 2560, self 1306, task 1254 -> count-matched n_max 1254
+  enc3: working 2560, self 1555, task 1005 -> count-matched n_max 1005
+  dec0: working 2560, self 1630, task 930 -> count-matched n_max 930
+  dec1: working 2560, self 937, task 1623 -> count-matched n_max 937
+  dec2: working 2560, self 999, task 1561 -> count-matched n_max 999
+  dec3: working 2560, self 1757, task 803 -> count-matched n_max 803
+  self found in 9s
+  hi_indic_s3_p8 | finnish | none    | none      | seed 0 | 0 neurons | loss 9.391 -> 2.487 | chrF 4.3 -> 37.6 | 136s | left in this call: 2 runs, about 5 min
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  hi_indic_s3_p4 | finnish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.324 -> 2.590 | chrF 4.7 -> 35.2 | 159s | left in this call: 1 runs, about 3 min
+  hi_indic_s3_p30 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 7.910 -> 1.593 | chrF 2.8 -> 47.6 | 140s | left in this call: 0 runs, about 0 min
+done
+
+===== Thu 09:21 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out heldout_korean/hi_indic_s3/p016 --part train --task korean --model hi_indic_s3_p16=v19_hi_indic_s3:16 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: hi_indic_s3_p16 = v19_hi_indic_s3 phase 16 (last trained on hi) | languages hi, gu, pa
+  hi_indic_s3_p8 | korean | none    | none      | seed 0 | 0 neurons | loss 9.933 -> 3.166 | chrF 0.5 -> 14.6 | 152s | left in this call: 2 runs, about 5 min
+  enc0: working 2560, self 1295, task 1265 -> count-matched n_max 1265
+  enc1: working 2560, self 1293, task 1267 -> count-matched n_max 1267
+  enc2: working 2560, self 1306, task 1254 -> count-matched n_max 1254
+  enc3: working 2560, self 1555, task 1005 -> count-matched n_max 1005
+  dec0: working 2560, self 1630, task 930 -> count-matched n_max 930
+  dec1: working 2560, self 937, task 1623 -> count-matched n_max 937
+  dec2: working 2560, self 999, task 1561 -> count-matched n_max 999
+  dec3: working 2560, self 1757, task 803 -> count-matched n_max 803
+  self found in 8s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  hi_indic_s3_p4 | korean | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.431 -> 3.343 | chrF 0.1 -> 11.7 | 161s | left in this call: 1 runs, about 3 min
+  hi_indic_s3_p12 | turkish | none    | none      | seed 0 | 0 neurons | loss 9.395 -> 2.308 | chrF 3.0 -> 37.5 | 162s | left in this call: 2 runs, about 5 min
+  hi_indic_s3_p8 | indonesian | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.630 -> 1.944 | chrF 7.5 -> 48.4 | 161s | left in this call: 1 runs, about 3 min
+  hi_indic_s3_p12 | indonesian | none    | none      | seed 0 | 0 neurons | loss 9.326 -> 1.878 | chrF 3.5 -> 51.6 | 165s | left in this call: 2 runs, about 6 min
+  hi_indic_s3_p12 | korean | none    | none      | seed 0 | 0 neurons | loss 10.008 -> 3.164 | chrF 0.3 -> 15.0 | 144s | left in this call: 2 runs, about 5 min
+  hi_indic_s3_p12 | finnish | none    | none      | seed 0 | 0 neurons | loss 9.362 -> 2.468 | chrF 3.3 -> 37.5 | 156s | left in this call: 2 runs, about 5 min
+  hi_indic_s3_p4 | indonesian | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 9.633 -> 1.910 | chrF 7.5 -> 49.8 | 162s | left in this call: 0 runs, about 0 min
+done
+
+===== Thu 09:23 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out heldout_indonesian/hi_indic_s3/p020 --part train --task indonesian --model hi_indic_s3_p20=v19_hi_indic_s3:20 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: hi_indic_s3_p20 = v19_hi_indic_s3 phase 20 (last trained on gu) | languages hi, gu, pa
+  enc0: working 2560, self 1327, task 1233 -> count-matched n_max 1233
+  enc1: working 2560, self 1345, task 1215 -> count-matched n_max 1215
+  enc2: working 2560, self 1260, task 1300 -> count-matched n_max 1260
+  enc3: working 2560, self 1430, task 1130 -> count-matched n_max 1130
+  dec0: working 2560, self 1691, task 869 -> count-matched n_max 869
+  dec1: working 2560, self 987, task 1573 -> count-matched n_max 987
+  dec2: working 2560, self 950, task 1610 -> count-matched n_max 950
+  dec3: working 2560, self 1738, task 822 -> count-matched n_max 822
+  self found in 10s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  hi_indic_s3_p8 | turkish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.573 -> 2.446 | chrF 6.6 -> 33.4 | 145s | left in this call: 1 runs, about 3 min
+  hi_indic_s3_p4 | turkish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 9.694 -> 2.388 | chrF 6.5 -> 36.5 | 160s | left in this call: 0 runs, about 0 min
+done
+
+===== Thu 09:23 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out heldout_turkish/hi_indic_s3/p020 --part train --task turkish --model hi_indic_s3_p20=v19_hi_indic_s3:20 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+  hi_indic_s3_p8 | finnish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.543 -> 2.601 | chrF 7.1 -> 35.4 | 154s | left in this call: 1 runs, about 2 min
+  hi_indic_s3_p16 | indonesian | none    | none      | seed 0 | 0 neurons | loss 9.295 -> 1.865 | chrF 3.3 -> 52.5 | 166s | left in this call: 2 runs, about 6 min
+  hi_indic_s3_p16 | turkish | none    | none      | seed 0 | 0 neurons | loss 9.372 -> 2.305 | chrF 3.0 -> 38.4 | 166s | left in this call: 2 runs, about 6 min
+start model: hi_indic_s3_p20 = v19_hi_indic_s3 phase 20 (last trained on gu) | languages hi, gu, pa
+  hi_indic_s3_p4 | finnish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 9.706 -> 2.515 | chrF 6.8 -> 36.8 | 150s | left in this call: 0 runs, about 0 min
+done
+
+===== Thu 09:23 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out heldout_finnish/hi_indic_s3/p020 --part train --task finnish --model hi_indic_s3_p20=v19_hi_indic_s3:20 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+  hi_indic_s3_p16 | finnish | none    | none      | seed 0 | 0 neurons | loss 9.435 -> 2.442 | chrF 3.4 -> 38.3 | 160s | left in this call: 2 runs, about 5 min
+  enc0: working 2560, self 1327, task 1233 -> count-matched n_max 1233
+  enc1: working 2560, self 1345, task 1215 -> count-matched n_max 1215
+  enc2: working 2560, self 1260, task 1300 -> count-matched n_max 1260
+  enc3: working 2560, self 1430, task 1130 -> count-matched n_max 1130
+  dec0: working 2560, self 1691, task 869 -> count-matched n_max 869
+  dec1: working 2560, self 987, task 1573 -> count-matched n_max 987
+  dec2: working 2560, self 950, task 1610 -> count-matched n_max 950
+  dec3: working 2560, self 1738, task 822 -> count-matched n_max 822
+  self found in 8s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+start model: hi_indic_s3_p20 = v19_hi_indic_s3 phase 20 (last trained on gu) | languages hi, gu, pa
+  enc0: working 2560, self 1327, task 1233 -> count-matched n_max 1233
+  enc1: working 2560, self 1345, task 1215 -> count-matched n_max 1215
+  enc2: working 2560, self 1260, task 1300 -> count-matched n_max 1260
+  enc3: working 2560, self 1430, task 1130 -> count-matched n_max 1130
+  dec0: working 2560, self 1691, task 869 -> count-matched n_max 869
+  dec1: working 2560, self 987, task 1573 -> count-matched n_max 987
+  dec2: working 2560, self 950, task 1610 -> count-matched n_max 950
+  dec3: working 2560, self 1738, task 822 -> count-matched n_max 822
+  self found in 7s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  hi_indic_s3_p8 | korean | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.819 -> 3.333 | chrF 0.2 -> 12.2 | 149s | left in this call: 1 runs, about 3 min
+  hi_indic_s3_p16 | korean | none    | none      | seed 0 | 0 neurons | loss 10.079 -> 3.102 | chrF 0.4 -> 15.9 | 161s | left in this call: 2 runs, about 5 min
+  hi_indic_s3_p12 | turkish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.525 -> 2.468 | chrF 4.7 -> 33.4 | 159s | left in this call: 1 runs, about 3 min
+  hi_indic_s3_p4 | korean | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.143 -> 3.262 | chrF 0.3 -> 13.3 | 164s | left in this call: 0 runs, about 0 min
+done
+  hi_indic_s3_p8 | indonesian | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.177 -> 1.928 | chrF 4.5 -> 49.2 | 162s | left in this call: 0 runs, about 0 min
+done
+  hi_indic_s3_p12 | indonesian | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.513 -> 1.950 | chrF 5.6 -> 48.9 | 160s | left in this call: 1 runs, about 3 min
+
+===== Thu 09:25 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out heldout_korean/hi_indic_s3/p020 --part train --task korean --model hi_indic_s3_p20=v19_hi_indic_s3:20 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+
+===== Thu 09:25 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out heldout_indonesian/hi_indic_s3/p024 --part train --task indonesian --model hi_indic_s3_p24=v19_hi_indic_s3:24 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: hi_indic_s3_p20 = v19_hi_indic_s3 phase 20 (last trained on gu) | languages hi, gu, pa
+start model: hi_indic_s3_p24 = v19_hi_indic_s3 phase 24 (last trained on pa) | languages hi, gu, pa
+  hi_indic_s3_p12 | finnish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.503 -> 2.640 | chrF 5.7 -> 34.9 | 154s | left in this call: 1 runs, about 3 min
+  hi_indic_s3_p12 | korean | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.735 -> 3.333 | chrF 0.2 -> 12.7 | 160s | left in this call: 1 runs, about 3 min
+  enc0: working 2560, self 1327, task 1233 -> count-matched n_max 1233
+  enc1: working 2560, self 1345, task 1215 -> count-matched n_max 1215
+  enc2: working 2560, self 1260, task 1300 -> count-matched n_max 1260
+  enc3: working 2560, self 1430, task 1130 -> count-matched n_max 1130
+  dec0: working 2560, self 1691, task 869 -> count-matched n_max 869
+  dec1: working 2560, self 987, task 1573 -> count-matched n_max 987
+  dec2: working 2560, self 950, task 1610 -> count-matched n_max 950
+  dec3: working 2560, self 1738, task 822 -> count-matched n_max 822
+  self found in 9s
+  enc0: working 2560, self 1406, task 1154 -> count-matched n_max 1154
+  enc1: working 2560, self 1316, task 1244 -> count-matched n_max 1244
+  enc2: working 2560, self 1219, task 1341 -> count-matched n_max 1219
+  enc3: working 2560, self 1486, task 1074 -> count-matched n_max 1074
+  dec0: working 2560, self 1530, task 1030 -> count-matched n_max 1030
+  dec1: working 2560, self 938, task 1622 -> count-matched n_max 938
+  dec2: working 2560, self 950, task 1610 -> count-matched n_max 950
+  dec3: working 2560, self 1803, task 757 -> count-matched n_max 757
+  self found in 10s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  hi_indic_s3_p8 | turkish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.336 -> 2.399 | chrF 4.0 -> 34.5 | 159s | left in this call: 0 runs, about 0 min
+done
+  hi_indic_s3_p20 | indonesian | none    | none      | seed 0 | 0 neurons | loss 9.567 -> 1.864 | chrF 4.7 -> 51.6 | 160s | left in this call: 2 runs, about 5 min
+
+===== Thu 09:26 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out heldout_turkish/hi_indic_s3/p024 --part train --task turkish --model hi_indic_s3_p24=v19_hi_indic_s3:24 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: hi_indic_s3_p24 = v19_hi_indic_s3 phase 24 (last trained on pa) | languages hi, gu, pa
+  enc0: working 2560, self 1406, task 1154 -> count-matched n_max 1154
+  enc1: working 2560, self 1316, task 1244 -> count-matched n_max 1244
+  enc2: working 2560, self 1219, task 1341 -> count-matched n_max 1219
+  enc3: working 2560, self 1486, task 1074 -> count-matched n_max 1074
+  dec0: working 2560, self 1530, task 1030 -> count-matched n_max 1030
+  dec1: working 2560, self 938, task 1622 -> count-matched n_max 938
+  dec2: working 2560, self 950, task 1610 -> count-matched n_max 950
+  dec3: working 2560, self 1803, task 757 -> count-matched n_max 757
+  self found in 9s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  hi_indic_s3_p8 | finnish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.195 -> 2.548 | chrF 4.6 -> 35.7 | 155s | left in this call: 0 runs, about 0 min
+done
+
+===== Thu 09:26 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out heldout_finnish/hi_indic_s3/p024 --part train --task finnish --model hi_indic_s3_p24=v19_hi_indic_s3:24 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: hi_indic_s3_p24 = v19_hi_indic_s3 phase 24 (last trained on pa) | languages hi, gu, pa
+  hi_indic_s3_p16 | indonesian | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 11.230 -> 1.936 | chrF 5.2 -> 49.3 | 166s | left in this call: 1 runs, about 3 min
+  hi_indic_s3_p16 | turkish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 11.281 -> 2.470 | chrF 4.3 -> 32.8 | 166s | left in this call: 1 runs, about 3 min
+  hi_indic_s3_p16 | finnish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 11.411 -> 2.616 | chrF 5.0 -> 35.4 | 158s | left in this call: 1 runs, about 3 min
+  hi_indic_s3_p20 | turkish | none    | none      | seed 0 | 0 neurons | loss 9.778 -> 2.311 | chrF 4.2 -> 38.5 | 154s | left in this call: 2 runs, about 5 min
+  enc0: working 2560, self 1406, task 1154 -> count-matched n_max 1154
+  enc1: working 2560, self 1316, task 1244 -> count-matched n_max 1244
+  enc2: working 2560, self 1219, task 1341 -> count-matched n_max 1219
+  enc3: working 2560, self 1486, task 1074 -> count-matched n_max 1074
+  dec0: working 2560, self 1530, task 1030 -> count-matched n_max 1030
+  dec1: working 2560, self 938, task 1622 -> count-matched n_max 938
+  dec2: working 2560, self 950, task 1610 -> count-matched n_max 950
+  dec3: working 2560, self 1803, task 757 -> count-matched n_max 757
+  self found in 10s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  hi_indic_s3_p20 | finnish | none    | none      | seed 0 | 0 neurons | loss 9.758 -> 2.453 | chrF 4.5 -> 38.8 | 159s | left in this call: 2 runs, about 5 min
+  hi_indic_s3_p8 | korean | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.874 -> 3.269 | chrF 0.2 -> 13.6 | 160s | left in this call: 0 runs, about 0 min
+done
+
+===== Thu 09:27 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out heldout_korean/hi_indic_s3/p024 --part train --task korean --model hi_indic_s3_p24=v19_hi_indic_s3:24 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: hi_indic_s3_p24 = v19_hi_indic_s3 phase 24 (last trained on pa) | languages hi, gu, pa
+  hi_indic_s3_p12 | turkish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.799 -> 2.374 | chrF 5.7 -> 35.8 | 141s | left in this call: 0 runs, about 0 min
+done
+
+===== Thu 09:27 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out heldout_indonesian/hi_indic_s3/p028 --part train --task indonesian --model hi_indic_s3_p28=v19_hi_indic_s3:28 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+  hi_indic_s3_p12 | finnish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.767 -> 2.535 | chrF 6.2 -> 36.4 | 135s | left in this call: 0 runs, about 0 min
+done
+  hi_indic_s3_p16 | korean | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 11.441 -> 3.378 | chrF 0.1 -> 12.0 | 151s | left in this call: 1 runs, about 3 min
+  enc0: working 2560, self 1406, task 1154 -> count-matched n_max 1154
+  enc1: working 2560, self 1316, task 1244 -> count-matched n_max 1244
+  enc2: working 2560, self 1219, task 1341 -> count-matched n_max 1219
+  enc3: working 2560, self 1486, task 1074 -> count-matched n_max 1074
+  dec0: working 2560, self 1530, task 1030 -> count-matched n_max 1030
+  dec1: working 2560, self 938, task 1622 -> count-matched n_max 938
+  dec2: working 2560, self 950, task 1610 -> count-matched n_max 950
+  dec3: working 2560, self 1803, task 757 -> count-matched n_max 757
+  self found in 10s
+start model: hi_indic_s3_p28 = v19_hi_indic_s3 phase 28 (last trained on hi) | languages hi, gu, pa
+  hi_indic_s3_p12 | indonesian | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.894 -> 1.925 | chrF 7.2 -> 49.5 | 146s | left in this call: 0 runs, about 0 min
+done
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+
+===== Thu 09:27 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out heldout_turkish/hi_indic_s3/p028 --part train --task turkish --model hi_indic_s3_p28=v19_hi_indic_s3:28 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: hi_indic_s3_p28 = v19_hi_indic_s3 phase 28 (last trained on hi) | languages hi, gu, pa
+
+===== Thu 09:27 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out heldout_finnish/hi_indic_s3/p028 --part train --task finnish --model hi_indic_s3_p28=v19_hi_indic_s3:28 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: hi_indic_s3_p28 = v19_hi_indic_s3 phase 28 (last trained on hi) | languages hi, gu, pa
+  enc0: working 2560, self 1394, task 1166 -> count-matched n_max 1166
+  enc1: working 2560, self 1306, task 1254 -> count-matched n_max 1254
+  enc2: working 2560, self 1144, task 1416 -> count-matched n_max 1144
+  enc3: working 2560, self 1454, task 1106 -> count-matched n_max 1106
+  dec0: working 2560, self 1678, task 882 -> count-matched n_max 882
+  dec1: working 2560, self 873, task 1687 -> count-matched n_max 873
+  dec2: working 2560, self 918, task 1642 -> count-matched n_max 918
+  dec3: working 2560, self 1724, task 836 -> count-matched n_max 836
+  self found in 10s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  enc0: working 2560, self 1394, task 1166 -> count-matched n_max 1166
+  enc1: working 2560, self 1306, task 1254 -> count-matched n_max 1254
+  enc2: working 2560, self 1144, task 1416 -> count-matched n_max 1144
+  enc3: working 2560, self 1454, task 1106 -> count-matched n_max 1106
+  dec0: working 2560, self 1678, task 882 -> count-matched n_max 882
+  dec1: working 2560, self 873, task 1687 -> count-matched n_max 873
+  dec2: working 2560, self 918, task 1642 -> count-matched n_max 918
+  dec3: working 2560, self 1724, task 836 -> count-matched n_max 836
+  self found in 9s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  hi_indic_s3_p24 | indonesian | none    | none      | seed 0 | 0 neurons | loss 9.757 -> 1.880 | chrF 3.9 -> 51.0 | 142s | left in this call: 2 runs, about 5 min
+  enc0: working 2560, self 1394, task 1166 -> count-matched n_max 1166
+  enc1: working 2560, self 1306, task 1254 -> count-matched n_max 1254
+  enc2: working 2560, self 1144, task 1416 -> count-matched n_max 1144
+  enc3: working 2560, self 1454, task 1106 -> count-matched n_max 1106
+  dec0: working 2560, self 1678, task 882 -> count-matched n_max 882
+  dec1: working 2560, self 873, task 1687 -> count-matched n_max 873
+  dec2: working 2560, self 918, task 1642 -> count-matched n_max 918
+  dec3: working 2560, self 1724, task 836 -> count-matched n_max 836
+  self found in 10s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  hi_indic_s3_p20 | korean | none    | none      | seed 0 | 0 neurons | loss 10.413 -> 3.116 | chrF 0.2 -> 14.8 | 148s | left in this call: 2 runs, about 5 min
+  hi_indic_s3_p12 | korean | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 11.339 -> 3.232 | chrF 0.2 -> 13.6 | 161s | left in this call: 0 runs, about 0 min
+done
+
+===== Thu 09:27 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v19 --family hi_indic --tau 0.2 --fixed_n 640 --out heldout_korean/hi_indic_s3/p028 --part train --task korean --model hi_indic_s3_p28=v19_hi_indic_s3:28 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: hi_indic_s3_p28 = v19_hi_indic_s3 phase 28 (last trained on hi) | languages hi, gu, pa
+  enc0: working 2560, self 1394, task 1166 -> count-matched n_max 1166
+  enc1: working 2560, self 1306, task 1254 -> count-matched n_max 1254
+  enc2: working 2560, self 1144, task 1416 -> count-matched n_max 1144
+  enc3: working 2560, self 1454, task 1106 -> count-matched n_max 1106
+  dec0: working 2560, self 1678, task 882 -> count-matched n_max 882
+  dec1: working 2560, self 873, task 1687 -> count-matched n_max 873
+  dec2: working 2560, self 918, task 1642 -> count-matched n_max 918
+  dec3: working 2560, self 1724, task 836 -> count-matched n_max 836
+  self found in 11s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  hi_indic_s3_p20 | indonesian | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.982 -> 1.961 | chrF 5.6 -> 48.5 | 146s | left in this call: 1 runs, about 3 min
+  hi_indic_s3_p16 | finnish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.428 -> 2.537 | chrF 5.0 -> 36.6 | 138s | left in this call: 0 runs, about 0 min
+done
+  hi_indic_s3_p24 | finnish | none    | none      | seed 0 | 0 neurons | loss 9.799 -> 2.463 | chrF 3.9 -> 37.8 | 135s | left in this call: 2 runs, about 5 min
+  hi_indic_s3_p24 | turkish | none    | none      | seed 0 | 0 neurons | loss 9.845 -> 2.303 | chrF 3.3 -> 37.5 | 163s | left in this call: 2 runs, about 5 min
+  hi_indic_s3_p20 | turkish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.977 -> 2.463 | chrF 4.8 -> 32.5 | 163s | left in this call: 1 runs, about 3 min
+  hi_indic_s3_p16 | indonesian | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.654 -> 1.907 | chrF 4.8 -> 50.5 | 165s | left in this call: 0 runs, about 0 min
+done
+  hi_indic_s3_p16 | turkish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.604 -> 2.387 | chrF 4.6 -> 35.9 | 165s | left in this call: 0 runs, about 0 min
+done
+  hi_indic_s3_p20 | finnish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.906 -> 2.621 | chrF 5.6 -> 34.5 | 158s | left in this call: 1 runs, about 3 min
+  hi_indic_s3_p16 | korean | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 11.146 -> 3.203 | chrF 0.2 -> 14.5 | 155s | left in this call: 0 runs, about 0 min
+done
+  hi_indic_s3_p24 | korean | none    | none      | seed 0 | 0 neurons | loss 10.551 -> 3.133 | chrF 0.2 -> 15.5 | 157s | left in this call: 2 runs, about 5 min
+  hi_indic_s3_p24 | indonesian | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.932 -> 1.958 | chrF 5.4 -> 49.4 | 161s | left in this call: 1 runs, about 3 min
+  hi_indic_s3_p28 | indonesian | none    | none      | seed 0 | 0 neurons | loss 9.515 -> 1.861 | chrF 3.7 -> 51.9 | 164s | left in this call: 2 runs, about 5 min
+  hi_indic_s3_p28 | turkish | none    | none      | seed 0 | 0 neurons | loss 9.668 -> 2.296 | chrF 3.2 -> 37.6 | 160s | left in this call: 2 runs, about 5 min
+  hi_indic_s3_p20 | korean | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 11.202 -> 3.372 | chrF 0.2 -> 11.9 | 160s | left in this call: 1 runs, about 3 min
+  hi_indic_s3_p28 | finnish | none    | none      | seed 0 | 0 neurons | loss 9.723 -> 2.440 | chrF 3.4 -> 39.1 | 162s | left in this call: 2 runs, about 5 min
+  hi_indic_s3_p28 | korean | none    | none      | seed 0 | 0 neurons | loss 10.413 -> 3.091 | chrF 0.3 -> 16.3 | 143s | left in this call: 2 runs, about 5 min
+  hi_indic_s3_p20 | indonesian | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 11.135 -> 1.923 | chrF 4.0 -> 49.9 | 162s | left in this call: 0 runs, about 0 min
+done
+  hi_indic_s3_p24 | turkish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 11.013 -> 2.462 | chrF 4.6 -> 34.4 | 147s | left in this call: 1 runs, about 3 min
+  hi_indic_s3_p24 | finnish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 11.077 -> 2.637 | chrF 5.9 -> 35.4 | 154s | left in this call: 1 runs, about 2 min
+  hi_indic_s3_p20 | turkish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 11.188 -> 2.401 | chrF 3.4 -> 35.1 | 162s | left in this call: 0 runs, about 0 min
+done
+  hi_indic_s3_p20 | finnish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 11.142 -> 2.541 | chrF 3.6 -> 36.6 | 156s | left in this call: 0 runs, about 0 min
+done
+  hi_indic_s3_p24 | korean | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.969 -> 3.337 | chrF 0.1 -> 12.2 | 149s | left in this call: 1 runs, about 3 min
+  hi_indic_s3_p28 | turkish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 11.176 -> 2.453 | chrF 3.9 -> 34.0 | 157s | left in this call: 1 runs, about 3 min
+  hi_indic_s3_p24 | indonesian | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.756 -> 1.921 | chrF 6.8 -> 50.1 | 160s | left in this call: 0 runs, about 0 min
+done
+  hi_indic_s3_p28 | indonesian | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 11.211 -> 1.932 | chrF 4.6 -> 49.0 | 161s | left in this call: 1 runs, about 3 min
+  hi_indic_s3_p20 | korean | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 11.678 -> 3.214 | chrF 0.1 -> 14.0 | 163s | left in this call: 0 runs, about 0 min
+done
+  hi_indic_s3_p28 | finnish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.973 -> 2.618 | chrF 4.9 -> 34.7 | 160s | left in this call: 1 runs, about 3 min
+  hi_indic_s3_p28 | korean | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 11.307 -> 3.316 | chrF 0.2 -> 12.3 | 160s | left in this call: 1 runs, about 3 min
+  hi_indic_s3_p24 | finnish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.542 -> 2.565 | chrF 5.8 -> 36.3 | 153s | left in this call: 0 runs, about 0 min
+done
+  hi_indic_s3_p24 | turkish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.725 -> 2.397 | chrF 5.5 -> 35.5 | 158s | left in this call: 0 runs, about 0 min
+done
+  hi_indic_s3_p24 | korean | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.997 -> 3.236 | chrF 0.2 -> 13.8 | 157s | left in this call: 0 runs, about 0 min
+done
+  hi_indic_s3_p28 | turkish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.681 -> 2.396 | chrF 4.6 -> 35.9 | 134s | left in this call: 0 runs, about 0 min
+done
+  hi_indic_s3_p28 | indonesian | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.595 -> 1.911 | chrF 5.5 -> 50.4 | 142s | left in this call: 0 runs, about 0 min
+done
+  hi_indic_s3_p28 | finnish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.662 -> 2.539 | chrF 5.2 -> 36.7 | 144s | left in this call: 0 runs, about 0 min
+done
+  hi_indic_s3_p28 | korean | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 11.130 -> 3.213 | chrF 0.2 -> 14.8 | 159s | left in this call: 0 runs, about 0 min
+done

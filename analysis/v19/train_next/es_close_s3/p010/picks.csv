@@ -1,0 +1,9 @@
+layer,n_self,n_task,n_max,dose,n,note,family,start,seed
+enc0,1773,787,640,1.0,640,,es_close,es_close_s3_p10,0
+enc1,1227,1333,640,1.0,640,,es_close,es_close_s3_p10,0
+enc2,1258,1302,640,1.0,640,,es_close,es_close_s3_p10,0
+enc3,1494,1066,640,1.0,640,,es_close,es_close_s3_p10,0
+dec0,1628,932,640,1.0,640,,es_close,es_close_s3_p10,0
+dec1,1352,1208,640,1.0,640,,es_close,es_close_s3_p10,0
+dec2,1348,1212,640,1.0,640,,es_close,es_close_s3_p10,0
+dec3,1456,1104,640,1.0,640,,es_close,es_close_s3_p10,0

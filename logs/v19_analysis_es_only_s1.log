@@ -1,0 +1,136 @@
+
+===== Thu 05:47 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_only --tau 0.2 --fixed_n 640 --out sizes/es_only_s1 --part sizes --model es_only=v19_es_only_s1:0,1,2,3,4,5
+
+===== Thu 05:47 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_only --tau 0.2 --fixed_n 640 --out persistence/es_only_s1 --part matrix --compact --model es_only_s1=v19_es_only_s1:3 --extra_taus 0.15,0.25,0.30
+
+===== Thu 05:47 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_only --tau 0.2 --fixed_n 640 --out persistence/es_only_s1 --part matrix --compact --model es_only_s1=v19_es_only_s1:4 --extra_taus 0.15,0.25,0.30
+
+===== Thu 05:47 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_only --tau 0.2 --fixed_n 640 --out static/es_only_s1 --part static --static_modes lesion,shuffle --conds self@1.0,task@1.0 --model es_only=v19_es_only_s1:4,5 --draws 0,1
+  es_only phase 0 (init): self % per layer 99 98 98 97 88 95 95 97 | 22s
+  es_only phase 1 (es): self % per layer 79 71 61 61 59 50 54 60 | 23s
+es_only phase 4 (es): intact loss es 1.332 | chrF es 50.6
+  count-matched n per layer (n_max = smaller group): enc0:762 enc1:1039 enc2:1275 enc3:1272 dec0:1161 dec1:1143 dec2:1278 dec3:1166
+  es_only phase 2 (es): self % per layer 75 64 57 56 57 49 52 58 | 21s
+  es_only_s1 3->4 enc0: self 1844/2560 | persistence self 0.949 vs task 0.933
+  es_only_s1 3->4 enc1: self 1596/2560 | persistence self 0.942 vs task 0.927
+  es_only_s1 3->4 enc2: self 1367/2560 | persistence self 0.938 vs task 0.919
+  es_only_s1 3->4 enc3: self 1355/2560 | persistence self 0.938 vs task 0.916
+  es_only_s1 3->4 dec0: self 1414/2560 | persistence self 0.950 vs task 0.932
+  es_only_s1 3->4 dec1: self 1159/2560 | persistence self 0.943 vs task 0.919
+  es_only_s1 3->4 dec2: self 1294/2560 | persistence self 0.948 vs task 0.933
+  es_only_s1 3->4 dec3: self 1406/2560 | persistence self 0.948 vs task 0.935
+done
+  es_only_s1 4->5 enc0: self 1798/2560 | persistence self 0.952 vs task 0.937
+  es_only_s1 4->5 enc1: self 1521/2560 | persistence self 0.946 vs task 0.931
+  es_only phase 3 (es): self % per layer 72 62 53 53 55 45 51 55 | 25s
+  es_only_s1 4->5 enc2: self 1275/2560 | persistence self 0.942 vs task 0.922
+  es_only_s1 4->5 enc3: self 1272/2560 | persistence self 0.941 vs task 0.920
+  es_only_s1 4->5 dec0: self 1399/2560 | persistence self 0.953 vs task 0.935
+  es_only_s1 4->5 dec1: self 1143/2560 | persistence self 0.945 vs task 0.922
+  es_only_s1 4->5 dec2: self 1282/2560 | persistence self 0.949 vs task 0.934
+  es_only_s1 4->5 dec3: self 1394/2560 | persistence self 0.950 vs task 0.936
+done
+  es_only phase 4 (es): self % per layer 70 59 50 50 55 45 50 54 | 21s
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.409     0.188
+shuffle     2.865     1.259
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 106s
+  es_only phase 5 (es): self % per layer 70 56 48 48 54 44 49 52 | 16s
+done
+es_only phase 5 (es): intact loss es 1.355 | chrF es 50.4
+  count-matched n per layer (n_max = smaller group): enc0:779 enc1:1125 enc2:1228 enc3:1234 dec0:1171 dec1:1135 dec2:1242 dec3:1226
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.423     0.183
+shuffle     2.984     1.435
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 99s
+done
+
+===== Thu 10:22 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_only --tau 0.2 --fixed_n 640 --out train_next/es_only_s1/p004 --part train --task next --model es_only_s1_p4=v19_es_only_s1:4 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+start model: es_only_s1_p4 = v19_es_only_s1 phase 4 (last trained on es) | languages es
+  enc0: working 2560, self 1798, task 762 -> count-matched n_max 762
+  enc1: working 2560, self 1521, task 1039 -> count-matched n_max 1039
+  enc2: working 2560, self 1275, task 1285 -> count-matched n_max 1275
+  enc3: working 2560, self 1272, task 1288 -> count-matched n_max 1272
+  dec0: working 2560, self 1399, task 1161 -> count-matched n_max 1161
+  dec1: working 2560, self 1143, task 1417 -> count-matched n_max 1143
+  dec2: working 2560, self 1282, task 1278 -> count-matched n_max 1278
+  dec3: working 2560, self 1394, task 1166 -> count-matched n_max 1166
+  self found in 5s
+  next language = es (phase 5 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+
+===== Thu 10:24 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_only --tau 0.2 --fixed_n 640 --out heldout_indonesian/es_only_s1/p004 --part train --task indonesian --model es_only_s1_p4=v19_es_only_s1:4 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: es_only_s1_p4 = v19_es_only_s1 phase 4 (last trained on es) | languages es
+  enc0: working 2560, self 1798, task 762 -> count-matched n_max 762
+  enc1: working 2560, self 1521, task 1039 -> count-matched n_max 1039
+  enc2: working 2560, self 1275, task 1285 -> count-matched n_max 1275
+  enc3: working 2560, self 1272, task 1288 -> count-matched n_max 1272
+  dec0: working 2560, self 1399, task 1161 -> count-matched n_max 1161
+  dec1: working 2560, self 1143, task 1417 -> count-matched n_max 1143
+  dec2: working 2560, self 1282, task 1278 -> count-matched n_max 1278
+  dec3: working 2560, self 1394, task 1166 -> count-matched n_max 1166
+  self found in 6s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+
+===== Thu 10:24 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_only --tau 0.2 --fixed_n 640 --out heldout_turkish/es_only_s1/p004 --part train --task turkish --model es_only_s1_p4=v19_es_only_s1:4 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: es_only_s1_p4 = v19_es_only_s1 phase 4 (last trained on es) | languages es
+  enc0: working 2560, self 1798, task 762 -> count-matched n_max 762
+  enc1: working 2560, self 1521, task 1039 -> count-matched n_max 1039
+  enc2: working 2560, self 1275, task 1285 -> count-matched n_max 1275
+  enc3: working 2560, self 1272, task 1288 -> count-matched n_max 1272
+  dec0: working 2560, self 1399, task 1161 -> count-matched n_max 1161
+  dec1: working 2560, self 1143, task 1417 -> count-matched n_max 1143
+  dec2: working 2560, self 1282, task 1278 -> count-matched n_max 1278
+  dec3: working 2560, self 1394, task 1166 -> count-matched n_max 1166
+  self found in 5s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  es_only_s1_p4 | next | none    | none      | seed 0 | 0 neurons | loss 1.365 -> 1.442 | chrF 50.4 -> 49.2 | 127s | left in this call: 2 runs, about 4 min
+
+===== Thu 10:24 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_only --tau 0.2 --fixed_n 640 --out heldout_finnish/es_only_s1/p004 --part train --task finnish --model es_only_s1_p4=v19_es_only_s1:4 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: es_only_s1_p4 = v19_es_only_s1 phase 4 (last trained on es) | languages es
+  enc0: working 2560, self 1798, task 762 -> count-matched n_max 762
+  enc1: working 2560, self 1521, task 1039 -> count-matched n_max 1039
+  enc2: working 2560, self 1275, task 1285 -> count-matched n_max 1275
+  enc3: working 2560, self 1272, task 1288 -> count-matched n_max 1272
+  dec0: working 2560, self 1399, task 1161 -> count-matched n_max 1161
+  dec1: working 2560, self 1143, task 1417 -> count-matched n_max 1143
+  dec2: working 2560, self 1282, task 1278 -> count-matched n_max 1278
+  dec3: working 2560, self 1394, task 1166 -> count-matched n_max 1166
+  self found in 5s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+
+===== Thu 10:25 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_only --tau 0.2 --fixed_n 640 --out heldout_korean/es_only_s1/p004 --part train --task korean --model es_only_s1_p4=v19_es_only_s1:4 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: es_only_s1_p4 = v19_es_only_s1 phase 4 (last trained on es) | languages es
+  enc0: working 2560, self 1798, task 762 -> count-matched n_max 762
+  enc1: working 2560, self 1521, task 1039 -> count-matched n_max 1039
+  enc2: working 2560, self 1275, task 1285 -> count-matched n_max 1275
+  enc3: working 2560, self 1272, task 1288 -> count-matched n_max 1272
+  dec0: working 2560, self 1399, task 1161 -> count-matched n_max 1161
+  dec1: working 2560, self 1143, task 1417 -> count-matched n_max 1143
+  dec2: working 2560, self 1282, task 1278 -> count-matched n_max 1278
+  dec3: working 2560, self 1394, task 1166 -> count-matched n_max 1166
+  self found in 5s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  es_only_s1_p4 | next | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 4.081 -> 1.449 | chrF 13.4 -> 48.5 | 146s | left in this call: 1 runs, about 2 min
+  es_only_s1_p4 | indonesian | none    | none      | seed 0 | 0 neurons | loss 9.566 -> 1.869 | chrF 22.2 -> 51.4 | 161s | left in this call: 2 runs, about 5 min
+  es_only_s1_p4 | turkish | none    | none      | seed 0 | 0 neurons | loss 9.851 -> 2.460 | chrF 19.3 -> 31.5 | 150s | left in this call: 2 runs, about 5 min
+  es_only_s1_p4 | finnish | none    | none      | seed 0 | 0 neurons | loss 9.880 -> 2.501 | chrF 18.8 -> 35.2 | 160s | left in this call: 2 runs, about 5 min
+  es_only_s1_p4 | korean | none    | none      | seed 0 | 0 neurons | loss 9.292 -> 3.403 | chrF 3.4 -> 9.5 | 158s | left in this call: 2 runs, about 5 min
+  es_only_s1_p4 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 2.644 -> 1.449 | chrF 29.2 -> 48.8 | 145s | left in this call: 0 runs, about 0 min
+done
+  es_only_s1_p4 | indonesian | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.097 -> 1.901 | chrF 10.7 -> 50.5 | 154s | left in this call: 1 runs, about 3 min
+  es_only_s1_p4 | turkish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.213 -> 2.520 | chrF 9.6 -> 30.3 | 164s | left in this call: 1 runs, about 3 min
+  es_only_s1_p4 | finnish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.252 -> 2.558 | chrF 9.8 -> 34.3 | 144s | left in this call: 1 runs, about 3 min
+  es_only_s1_p4 | korean | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 9.580 -> 3.434 | chrF 0.6 -> 9.2 | 142s | left in this call: 1 runs, about 3 min
+  es_only_s1_p4 | indonesian | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 9.608 -> 1.890 | chrF 15.4 -> 50.3 | 160s | left in this call: 0 runs, about 0 min
+done
+  es_only_s1_p4 | turkish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 9.693 -> 2.499 | chrF 14.2 -> 30.9 | 165s | left in this call: 0 runs, about 0 min
+done
+  es_only_s1_p4 | finnish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 9.775 -> 2.544 | chrF 14.5 -> 34.3 | 158s | left in this call: 0 runs, about 0 min
+done
+  es_only_s1_p4 | korean | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 9.520 -> 3.424 | chrF 1.5 -> 9.5 | 158s | left in this call: 0 runs, about 0 min
+done

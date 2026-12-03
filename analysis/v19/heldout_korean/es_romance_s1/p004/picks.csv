@@ -1,0 +1,9 @@
+layer,n_self,n_task,n_max,dose,n,note,family,start,seed
+enc0,1802,758,640,1.0,640,,es_romance,es_romance_s1_p4,0
+enc1,1394,1166,640,1.0,640,,es_romance,es_romance_s1_p4,0
+enc2,1359,1201,640,1.0,640,,es_romance,es_romance_s1_p4,0
+enc3,1571,989,640,1.0,640,,es_romance,es_romance_s1_p4,0
+dec0,1818,742,640,1.0,640,,es_romance,es_romance_s1_p4,0
+dec1,1566,994,640,1.0,640,,es_romance,es_romance_s1_p4,0
+dec2,1380,1180,640,1.0,640,,es_romance,es_romance_s1_p4,0
+dec3,1404,1156,640,1.0,640,,es_romance,es_romance_s1_p4,0

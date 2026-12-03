@@ -1,0 +1,1426 @@
+
+===== Thu 06:14 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out sizes/es_europe_s2 --part sizes --model es_europe=v19_es_europe_s2:0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30
+
+===== Thu 06:15 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:3 --extra_taus 0.15,0.25,0.30
+
+===== Thu 06:15 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:4 --extra_taus 0.15,0.25,0.30
+
+===== Thu 06:15 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:5 --extra_taus 0.15,0.25,0.30
+
+===== Thu 06:15 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:6 --extra_taus 0.15,0.25,0.30
+
+===== Thu 06:15 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:7 --extra_taus 0.15,0.25,0.30
+  es_europe phase 0 (init): self % per layer 99 98 98 98 78 91 94 96 | 24s
+
+===== Thu 06:15 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:8 --extra_taus 0.15,0.25,0.30
+
+===== Thu 06:15 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:9 --extra_taus 0.15,0.25,0.30
+[W1203 06:15:39.698881341 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 960495616 bytes (free: 872742912, total: 33670758400).
+[W1203 06:15:40.378604920 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 926941184 bytes (free: 205848576, total: 33670758400).
+[W1203 06:15:40.426948668 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 926941184 bytes (free: 440729600, total: 33670758400).
+Traceback (most recent call last):
+  File "/workspace/shreshth/core_v11.py", line 443, in <module>
+    acts, dlang = record(model, SELF_LANGS); G[tag] = groups(acts, dlang, len(SELF_LANGS), keep=True); G[tag + "_lang"] = str(ck.get("lang"))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shreshth/core_v11.py", line 254, in record
+    T_ = pad_batch(TGT[l][s:s + bs]); model.decode(T_, mem, sm)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shreshth/common_v8.py", line 159, in decode
+    return self.lm_head(self.dec_ln(x))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 884.00 MiB. GPU 0 has a total capacity of 31.36 GiB of which 420.31 MiB is free. Process 541071 has 7.20 GiB memory in use. Process 561770 has 10.67 GiB memory in use. Process 669612 has 5.68 GiB memory in use. Process 676260 has 4.92 GiB memory in use. Including non-PyTorch memory, this process has 2.45 GiB memory in use. Of the allocated memory 1.06 GiB is allocated by PyTorch, and 746.58 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+===== Thu 06:15 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:10 --extra_taus 0.15,0.25,0.30
+
+===== Thu 06:15 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:11 --extra_taus 0.15,0.25,0.30
+[W1203 06:15:54.450046917 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1048576000 bytes (free: 629473280, total: 33670758400).
+  es_europe phase 1 (es): self % per layer 74 69 64 64 60 51 46 50 | 26s
+[W1203 06:16:01.369803559 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 926941184 bytes (free: 153419776, total: 33670758400).
+[W1203 06:16:01.393601399 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 926941184 bytes (free: 526712832, total: 33670758400).
+Traceback (most recent call last):
+  File "/workspace/shreshth/core_v11.py", line 443, in <module>
+    acts, dlang = record(model, SELF_LANGS); G[tag] = groups(acts, dlang, len(SELF_LANGS), keep=True); G[tag + "_lang"] = str(ck.get("lang"))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shreshth/core_v11.py", line 254, in record
+    T_ = pad_batch(TGT[l][s:s + bs]); model.decode(T_, mem, sm)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shreshth/common_v8.py", line 159, in decode
+    return self.lm_head(self.dec_ln(x))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 884.00 MiB. GPU 0 has a total capacity of 31.36 GiB of which 502.31 MiB is free. Process 541071 has 7.20 GiB memory in use. Process 561770 has 10.67 GiB memory in use. Process 669612 has 5.68 GiB memory in use. Including non-PyTorch memory, this process has 2.59 GiB memory in use. Process 679925 has 4.70 GiB memory in use. Of the allocated memory 1.06 GiB is allocated by PyTorch, and 894.58 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+===== Thu 06:16 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:12 --extra_taus 0.15,0.25,0.30
+
+===== Thu 06:16 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:13 --extra_taus 0.15,0.25,0.30
+  es_europe_s2 3->4 enc0: self 1701/2560 | persistence self 0.790 vs task 0.712
+  es_europe_s2 3->4 enc1: self 1352/2560 | persistence self 0.752 vs task 0.661
+  es_europe_s2 3->4 enc2: self 1387/2560 | persistence self 0.699 vs task 0.569
+  es_europe_s2 3->4 enc3: self 1583/2560 | persistence self 0.631 vs task 0.517
+  es_europe_s2 3->4 dec0: self 1039/2560 | persistence self 0.373 vs task 0.320
+  es_europe phase 2 (de): self % per layer 67 59 57 64 59 58 52 44 | 19s
+[W1203 06:16:15.291103061 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 960495616 bytes (free: 65339392, total: 33670758400).
+[W1203 06:16:15.321118039 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 960495616 bytes (free: 361037824, total: 33670758400).
+Traceback (most recent call last):
+  File "/workspace/shreshth/core_v11.py", line 443, in <module>
+    acts, dlang = record(model, SELF_LANGS); G[tag] = groups(acts, dlang, len(SELF_LANGS), keep=True); G[tag + "_lang"] = str(ck.get("lang"))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shreshth/core_v11.py", line 254, in record
+    T_ = pad_batch(TGT[l][s:s + bs]); model.decode(T_, mem, sm)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shreshth/common_v8.py", line 159, in decode
+    return self.lm_head(self.dec_ln(x))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 916.00 MiB. GPU 0 has a total capacity of 31.36 GiB of which 344.31 MiB is free. Process 541071 has 7.20 GiB memory in use. Process 561770 has 10.67 GiB memory in use. Process 669612 has 5.68 GiB memory in use. Process 679925 has 5.67 GiB memory in use. Including non-PyTorch memory, this process has 1.77 GiB memory in use. Of the allocated memory 1.07 GiB is allocated by PyTorch, and 37.84 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+  es_europe_s2 3->4 dec1: self 1183/2560 | persistence self 0.294 vs task 0.249
+  es_europe_s2 3->4 dec2: self 1305/2560 | persistence self 0.337 vs task 0.295
+  es_europe_s2 3->4 dec3: self 1696/2560 | persistence self 0.334 vs task 0.293
+
+===== Thu 06:16 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:14 --extra_taus 0.15,0.25,0.30
+done
+[W1203 06:16:20.831666413 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1048576000 bytes (free: 233111552, total: 33670758400).
+  es_europe_s2 4->5 enc0: self 1763/2560 | persistence self 0.790 vs task 0.708
+  es_europe_s2 4->5 enc1: self 1353/2560 | persistence self 0.750 vs task 0.655
+  es_europe_s2 5->6 enc0: self 1769/2560 | persistence self 0.799 vs task 0.726
+
+===== Thu 06:16 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:15 --extra_taus 0.15,0.25,0.30
+  es_europe_s2 5->6 enc1: self 1322/2560 | persistence self 0.767 vs task 0.669
+  es_europe_s2 4->5 enc2: self 1433/2560 | persistence self 0.689 vs task 0.561
+  es_europe_s2 5->6 enc2: self 1386/2560 | persistence self 0.713 vs task 0.588
+  es_europe_s2 4->5 enc3: self 1613/2560 | persistence self 0.631 vs task 0.515
+  es_europe_s2 5->6 enc3: self 1688/2560 | persistence self 0.654 vs task 0.545
+  es_europe_s2 4->5 dec0: self 1439/2560 | persistence self 0.408 vs task 0.357
+  es_europe_s2 5->6 dec0: self 1574/2560 | persistence self 0.440 vs task 0.370
+  es_europe_s2 5->6 dec1: self 1362/2560 | persistence self 0.346 vs task 0.276
+  es_europe_s2 4->5 dec1: self 1291/2560 | persistence self 0.306 vs task 0.268
+  es_europe_s2 5->6 dec2: self 1317/2560 | persistence self 0.368 vs task 0.328
+  es_europe_s2 5->6 dec3: self 1242/2560 | persistence self 0.375 vs task 0.328
+  es_europe_s2 4->5 dec2: self 1308/2560 | persistence self 0.308 vs task 0.274
+done
+  es_europe_s2 4->5 dec3: self 1500/2560 | persistence self 0.344 vs task 0.288
+  es_europe_s2 9->10 enc0: self 1752/2560 | persistence self 0.842 vs task 0.779
+done
+  es_europe_s2 9->10 enc1: self 1200/2560 | persistence self 0.810 vs task 0.713
+  es_europe_s2 9->10 enc2: self 1305/2560 | persistence self 0.749 vs task 0.625
+  es_europe_s2 9->10 enc3: self 1630/2560 | persistence self 0.680 vs task 0.577
+[W1203 06:16:37.824059023 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 926941184 bytes (free: 679804928, total: 33670758400).
+  es_europe phase 3 (ru): self % per layer 66 53 54 62 41 46 51 66 | 23s
+  es_europe_s2 9->10 dec0: self 1223/2560 | persistence self 0.484 vs task 0.455
+[W1203 06:16:38.420196066 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1048576000 bytes (free: 765788160, total: 33670758400).
+  es_europe_s2 9->10 dec1: self 1094/2560 | persistence self 0.386 vs task 0.339
+  es_europe_s2 9->10 dec2: self 1253/2560 | persistence self 0.424 vs task 0.383
+  es_europe_s2 9->10 dec3: self 1725/2560 | persistence self 0.418 vs task 0.386
+  es_europe_s2 6->7 enc0: self 1761/2560 | persistence self 0.826 vs task 0.757
+  es_europe_s2 6->7 enc1: self 1274/2560 | persistence self 0.792 vs task 0.694
+done
+  es_europe_s2 6->7 enc2: self 1359/2560 | persistence self 0.733 vs task 0.606
+  es_europe_s2 6->7 enc3: self 1647/2560 | persistence self 0.665 vs task 0.563
+  es_europe_s2 6->7 dec0: self 1190/2560 | persistence self 0.450 vs task 0.409
+
+===== Thu 06:16 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:16 --extra_taus 0.15,0.25,0.30
+
+===== Thu 06:16 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:17 --extra_taus 0.15,0.25,0.30
+  es_europe_s2 6->7 dec1: self 1099/2560 | persistence self 0.359 vs task 0.315
+  es_europe_s2 6->7 dec2: self 1222/2560 | persistence self 0.399 vs task 0.362
+  es_europe_s2 8->9 enc0: self 1797/2560 | persistence self 0.829 vs task 0.761
+  es_europe_s2 8->9 enc1: self 1297/2560 | persistence self 0.796 vs task 0.705
+  es_europe_s2 6->7 dec3: self 1716/2560 | persistence self 0.399 vs task 0.365
+  es_europe_s2 8->9 enc2: self 1330/2560 | persistence self 0.745 vs task 0.623
+
+===== Thu 06:16 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:18 --extra_taus 0.15,0.25,0.30
+done
+  es_europe_s2 8->9 enc3: self 1678/2560 | persistence self 0.683 vs task 0.585
+  es_europe_s2 11->12 enc0: self 1839/2560 | persistence self 0.828 vs task 0.758
+  es_europe_s2 11->12 enc1: self 1257/2560 | persistence self 0.794 vs task 0.695
+  es_europe_s2 8->9 dec0: self 1603/2560 | persistence self 0.520 vs task 0.451
+  es_europe_s2 11->12 enc2: self 1308/2560 | persistence self 0.736 vs task 0.607
+  es_europe_s2 11->12 enc3: self 1577/2560 | persistence self 0.673 vs task 0.565
+  es_europe_s2 8->9 dec1: self 1277/2560 | persistence self 0.410 vs task 0.335
+  es_europe_s2 11->12 dec0: self 1673/2560 | persistence self 0.500 vs task 0.451
+  es_europe_s2 11->12 dec1: self 1265/2560 | persistence self 0.384 vs task 0.319
+  es_europe_s2 8->9 dec2: self 1291/2560 | persistence self 0.413 vs task 0.373
+  es_europe_s2 11->12 dec2: self 1250/2560 | persistence self 0.397 vs task 0.361
+  es_europe_s2 11->12 dec3: self 1354/2560 | persistence self 0.409 vs task 0.367
+
+===== Thu 06:16 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:19 --extra_taus 0.15,0.25,0.30
+  es_europe_s2 8->9 dec3: self 1371/2560 | persistence self 0.416 vs task 0.366
+done
+  es_europe phase 4 (es): self % per layer 69 53 56 63 56 50 51 59 | 17s
+done
+
+===== Thu 06:16 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:20 --extra_taus 0.15,0.25,0.30
+
+===== Thu 06:16 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:21 --extra_taus 0.15,0.25,0.30
+[W1203 06:17:11.933212371 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 960495616 bytes (free: 231014400, total: 33670758400).
+[W1203 06:17:13.232943187 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1048576000 bytes (free: 801439744, total: 33670758400).
+  es_europe phase 5 (de): self % per layer 69 52 54 66 61 53 51 49 | 22s
+  es_europe_s2 13->14 enc0: self 1848/2560 | persistence self 0.848 vs task 0.785
+
+===== Thu 06:17 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:22 --extra_taus 0.15,0.25,0.30
+  es_europe_s2 14->15 enc0: self 1826/2560 | persistence self 0.843 vs task 0.779
+  es_europe_s2 13->14 enc1: self 1255/2560 | persistence self 0.802 vs task 0.716
+  es_europe_s2 14->15 enc1: self 1324/2560 | persistence self 0.803 vs task 0.717
+  es_europe_s2 13->14 enc2: self 1351/2560 | persistence self 0.742 vs task 0.612
+  es_europe_s2 14->15 enc2: self 1360/2560 | persistence self 0.746 vs task 0.623
+  es_europe_s2 13->14 enc3: self 1568/2560 | persistence self 0.667 vs task 0.560
+[W1203 06:17:20.680357459 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 960495616 bytes (free: 40173568, total: 33670758400).
+  es_europe_s2 13->14 dec0: self 1563/2560 | persistence self 0.500 vs task 0.463
+  es_europe_s2 14->15 enc3: self 1554/2560 | persistence self 0.686 vs task 0.581
+[W1203 06:17:21.940274330 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1048576000 bytes (free: 505741312, total: 33670758400).
+  es_europe_s2 13->14 dec1: self 1271/2560 | persistence self 0.370 vs task 0.339
+  es_europe_s2 14->15 dec0: self 1673/2560 | persistence self 0.537 vs task 0.496
+  es_europe_s2 14->15 dec1: self 1270/2560 | persistence self 0.420 vs task 0.352
+  es_europe_s2 14->15 dec2: self 1218/2560 | persistence self 0.429 vs task 0.390
+  es_europe_s2 14->15 dec3: self 1293/2560 | persistence self 0.433 vs task 0.396
+  es_europe_s2 13->14 dec2: self 1251/2560 | persistence self 0.371 vs task 0.340
+done
+  es_europe_s2 13->14 dec3: self 1562/2560 | persistence self 0.411 vs task 0.363
+done
+
+===== Thu 06:17 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:23 --extra_taus 0.15,0.25,0.30
+
+===== Thu 06:17 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:24 --extra_taus 0.15,0.25,0.30
+  es_europe phase 6 (ru): self % per layer 69 50 53 64 46 43 48 67 | 26s
+  es_europe_s2 15->16 enc0: self 1788/2560 | persistence self 0.857 vs task 0.797
+  es_europe_s2 15->16 enc1: self 1264/2560 | persistence self 0.817 vs task 0.730
+  es_europe_s2 15->16 enc2: self 1208/2560 | persistence self 0.761 vs task 0.638
+  es_europe_s2 15->16 enc3: self 1518/2560 | persistence self 0.689 vs task 0.583
+  es_europe_s2 15->16 dec0: self 1251/2560 | persistence self 0.511 vs task 0.491
+  es_europe_s2 15->16 dec1: self 992/2560 | persistence self 0.391 vs task 0.360
+  es_europe_s2 15->16 dec2: self 1132/2560 | persistence self 0.432 vs task 0.397
+  es_europe_s2 15->16 dec3: self 1641/2560 | persistence self 0.437 vs task 0.412
+[W1203 06:17:55.629993683 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 960495616 bytes (free: 210042880, total: 33670758400).
+done
+[W1203 06:18:00.274993715 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1048576000 bytes (free: 673513472, total: 33670758400).
+
+===== Thu 06:18 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:25 --extra_taus 0.15,0.25,0.30
+  es_europe phase 7 (es): self % per layer 68 49 55 64 57 50 49 60 | 24s
+  es_europe_s2 17->18 enc0: self 1861/2560 | persistence self 0.842 vs task 0.782
+  es_europe_s2 17->18 enc1: self 1217/2560 | persistence self 0.806 vs task 0.716
+  es_europe_s2 17->18 enc2: self 1283/2560 | persistence self 0.744 vs task 0.616
+  es_europe_s2 17->18 enc3: self 1493/2560 | persistence self 0.677 vs task 0.571
+  es_europe_s2 17->18 dec0: self 1654/2560 | persistence self 0.526 vs task 0.493
+  es_europe_s2 17->18 dec1: self 1226/2560 | persistence self 0.401 vs task 0.338
+  es_europe_s2 17->18 dec2: self 1181/2560 | persistence self 0.411 vs task 0.374
+  es_europe_s2 17->18 dec3: self 1345/2560 | persistence self 0.425 vs task 0.387
+  es_europe_s2 16->17 enc0: self 1858/2560 | persistence self 0.850 vs task 0.787
+  es_europe_s2 16->17 enc1: self 1280/2560 | persistence self 0.804 vs task 0.719
+done
+  es_europe_s2 16->17 enc2: self 1330/2560 | persistence self 0.742 vs task 0.608
+  es_europe_s2 18->19 enc0: self 1826/2560 | persistence self 0.859 vs task 0.802
+  es_europe_s2 16->17 enc3: self 1525/2560 | persistence self 0.664 vs task 0.556
+  es_europe_s2 19->20 enc0: self 1871/2560 | persistence self 0.854 vs task 0.797
+  es_europe_s2 18->19 enc1: self 1238/2560 | persistence self 0.820 vs task 0.732
+  es_europe_s2 19->20 enc1: self 1253/2560 | persistence self 0.811 vs task 0.723
+  es_europe_s2 18->19 enc2: self 1212/2560 | persistence self 0.757 vs task 0.635
+  es_europe_s2 21->22 enc0: self 1874/2560 | persistence self 0.863 vs task 0.807
+  es_europe_s2 16->17 dec0: self 1542/2560 | persistence self 0.497 vs task 0.469
+  es_europe_s2 19->20 enc2: self 1270/2560 | persistence self 0.745 vs task 0.617
+  es_europe_s2 21->22 enc1: self 1229/2560 | persistence self 0.824 vs task 0.739
+  es_europe_s2 21->22 enc2: self 1276/2560 | persistence self 0.758 vs task 0.638
+  es_europe_s2 18->19 enc3: self 1449/2560 | persistence self 0.687 vs task 0.577
+  es_europe_s2 19->20 enc3: self 1498/2560 | persistence self 0.662 vs task 0.552
+  es_europe_s2 21->22 enc3: self 1485/2560 | persistence self 0.687 vs task 0.582
+  es_europe_s2 21->22 dec0: self 1294/2560 | persistence self 0.521 vs task 0.505
+  es_europe_s2 16->17 dec1: self 1225/2560 | persistence self 0.367 vs task 0.336
+  es_europe_s2 18->19 dec0: self 1215/2560 | persistence self 0.513 vs task 0.498
+  es_europe_s2 21->22 dec1: self 986/2560 | persistence self 0.400 vs task 0.363
+  es_europe_s2 19->20 dec0: self 1581/2560 | persistence self 0.498 vs task 0.478
+  es_europe_s2 18->19 dec1: self 988/2560 | persistence self 0.392 vs task 0.355
+  es_europe_s2 21->22 dec2: self 1105/2560 | persistence self 0.435 vs task 0.404
+  es_europe_s2 19->20 dec1: self 1223/2560 | persistence self 0.374 vs task 0.340
+  es_europe_s2 18->19 dec2: self 1065/2560 | persistence self 0.428 vs task 0.396
+  es_europe_s2 16->17 dec2: self 1164/2560 | persistence self 0.366 vs task 0.341
+  es_europe_s2 21->22 dec3: self 1653/2560 | persistence self 0.446 vs task 0.425
+  es_europe_s2 19->20 dec2: self 1123/2560 | persistence self 0.364 vs task 0.351
+done
+  es_europe_s2 19->20 dec3: self 1586/2560 | persistence self 0.413 vs task 0.367
+  es_europe_s2 18->19 dec3: self 1655/2560 | persistence self 0.439 vs task 0.416
+
+===== Thu 06:18 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:26 --extra_taus 0.15,0.25,0.30
+  es_europe_s2 16->17 dec3: self 1583/2560 | persistence self 0.409 vs task 0.362
+done
+done
+done
+  es_europe phase 8 (de): self % per layer 70 51 52 66 63 50 50 54 | 20s
+
+===== Thu 06:18 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:27 --extra_taus 0.15,0.25,0.30
+
+===== Thu 06:18 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:28 --extra_taus 0.15,0.25,0.30
+
+===== Thu 06:18 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:29 --extra_taus 0.15,0.25,0.30
+
+===== Thu 06:18 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out static/es_europe_s2 --part static --static_modes lesion,shuffle --conds self@1.0,task@1.0 --model es_europe=v19_es_europe_s2:4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30 --draws 0,1
+  es_europe_s2 20->21 enc0: self 1872/2560 | persistence self 0.850 vs task 0.791
+  es_europe_s2 20->21 enc1: self 1288/2560 | persistence self 0.812 vs task 0.723
+  es_europe_s2 20->21 enc2: self 1324/2560 | persistence self 0.749 vs task 0.622
+  es_europe_s2 20->21 enc3: self 1510/2560 | persistence self 0.680 vs task 0.577
+  es_europe_s2 20->21 dec0: self 1657/2560 | persistence self 0.533 vs task 0.508
+  es_europe_s2 20->21 dec1: self 1227/2560 | persistence self 0.418 vs task 0.353
+  es_europe_s2 20->21 dec2: self 1155/2560 | persistence self 0.426 vs task 0.389
+  es_europe_s2 20->21 dec3: self 1316/2560 | persistence self 0.433 vs task 0.400
+done
+  es_europe_s2 23->24 enc0: self 1899/2560 | persistence self 0.851 vs task 0.796
+  es_europe_s2 23->24 enc1: self 1285/2560 | persistence self 0.812 vs task 0.727
+  es_europe_s2 23->24 enc2: self 1217/2560 | persistence self 0.751 vs task 0.626
+  es_europe_s2 23->24 enc3: self 1493/2560 | persistence self 0.681 vs task 0.572
+  es_europe_s2 23->24 dec0: self 1648/2560 | persistence self 0.540 vs task 0.511
+  es_europe_s2 23->24 dec1: self 1198/2560 | persistence self 0.418 vs task 0.354
+  es_europe_s2 23->24 dec2: self 1168/2560 | persistence self 0.415 vs task 0.384
+  es_europe_s2 23->24 dec3: self 1344/2560 | persistence self 0.427 vs task 0.399
+  es_europe_s2 24->25 enc0: self 1871/2560 | persistence self 0.864 vs task 0.810
+done
+  es_europe_s2 24->25 enc1: self 1270/2560 | persistence self 0.824 vs task 0.741
+  es_europe phase 9 (ru): self % per layer 68 47 51 64 48 43 49 67 | 16s
+  es_europe_s2 24->25 enc2: self 1150/2560 | persistence self 0.760 vs task 0.644
+  es_europe_s2 24->25 enc3: self 1443/2560 | persistence self 0.687 vs task 0.576
+  es_europe_s2 22->23 enc0: self 1921/2560 | persistence self 0.858 vs task 0.800
+  es_europe_s2 24->25 dec0: self 1254/2560 | persistence self 0.519 vs task 0.508
+  es_europe_s2 22->23 enc1: self 1283/2560 | persistence self 0.812 vs task 0.722
+  es_europe_s2 24->25 dec1: self 983/2560 | persistence self 0.401 vs task 0.364
+  es_europe_s2 22->23 enc2: self 1303/2560 | persistence self 0.740 vs task 0.616
+  es_europe_s2 24->25 dec2: self 1060/2560 | persistence self 0.427 vs task 0.397
+  es_europe_s2 22->23 enc3: self 1528/2560 | persistence self 0.659 vs task 0.552
+  es_europe_s2 24->25 dec3: self 1630/2560 | persistence self 0.444 vs task 0.426
+done
+  es_europe_s2 22->23 dec0: self 1561/2560 | persistence self 0.515 vs task 0.489
+  es_europe_s2 22->23 dec1: self 1248/2560 | persistence self 0.370 vs task 0.346
+  es_europe_s2 22->23 dec2: self 1121/2560 | persistence self 0.366 vs task 0.349
+  es_europe_s2 22->23 dec3: self 1633/2560 | persistence self 0.414 vs task 0.362
+done
+  es_europe_s2 25->26 enc0: self 1885/2560 | persistence self 0.862 vs task 0.806
+  es_europe_s2 25->26 enc1: self 1235/2560 | persistence self 0.815 vs task 0.734
+  es_europe_s2 25->26 enc2: self 1277/2560 | persistence self 0.742 vs task 0.621
+  es_europe phase 10 (es): self % per layer 72 50 54 62 60 49 50 62 | 22s
+  es_europe_s2 25->26 enc3: self 1495/2560 | persistence self 0.668 vs task 0.551
+  es_europe_s2 25->26 dec0: self 1522/2560 | persistence self 0.514 vs task 0.497
+  es_europe_s2 25->26 dec1: self 1248/2560 | persistence self 0.374 vs task 0.351
+  es_europe_s2 25->26 dec2: self 1124/2560 | persistence self 0.371 vs task 0.347
+es_europe phase 4 (es): intact loss es 1.239, de 7.359, ru 4.818 | chrF es 51.8, de 21.7, ru 9.2
+  count-matched n per layer (n_max = smaller group): enc0:797 enc1:1207 enc2:1127 enc3:947 dec0:1121 dec1:1269 dec2:1252 dec3:1060
+  es_europe_s2 25->26 dec3: self 1581/2560 | persistence self 0.421 vs task 0.373
+done
+[W1203 06:19:22.131605961 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 960495616 bytes (free: 524615680, total: 33670758400).
+[W1203 06:19:25.663654538 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1048576000 bytes (free: 694484992, total: 33670758400).
+[W1203 06:19:27.556492827 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 960495616 bytes (free: 528809984, total: 33670758400).
+  es_europe phase 11 (de): self % per layer 72 49 51 62 65 49 49 53 | 24s
+[W1203 06:19:31.921719664 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 960495616 bytes (free: 560267264, total: 33670758400).
+[W1203 06:19:32.937307413 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 960495616 bytes (free: 679804928, total: 33670758400).
+Traceback (most recent call last):
+  File "/workspace/shreshth/core_v11.py", line 418, in <module>
+    acts, dlang = record(model, langs); G = groups(acts, dlang, len(langs)); del acts
+                  ^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shreshth/core_v11.py", line 254, in record
+    T_ = pad_batch(TGT[l][s:s + bs]); model.decode(T_, mem, sm)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shreshth/common_v8.py", line 159, in decode
+    return self.lm_head(self.dec_ln(x))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 916.00 MiB. GPU 0 has a total capacity of 31.36 GiB of which 648.31 MiB is free. Process 572963 has 10.67 GiB memory in use. Process 655065 has 10.16 GiB memory in use. Including non-PyTorch memory, this process has 1.94 GiB memory in use. Process 693078 has 3.23 GiB memory in use. Process 696959 has 4.70 GiB memory in use. Of the allocated memory 1.07 GiB is allocated by PyTorch, and 209.93 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+  es_europe_s2 26->27 enc0: self 1906/2560 | persistence self 0.857 vs task 0.801
+  es_europe_s2 26->27 enc1: self 1294/2560 | persistence self 0.815 vs task 0.732
+  es_europe_s2 26->27 enc2: self 1227/2560 | persistence self 0.751 vs task 0.636
+  es_europe_s2 26->27 enc3: self 1464/2560 | persistence self 0.685 vs task 0.579
+  es_europe_s2 26->27 dec0: self 1654/2560 | persistence self 0.550 vs task 0.529
+  es_europe_s2 26->27 dec1: self 1274/2560 | persistence self 0.418 vs task 0.361
+  es_europe_s2 26->27 dec2: self 1136/2560 | persistence self 0.423 vs task 0.387
+  es_europe_s2 26->27 dec3: self 1346/2560 | persistence self 0.436 vs task 0.405
+done
+  es_europe_s2 29->30 enc0: self 1922/2560 | persistence self 0.860 vs task 0.802
+  es_europe_s2 29->30 enc1: self 1303/2560 | persistence self 0.819 vs task 0.738
+  es_europe_s2 29->30 enc2: self 1254/2560 | persistence self 0.758 vs task 0.638
+  es_europe_s2 29->30 enc3: self 1446/2560 | persistence self 0.688 vs task 0.577
+  es_europe_s2 29->30 dec0: self 1661/2560 | persistence self 0.561 vs task 0.537
+  es_europe_s2 27->28 enc0: self 1912/2560 | persistence self 0.867 vs task 0.813
+  es_europe_s2 29->30 dec1: self 1241/2560 | persistence self 0.435 vs task 0.369
+  es_europe_s2 27->28 enc1: self 1295/2560 | persistence self 0.825 vs task 0.744
+  es_europe_s2 29->30 dec2: self 1093/2560 | persistence self 0.426 vs task 0.389
+  es_europe_s2 27->28 enc2: self 1154/2560 | persistence self 0.758 vs task 0.649
+  es_europe_s2 29->30 dec3: self 1320/2560 | persistence self 0.442 vs task 0.410
+  es_europe_s2 27->28 enc3: self 1456/2560 | persistence self 0.686 vs task 0.577
+done
+  es_europe_s2 27->28 dec0: self 1260/2560 | persistence self 0.523 vs task 0.514
+  es_europe_s2 27->28 dec1: self 1049/2560 | persistence self 0.400 vs task 0.365
+  es_europe_s2 27->28 dec2: self 1029/2560 | persistence self 0.427 vs task 0.399
+  es_europe_s2 27->28 dec3: self 1647/2560 | persistence self 0.446 vs task 0.429
+done
+  es_europe_s2 28->29 enc0: self 1909/2560 | persistence self 0.865 vs task 0.809
+  es_europe_s2 28->29 enc1: self 1281/2560 | persistence self 0.817 vs task 0.734
+  es_europe_s2 28->29 enc2: self 1253/2560 | persistence self 0.745 vs task 0.623
+  es_europe_s2 28->29 enc3: self 1458/2560 | persistence self 0.663 vs task 0.552
+  es_europe_s2 28->29 dec0: self 1565/2560 | persistence self 0.519 vs task 0.499
+  es_europe_s2 28->29 dec1: self 1243/2560 | persistence self 0.377 vs task 0.352
+  es_europe_s2 28->29 dec2: self 1093/2560 | persistence self 0.366 vs task 0.343
+  es_europe_s2 28->29 dec3: self 1571/2560 | persistence self 0.420 vs task 0.377
+done
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.252     0.087
+shuffle     2.244     1.755
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 116s
+es_europe phase 5 (de): intact loss es 6.434, de 1.549, ru 5.782 | chrF es 21.1, de 57.2, ru 1.7
+  count-matched n per layer (n_max = smaller group): enc0:791 enc1:1238 enc2:1174 enc3:872 dec0:986 dec1:1198 dec2:1243 dec3:1242
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.264     0.100
+shuffle     2.337     1.711
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 124s
+es_europe phase 6 (ru): intact loss es 7.646, de 5.474, ru 1.289 | chrF es 8.0, de 9.5, ru 48.1
+  count-matched n per layer (n_max = smaller group): enc0:799 enc1:1274 enc2:1201 enc3:913 dec0:1190 dec1:1099 dec2:1222 dec3:844
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.127     0.095
+shuffle     2.706     2.006
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 119s
+es_europe phase 7 (es): intact loss es 1.219, de 7.264, ru 4.286 | chrF es 51.7, de 21.3, ru 16.1
+  count-matched n per layer (n_max = smaller group): enc0:815 enc1:1265 enc2:1162 enc3:919 dec0:1098 dec1:1279 dec2:1264 dec3:1020
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.340     0.108
+shuffle     3.162     1.795
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 146s
+es_europe phase 8 (de): intact loss es 6.332, de 1.527, ru 5.405 | chrF es 21.0, de 56.3, ru 4.7
+  count-matched n per layer (n_max = smaller group): enc0:763 enc1:1263 enc2:1230 enc3:882 dec0:957 dec1:1277 dec2:1269 dec3:1189
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.392     0.107
+shuffle     2.695     2.107
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 121s
+es_europe phase 9 (ru): intact loss es 7.605, de 4.978, ru 1.271 | chrF es 10.8, de 13.0, ru 48.2
+  count-matched n per layer (n_max = smaller group): enc0:808 enc1:1200 enc2:1255 enc3:930 dec0:1223 dec1:1094 dec2:1253 dec3:835
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.195     0.134
+shuffle     2.981     2.525
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 138s
+es_europe phase 10 (es): intact loss es 1.197, de 7.143, ru 4.092 | chrF es 51.6, de 21.6, ru 17.4
+  count-matched n per layer (n_max = smaller group): enc0:726 enc1:1274 enc2:1187 enc3:980 dec0:1036 dec1:1243 dec2:1275 dec3:985
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.381     0.141
+shuffle     3.207     2.473
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 121s
+es_europe phase 11 (de): intact loss es 6.324, de 1.523, ru 5.311 | chrF es 20.8, de 56.3, ru 3.8
+  count-matched n per layer (n_max = smaller group): enc0:721 enc1:1257 enc2:1252 enc3:983 dec0:887 dec1:1265 dec2:1250 dec3:1206
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.389     0.157
+shuffle     2.785     2.491
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 139s
+es_europe phase 12 (ru): intact loss es 7.707, de 5.241, ru 1.260 | chrF es 9.3, de 11.0, ru 49.5
+  count-matched n per layer (n_max = smaller group): enc0:797 enc1:1233 enc2:1259 enc3:1020 dec0:1189 dec1:1026 dec2:1061 dec3:876
+
+===== Thu 06:37 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:7 --extra_taus 0.15,0.25,0.30
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.297     0.175
+shuffle     3.256     2.847
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 139s
+
+===== Thu 06:38 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:10 --extra_taus 0.15,0.25,0.30
+
+===== Thu 06:38 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out persistence/es_europe_s2 --part matrix --compact --model es_europe_s2=v19_es_europe_s2:12 --extra_taus 0.15,0.25,0.30
+
+===== Thu 06:38 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out sizes/es_europe_s2 --part sizes --model es_europe=v19_es_europe_s2:0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30
+es_europe phase 13 (es): intact loss es 1.205, de 7.199, ru 3.856 | chrF es 51.2, de 21.3, ru 18.3
+  count-matched n per layer (n_max = smaller group): enc0:712 enc1:1255 enc2:1209 enc3:992 dec0:997 dec1:1271 dec2:1251 dec3:998
+  es_europe phase 0 (init): self % per layer 99 98 98 98 78 91 94 96 | 33s
+  es_europe phase 1 (es): self % per layer 74 69 64 64 60 51 46 50 | 23s
+  es_europe_s2 7->8 enc0: self 1745/2560 | persistence self 0.826 vs task 0.754
+  es_europe_s2 7->8 enc1: self 1265/2560 | persistence self 0.785 vs task 0.692
+  es_europe_s2 7->8 enc2: self 1398/2560 | persistence self 0.724 vs task 0.591
+  es_europe_s2 7->8 enc3: self 1641/2560 | persistence self 0.659 vs task 0.548
+  es_europe_s2 7->8 dec0: self 1462/2560 | persistence self 0.464 vs task 0.422
+  es_europe_s2 7->8 dec1: self 1281/2560 | persistence self 0.346 vs task 0.310
+  es_europe_s2 7->8 dec2: self 1264/2560 | persistence self 0.341 vs task 0.311
+  es_europe_s2 7->8 dec3: self 1540/2560 | persistence self 0.383 vs task 0.325
+done
+  es_europe_s2 10->11 enc0: self 1834/2560 | persistence self 0.836 vs task 0.768
+  es_europe_s2 10->11 enc1: self 1286/2560 | persistence self 0.793 vs task 0.697
+  es_europe_s2 10->11 enc2: self 1373/2560 | persistence self 0.728 vs task 0.598
+  es_europe_s2 10->11 enc3: self 1580/2560 | persistence self 0.660 vs task 0.555
+  es_europe_s2 10->11 dec0: self 1524/2560 | persistence self 0.472 vs task 0.445
+  es_europe_s2 10->11 dec1: self 1243/2560 | persistence self 0.350 vs task 0.315
+  es_europe_s2 10->11 dec2: self 1285/2560 | persistence self 0.341 vs task 0.322
+  es_europe_s2 10->11 dec3: self 1575/2560 | persistence self 0.395 vs task 0.337
+  es_europe_s2 12->13 enc0: self 1763/2560 | persistence self 0.853 vs task 0.791
+  es_europe_s2 12->13 enc1: self 1233/2560 | persistence self 0.812 vs task 0.724
+  es_europe phase 2 (de): self % per layer 67 59 57 64 59 58 52 44 | 23s
+done
+  es_europe_s2 12->13 enc2: self 1301/2560 | persistence self 0.754 vs task 0.628
+  es_europe_s2 12->13 enc3: self 1540/2560 | persistence self 0.686 vs task 0.583
+  es_europe_s2 12->13 dec0: self 1189/2560 | persistence self 0.502 vs task 0.478
+  es_europe_s2 12->13 dec1: self 1026/2560 | persistence self 0.397 vs task 0.351
+  es_europe_s2 12->13 dec2: self 1061/2560 | persistence self 0.432 vs task 0.398
+  es_europe_s2 12->13 dec3: self 1684/2560 | persistence self 0.433 vs task 0.404
+done
+  es_europe phase 3 (ru): self % per layer 66 53 54 62 41 46 51 66 | 12s
+  es_europe phase 4 (es): self % per layer 69 53 56 63 56 50 51 59 | 17s
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.379     0.166
+shuffle     3.306     2.593
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 129s
+  es_europe phase 5 (de): self % per layer 69 52 54 66 61 53 51 49 | 15s
+  es_europe phase 6 (ru): self % per layer 69 50 53 64 46 43 48 67 | 10s
+  es_europe phase 7 (es): self % per layer 68 49 55 64 57 50 49 60 | 15s
+es_europe phase 14 (de): intact loss es 6.272, de 1.513, ru 4.942 | chrF es 21.1, de 56.3, ru 5.5
+  count-matched n per layer (n_max = smaller group): enc0:734 enc1:1236 enc2:1200 enc3:1006 dec0:887 dec1:1270 dec2:1218 dec3:1267
+  es_europe phase 8 (de): self % per layer 70 51 52 66 63 50 50 54 | 9s
+  es_europe phase 9 (ru): self % per layer 68 47 51 64 48 43 49 67 | 12s
+  es_europe phase 10 (es): self % per layer 72 50 54 62 60 49 50 62 | 10s
+  es_europe phase 11 (de): self % per layer 72 49 51 62 65 49 49 53 | 12s
+  es_europe phase 12 (ru): self % per layer 69 48 51 60 46 40 41 66 | 6s
+  es_europe phase 13 (es): self % per layer 72 49 53 61 61 50 49 61 | 10s
+  es_europe phase 14 (de): self % per layer 71 52 53 61 65 50 48 51 | 9s
+  es_europe phase 15 (ru): self % per layer 70 49 47 59 49 39 44 64 | 9s
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.396     0.159
+shuffle     3.409     2.551
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 110s
+  es_europe phase 16 (es): self % per layer 73 50 52 60 60 48 45 62 | 15s
+es_europe phase 15 (ru): intact loss es 7.593, de 4.969, ru 1.249 | chrF es 11.7, de 14.7, ru 49.8
+  count-matched n per layer (n_max = smaller group): enc0:772 enc1:1264 enc2:1208 enc3:1042 dec0:1251 dec1:992 dec2:1132 dec3:919
+  es_europe phase 17 (de): self % per layer 73 48 50 58 65 48 46 53 | 12s
+  es_europe phase 18 (ru): self % per layer 71 48 47 57 47 39 42 65 | 9s
+  es_europe phase 19 (es): self % per layer 73 49 50 59 62 48 44 62 | 7s
+  es_europe phase 20 (de): self % per layer 73 50 52 59 65 48 45 51 | 7s
+  es_europe phase 21 (ru): self % per layer 73 48 50 58 51 39 43 65 | 10s
+  es_europe phase 22 (es): self % per layer 75 50 51 60 61 49 44 64 | 9s
+  es_europe phase 23 (de): self % per layer 74 50 48 58 64 47 46 52 | 7s
+  es_europe phase 24 (ru): self % per layer 73 50 45 56 49 38 41 64 | 8s
+  es_europe phase 25 (es): self % per layer 74 48 50 58 59 49 44 62 | 8s
+  es_europe phase 26 (de): self % per layer 74 51 48 57 65 50 44 53 | 9s
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.276     0.260
+shuffle     3.107     2.957
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 103s
+  es_europe phase 27 (ru): self % per layer 75 51 45 57 49 41 40 64 | 9s
+  es_europe phase 28 (es): self % per layer 75 50 49 57 61 49 43 61 | 10s
+es_europe phase 16 (es): intact loss es 1.198, de 7.183, ru 3.825 | chrF es 51.6, de 21.7, ru 19.9
+  count-matched n per layer (n_max = smaller group): enc0:702 enc1:1280 enc2:1230 enc3:1035 dec0:1018 dec1:1225 dec2:1164 dec3:977
+  es_europe phase 29 (de): self % per layer 75 51 49 56 65 48 43 52 | 11s
+  es_europe phase 30 (ru): self % per layer 74 52 46 59 48 41 42 65 | 9s
+done
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.367     0.190
+shuffle     3.368     2.728
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 115s
+es_europe phase 17 (de): intact loss es 6.242, de 1.520, ru 4.991 | chrF es 21.2, de 57.7, ru 4.7
+  count-matched n per layer (n_max = smaller group): enc0:699 enc1:1217 enc2:1277 enc3:1067 dec0:906 dec1:1226 dec2:1181 dec3:1215
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.479     0.166
+shuffle     3.182     3.094
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 118s
+es_europe phase 18 (ru): intact loss es 7.649, de 5.168, ru 1.248 | chrF es 11.1, de 13.8, ru 49.1
+  count-matched n per layer (n_max = smaller group): enc0:734 enc1:1238 enc2:1212 enc3:1111 dec0:1215 dec1:988 dec2:1065 dec3:905
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.239     0.176
+shuffle     3.239     2.889
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 118s
+es_europe phase 19 (es): intact loss es 1.204, de 7.187, ru 3.804 | chrF es 52.8, de 21.7, ru 19.7
+  count-matched n per layer (n_max = smaller group): enc0:689 enc1:1253 enc2:1270 enc3:1062 dec0:979 dec1:1223 dec2:1123 dec3:974
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.439     0.183
+shuffle     3.236     2.944
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 107s
+es_europe phase 20 (de): intact loss es 6.253, de 1.528, ru 4.891 | chrF es 21.2, de 56.3, ru 5.2
+  count-matched n per layer (n_max = smaller group): enc0:688 enc1:1272 enc2:1236 enc3:1050 dec0:903 dec1:1227 dec2:1155 dec3:1244
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.566     0.175
+shuffle     3.601     2.941
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 111s
+es_europe phase 21 (ru): intact loss es 7.640, de 4.992, ru 1.238 | chrF es 11.6, de 14.4, ru 50.3
+  count-matched n per layer (n_max = smaller group): enc0:686 enc1:1229 enc2:1276 enc3:1075 dec0:1266 dec1:986 dec2:1105 dec3:907
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.444     0.251
+shuffle     3.743     3.293
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 123s
+es_europe phase 22 (es): intact loss es 1.197, de 7.141, ru 3.678 | chrF es 52.2, de 21.7, ru 20.2
+  count-matched n per layer (n_max = smaller group): enc0:639 enc1:1277 enc2:1257 enc3:1032 dec0:999 dec1:1248 dec2:1121 dec3:927
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.366     0.219
+shuffle     3.452     3.189
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 112s
+es_europe phase 23 (de): intact loss es 6.196, de 1.538, ru 4.892 | chrF es 21.2, de 57.6, ru 6.9
+  count-matched n per layer (n_max = smaller group): enc0:661 enc1:1275 enc2:1217 enc3:1067 dec0:912 dec1:1198 dec2:1168 dec3:1216
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.503     0.232
+shuffle     3.467     3.008
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 112s
+es_europe phase 24 (ru): intact loss es 7.732, de 4.982, ru 1.240 | chrF es 11.2, de 14.6, ru 48.5
+  count-matched n per layer (n_max = smaller group): enc0:689 enc1:1270 enc2:1150 enc3:1117 dec0:1254 dec1:983 dec2:1060 dec3:930
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.410     0.193
+shuffle     3.702     3.051
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 120s
+es_europe phase 25 (es): intact loss es 1.191, de 7.135, ru 3.675 | chrF es 51.7, de 21.6, ru 21.8
+  count-matched n per layer (n_max = smaller group): enc0:675 enc1:1235 enc2:1277 enc3:1065 dec0:1038 dec1:1248 dec2:1124 dec3:979
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.520     0.204
+shuffle     3.706     2.988
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 94s
+[W1203 07:02:41.955309297 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1967128576 bytes (free: 1907294208, total: 33670758400).
+es_europe phase 26 (de): intact loss es 6.173, de 1.511, ru 4.827 | chrF es 21.1, de 56.7, ru 5.5
+  count-matched n per layer (n_max = smaller group): enc0:654 enc1:1266 enc2:1227 enc3:1096 dec0:906 dec1:1274 dec2:1136 dec3:1214
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.528     0.250
+shuffle     3.359     3.238
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 110s
+[W1203 07:04:34.048036286 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1967128576 bytes (free: 818872320, total: 33670758400).
+es_europe phase 27 (ru): intact loss es 7.652, de 4.875, ru 1.245 | chrF es 11.8, de 15.2, ru 48.3
+  count-matched n per layer (n_max = smaller group): enc0:648 enc1:1265 enc2:1154 enc3:1104 dec0:1260 dec1:1049 dec2:1029 dec3:913
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.335     0.237
+shuffle     3.483     3.086
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 118s
+[W1203 07:06:30.798319811 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1967128576 bytes (free: 1049559040, total: 33670758400).
+es_europe phase 28 (es): intact loss es 1.186, de 7.111, ru 3.699 | chrF es 52.2, de 21.9, ru 21.0
+  count-matched n per layer (n_max = smaller group): enc0:651 enc1:1279 enc2:1253 enc3:1102 dec0:995 dec1:1243 dec2:1093 dec3:989
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.504     0.214
+shuffle     3.541     3.449
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 114s
+[W1203 07:08:26.676219826 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1967128576 bytes (free: 1049559040, total: 33670758400).
+es_europe phase 29 (de): intact loss es 6.156, de 1.511, ru 4.769 | chrF es 21.3, de 56.6, ru 7.7
+  count-matched n per layer (n_max = smaller group): enc0:638 enc1:1257 enc2:1254 enc3:1114 dec0:899 dec1:1241 dec2:1093 dec3:1240
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.512     0.226
+shuffle     3.495     3.184
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 116s
+[W1203 07:10:20.597023906 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1967128576 bytes (free: 1112473600, total: 33670758400).
+es_europe phase 30 (ru): intact loss es 7.635, de 4.834, ru 1.244 | chrF es 11.5, de 14.6, ru 49.8
+  count-matched n per layer (n_max = smaller group): enc0:670 enc1:1216 enc2:1168 enc3:1057 dec0:1222 dec1:1038 dec2:1073 dec3:901
+  all 8 layers, loss rise (average of languages and draws):
+cond     self@1.0  task@1.0
+mode                       
+lesion      0.525     0.237
+shuffle     3.541     2.922
+  restored model check: loss differs from intact by 0.00000 (should be ~0) | 119s
+done
+
+===== Thu 12:54 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out train_next/es_europe_s2/p004 --part train --task next --model es_europe_s2_p4=v19_es_europe_s2:4 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+start model: es_europe_s2_p4 = v19_es_europe_s2 phase 4 (last trained on es) | languages es, de, ru
+  enc0: working 2560, self 1763, task 797 -> count-matched n_max 797
+  enc1: working 2560, self 1353, task 1207 -> count-matched n_max 1207
+  enc2: working 2560, self 1433, task 1127 -> count-matched n_max 1127
+  enc3: working 2560, self 1613, task 947 -> count-matched n_max 947
+  dec0: working 2560, self 1439, task 1121 -> count-matched n_max 1121
+  dec1: working 2560, self 1291, task 1269 -> count-matched n_max 1269
+  dec2: working 2560, self 1308, task 1252 -> count-matched n_max 1252
+  dec3: working 2560, self 1500, task 1060 -> count-matched n_max 1060
+  self found in 10s
+  next language = de (phase 5 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+
+===== Thu 12:54 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out train_next/es_europe_s2/p006 --part train --task next --model es_europe_s2_p6=v19_es_europe_s2:6 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+start model: es_europe_s2_p6 = v19_es_europe_s2 phase 6 (last trained on ru) | languages es, de, ru
+
+===== Thu 12:54 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out train_next/es_europe_s2/p008 --part train --task next --model es_europe_s2_p8=v19_es_europe_s2:8 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+start model: es_europe_s2_p8 = v19_es_europe_s2 phase 8 (last trained on de) | languages es, de, ru
+  enc0: working 2560, self 1761, task 799 -> count-matched n_max 799
+  enc1: working 2560, self 1274, task 1286 -> count-matched n_max 1274
+  enc2: working 2560, self 1359, task 1201 -> count-matched n_max 1201
+  enc3: working 2560, self 1647, task 913 -> count-matched n_max 913
+  dec0: working 2560, self 1190, task 1370 -> count-matched n_max 1190
+  dec1: working 2560, self 1099, task 1461 -> count-matched n_max 1099
+  dec2: working 2560, self 1222, task 1338 -> count-matched n_max 1222
+  dec3: working 2560, self 1716, task 844 -> count-matched n_max 844
+  self found in 9s
+  next language = es (phase 7 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  enc0: working 2560, self 1797, task 763 -> count-matched n_max 763
+  enc1: working 2560, self 1297, task 1263 -> count-matched n_max 1263
+  enc2: working 2560, self 1330, task 1230 -> count-matched n_max 1230
+  enc3: working 2560, self 1678, task 882 -> count-matched n_max 882
+  dec0: working 2560, self 1603, task 957 -> count-matched n_max 957
+  dec1: working 2560, self 1277, task 1283 -> count-matched n_max 1277
+  dec2: working 2560, self 1291, task 1269 -> count-matched n_max 1269
+  dec3: working 2560, self 1371, task 1189 -> count-matched n_max 1189
+  self found in 11s
+  next language = ru (phase 9 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+
+===== Thu 12:54 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out train_next/es_europe_s2/p010 --part train --task next --model es_europe_s2_p10=v19_es_europe_s2:10 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+start model: es_europe_s2_p10 = v19_es_europe_s2 phase 10 (last trained on es) | languages es, de, ru
+  enc0: working 2560, self 1834, task 726 -> count-matched n_max 726
+  enc1: working 2560, self 1286, task 1274 -> count-matched n_max 1274
+  enc2: working 2560, self 1373, task 1187 -> count-matched n_max 1187
+  enc3: working 2560, self 1580, task 980 -> count-matched n_max 980
+  dec0: working 2560, self 1524, task 1036 -> count-matched n_max 1036
+  dec1: working 2560, self 1243, task 1317 -> count-matched n_max 1243
+  dec2: working 2560, self 1285, task 1275 -> count-matched n_max 1275
+  dec3: working 2560, self 1575, task 985 -> count-matched n_max 985
+  self found in 9s
+  next language = de (phase 11 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+
+===== Thu 12:55 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out train_next/es_europe_s2/p012 --part train --task next --model es_europe_s2_p12=v19_es_europe_s2:12 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+start model: es_europe_s2_p12 = v19_es_europe_s2 phase 12 (last trained on ru) | languages es, de, ru
+
+===== Thu 12:55 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out train_next/es_europe_s2/p014 --part train --task next --model es_europe_s2_p14=v19_es_europe_s2:14 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+start model: es_europe_s2_p14 = v19_es_europe_s2 phase 14 (last trained on de) | languages es, de, ru
+
+===== Thu 12:56 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out train_next/es_europe_s2/p016 --part train --task next --model es_europe_s2_p16=v19_es_europe_s2:16 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+  enc0: working 2560, self 1763, task 797 -> count-matched n_max 797
+  enc1: working 2560, self 1233, task 1327 -> count-matched n_max 1233
+  enc2: working 2560, self 1301, task 1259 -> count-matched n_max 1259
+  enc3: working 2560, self 1540, task 1020 -> count-matched n_max 1020
+  dec0: working 2560, self 1189, task 1371 -> count-matched n_max 1189
+  dec1: working 2560, self 1026, task 1534 -> count-matched n_max 1026
+  dec2: working 2560, self 1061, task 1499 -> count-matched n_max 1061
+  dec3: working 2560, self 1684, task 876 -> count-matched n_max 876
+  self found in 10s
+  next language = es (phase 13 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+start model: es_europe_s2_p16 = v19_es_europe_s2 phase 16 (last trained on es) | languages es, de, ru
+  enc0: working 2560, self 1826, task 734 -> count-matched n_max 734
+  enc1: working 2560, self 1324, task 1236 -> count-matched n_max 1236
+  enc2: working 2560, self 1360, task 1200 -> count-matched n_max 1200
+  enc3: working 2560, self 1554, task 1006 -> count-matched n_max 1006
+  dec0: working 2560, self 1673, task 887 -> count-matched n_max 887
+  dec1: working 2560, self 1270, task 1290 -> count-matched n_max 1270
+  dec2: working 2560, self 1218, task 1342 -> count-matched n_max 1218
+  dec3: working 2560, self 1293, task 1267 -> count-matched n_max 1267
+  self found in 10s
+  next language = ru (phase 15 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  enc0: working 2560, self 1858, task 702 -> count-matched n_max 702
+  enc1: working 2560, self 1280, task 1280 -> count-matched n_max 1280
+  enc2: working 2560, self 1330, task 1230 -> count-matched n_max 1230
+  enc3: working 2560, self 1525, task 1035 -> count-matched n_max 1035
+  dec0: working 2560, self 1542, task 1018 -> count-matched n_max 1018
+  dec1: working 2560, self 1225, task 1335 -> count-matched n_max 1225
+  dec2: working 2560, self 1164, task 1396 -> count-matched n_max 1164
+  dec3: working 2560, self 1583, task 977 -> count-matched n_max 977
+  self found in 10s
+  next language = de (phase 17 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  es_europe_s2_p6 | next | none    | none      | seed 0 | 0 neurons | loss 7.725 -> 1.529 | chrF 8.1 -> 48.2 | 121s | left in this call: 2 runs, about 4 min
+  es_europe_s2_p8 | next | none    | none      | seed 0 | 0 neurons | loss 5.314 -> 1.601 | chrF 4.3 -> 43.7 | 120s | left in this call: 2 runs, about 4 min
+  es_europe_s2_p4 | next | none    | none      | seed 0 | 0 neurons | loss 7.259 -> 2.047 | chrF 21.1 -> 48.6 | 148s | left in this call: 2 runs, about 5 min
+
+===== Thu 12:56 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out train_next/es_europe_s2/p018 --part train --task next --model es_europe_s2_p18=v19_es_europe_s2:18 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+start model: es_europe_s2_p18 = v19_es_europe_s2 phase 18 (last trained on ru) | languages es, de, ru
+  enc0: working 2560, self 1826, task 734 -> count-matched n_max 734
+  enc1: working 2560, self 1238, task 1322 -> count-matched n_max 1238
+  enc2: working 2560, self 1212, task 1348 -> count-matched n_max 1212
+  enc3: working 2560, self 1449, task 1111 -> count-matched n_max 1111
+  dec0: working 2560, self 1215, task 1345 -> count-matched n_max 1215
+  dec1: working 2560, self 988, task 1572 -> count-matched n_max 988
+  dec2: working 2560, self 1065, task 1495 -> count-matched n_max 1065
+  dec3: working 2560, self 1655, task 905 -> count-matched n_max 905
+  self found in 9s
+  next language = es (phase 19 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+
+===== Thu 12:57 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out train_next/es_europe_s2/p020 --part train --task next --model es_europe_s2_p20=v19_es_europe_s2:20 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+
+===== Thu 12:57 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out train_next/es_europe_s2/p022 --part train --task next --model es_europe_s2_p22=v19_es_europe_s2:22 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+start model: es_europe_s2_p22 = v19_es_europe_s2 phase 22 (last trained on es) | languages es, de, ru
+start model: es_europe_s2_p20 = v19_es_europe_s2 phase 20 (last trained on de) | languages es, de, ru
+  enc0: working 2560, self 1872, task 688 -> count-matched n_max 688
+  enc1: working 2560, self 1288, task 1272 -> count-matched n_max 1272
+  enc2: working 2560, self 1324, task 1236 -> count-matched n_max 1236
+  enc3: working 2560, self 1510, task 1050 -> count-matched n_max 1050
+  dec0: working 2560, self 1657, task 903 -> count-matched n_max 903
+  dec1: working 2560, self 1227, task 1333 -> count-matched n_max 1227
+  dec2: working 2560, self 1155, task 1405 -> count-matched n_max 1155
+  dec3: working 2560, self 1316, task 1244 -> count-matched n_max 1244
+  self found in 11s
+  enc0: working 2560, self 1921, task 639 -> count-matched n_max 639
+  enc1: working 2560, self 1283, task 1277 -> count-matched n_max 1277
+  enc2: working 2560, self 1303, task 1257 -> count-matched n_max 1257
+  enc3: working 2560, self 1528, task 1032 -> count-matched n_max 1032
+  dec0: working 2560, self 1561, task 999 -> count-matched n_max 999
+  dec1: working 2560, self 1248, task 1312 -> count-matched n_max 1248
+  dec2: working 2560, self 1121, task 1439 -> count-matched n_max 1121
+  dec3: working 2560, self 1633, task 927 -> count-matched n_max 927
+  self found in 11s
+  next language = ru (phase 21 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  next language = de (phase 23 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  es_europe_s2_p10 | next | none    | none      | seed 0 | 0 neurons | loss 7.055 -> 1.865 | chrF 21.0 -> 50.8 | 144s | left in this call: 2 runs, about 5 min
+
+===== Thu 12:58 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out train_next/es_europe_s2/p024 --part train --task next --model es_europe_s2_p24=v19_es_europe_s2:24 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+start model: es_europe_s2_p24 = v19_es_europe_s2 phase 24 (last trained on ru) | languages es, de, ru
+  enc0: working 2560, self 1871, task 689 -> count-matched n_max 689
+  enc1: working 2560, self 1270, task 1290 -> count-matched n_max 1270
+  enc2: working 2560, self 1150, task 1410 -> count-matched n_max 1150
+  enc3: working 2560, self 1443, task 1117 -> count-matched n_max 1117
+  dec0: working 2560, self 1254, task 1306 -> count-matched n_max 1254
+  dec1: working 2560, self 983, task 1577 -> count-matched n_max 983
+  dec2: working 2560, self 1060, task 1500 -> count-matched n_max 1060
+  dec3: working 2560, self 1630, task 930 -> count-matched n_max 930
+  self found in 9s
+  next language = es (phase 25 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  es_europe_s2_p12 | next | none    | none      | seed 0 | 0 neurons | loss 7.778 -> 1.468 | chrF 9.7 -> 49.0 | 142s | left in this call: 2 runs, about 5 min
+  es_europe_s2_p14 | next | none    | none      | seed 0 | 0 neurons | loss 4.883 -> 1.520 | chrF 5.4 -> 44.8 | 143s | left in this call: 2 runs, about 5 min
+[W1203 12:58:40.087158960 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2048917504 bytes (free: 918880256, total: 33670758400).
+
+===== Thu 12:58 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out train_next/es_europe_s2/p026 --part train --task next --model es_europe_s2_p26=v19_es_europe_s2:26 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+  es_europe_s2_p16 | next | none    | none      | seed 0 | 0 neurons | loss 7.063 -> 1.817 | chrF 21.0 -> 51.5 | 141s | left in this call: 2 runs, about 5 min
+[W1203 12:58:44.650655538 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2046820352 bytes (free: 883228672, total: 33670758400).
+start model: es_europe_s2_p26 = v19_es_europe_s2 phase 26 (last trained on de) | languages es, de, ru
+[W1203 12:58:51.683906776 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2048917504 bytes (free: 1373962240, total: 33670758400).
+  enc0: working 2560, self 1906, task 654 -> count-matched n_max 654
+  enc1: working 2560, self 1294, task 1266 -> count-matched n_max 1266
+  enc2: working 2560, self 1227, task 1333 -> count-matched n_max 1227
+  enc3: working 2560, self 1464, task 1096 -> count-matched n_max 1096
+  dec0: working 2560, self 1654, task 906 -> count-matched n_max 906
+  dec1: working 2560, self 1274, task 1286 -> count-matched n_max 1274
+  dec2: working 2560, self 1136, task 1424 -> count-matched n_max 1136
+  dec3: working 2560, self 1346, task 1214 -> count-matched n_max 1214
+  self found in 9s
+  next language = ru (phase 27 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  es_europe_s2_p6 | next | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 8.641 -> 1.597 | chrF 6.7 -> 47.6 | 143s | left in this call: 1 runs, about 2 min
+  es_europe_s2_p8 | next | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 6.985 -> 1.674 | chrF 5.8 -> 42.7 | 143s | left in this call: 1 runs, about 2 min
+  es_europe_s2_p4 | next | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 8.268 -> 2.100 | chrF 8.6 -> 48.0 | 144s | left in this call: 1 runs, about 2 min
+  es_europe_s2_p18 | next | none    | none      | seed 0 | 0 neurons | loss 7.734 -> 1.443 | chrF 10.8 -> 48.8 | 124s | left in this call: 2 runs, about 4 min
+
+===== Thu 12:59 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out train_next/es_europe_s2/p028 --part train --task next --model es_europe_s2_p28=v19_es_europe_s2:28 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+start model: es_europe_s2_p28 = v19_es_europe_s2 phase 28 (last trained on es) | languages es, de, ru
+  enc0: working 2560, self 1909, task 651 -> count-matched n_max 651
+  enc1: working 2560, self 1281, task 1279 -> count-matched n_max 1279
+  enc2: working 2560, self 1253, task 1307 -> count-matched n_max 1253
+  enc3: working 2560, self 1458, task 1102 -> count-matched n_max 1102
+  dec0: working 2560, self 1565, task 995 -> count-matched n_max 995
+  dec1: working 2560, self 1243, task 1317 -> count-matched n_max 1243
+  dec2: working 2560, self 1093, task 1467 -> count-matched n_max 1093
+  dec3: working 2560, self 1571, task 989 -> count-matched n_max 989
+  self found in 9s
+  next language = de (phase 29 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  es_europe_s2_p10 | next | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 8.425 -> 1.946 | chrF 4.6 -> 50.4 | 144s | left in this call: 1 runs, about 2 min
+  es_europe_s2_p22 | next | none    | none      | seed 0 | 0 neurons | loss 7.023 -> 1.802 | chrF 21.1 -> 51.7 | 143s | left in this call: 2 runs, about 5 min
+  es_europe_s2_p20 | next | none    | none      | seed 0 | 0 neurons | loss 4.849 -> 1.500 | chrF 5.4 -> 44.3 | 145s | left in this call: 2 runs, about 5 min
+
+===== Thu 13:00 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out train_next/es_europe_s2/p030 --part train --task next --model es_europe_s2_p30=v19_es_europe_s2:30 --mode shuffle --conds none,self@1.0,task@1.0 --seeds 0 --steps 1000
+[W1203 13:00:08.174462361 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2048917504 bytes (free: 885325824, total: 33670758400).
+start model: es_europe_s2_p30 = v19_es_europe_s2 phase 30 (last trained on ru) | languages es, de, ru
+
+===== Thu 13:00 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out heldout_indonesian/es_europe_s2/p004 --part train --task indonesian --model es_europe_s2_p4=v19_es_europe_s2:4 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+[W1203 13:00:19.224023554 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2048917504 bytes (free: 1315241984, total: 33670758400).
+  enc0: working 2560, self 1890, task 670 -> count-matched n_max 670
+  enc1: working 2560, self 1344, task 1216 -> count-matched n_max 1216
+  enc2: working 2560, self 1168, task 1392 -> count-matched n_max 1168
+  enc3: working 2560, self 1503, task 1057 -> count-matched n_max 1057
+  dec0: working 2560, self 1222, task 1338 -> count-matched n_max 1222
+  dec1: working 2560, self 1038, task 1522 -> count-matched n_max 1038
+  dec2: working 2560, self 1073, task 1487 -> count-matched n_max 1073
+  dec3: working 2560, self 1659, task 901 -> count-matched n_max 901
+  self found in 10s
+  next language = es (phase 31 of the normal schedule)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+start model: es_europe_s2_p4 = v19_es_europe_s2 phase 4 (last trained on es) | languages es, de, ru
+  enc0: working 2560, self 1763, task 797 -> count-matched n_max 797
+  enc1: working 2560, self 1353, task 1207 -> count-matched n_max 1207
+  enc2: working 2560, self 1433, task 1127 -> count-matched n_max 1127
+  enc3: working 2560, self 1613, task 947 -> count-matched n_max 947
+  dec0: working 2560, self 1439, task 1121 -> count-matched n_max 1121
+  dec1: working 2560, self 1291, task 1269 -> count-matched n_max 1269
+  dec2: working 2560, self 1308, task 1252 -> count-matched n_max 1252
+  dec3: working 2560, self 1500, task 1060 -> count-matched n_max 1060
+  self found in 9s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  es_europe_s2_p12 | next | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 8.999 -> 1.545 | chrF 3.8 -> 48.1 | 122s | left in this call: 1 runs, about 2 min
+
+===== Thu 13:00 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out heldout_turkish/es_europe_s2/p004 --part train --task turkish --model es_europe_s2_p4=v19_es_europe_s2:4 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+  es_europe_s2_p24 | next | none    | none      | seed 0 | 0 neurons | loss 7.849 -> 1.435 | chrF 10.8 -> 48.8 | 139s | left in this call: 2 runs, about 5 min
+start model: es_europe_s2_p4 = v19_es_europe_s2 phase 4 (last trained on es) | languages es, de, ru
+  enc0: working 2560, self 1763, task 797 -> count-matched n_max 797
+  enc1: working 2560, self 1353, task 1207 -> count-matched n_max 1207
+  enc2: working 2560, self 1433, task 1127 -> count-matched n_max 1127
+  enc3: working 2560, self 1613, task 947 -> count-matched n_max 947
+  dec0: working 2560, self 1439, task 1121 -> count-matched n_max 1121
+  dec1: working 2560, self 1291, task 1269 -> count-matched n_max 1269
+  dec2: working 2560, self 1308, task 1252 -> count-matched n_max 1252
+  dec3: working 2560, self 1500, task 1060 -> count-matched n_max 1060
+  self found in 9s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  es_europe_s2_p14 | next | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 7.188 -> 1.604 | chrF 3.4 -> 43.4 | 141s | left in this call: 1 runs, about 2 min
+  es_europe_s2_p16 | next | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 8.746 -> 1.906 | chrF 4.8 -> 49.6 | 141s | left in this call: 1 runs, about 2 min
+[W1203 13:01:05.683943370 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2046820352 bytes (free: 1646592000, total: 33670758400).
+  es_europe_s2_p4 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 7.980 -> 2.099 | chrF 10.0 -> 48.5 | 123s | left in this call: 0 runs, about 0 min
+done
+
+===== Thu 13:01 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out heldout_finnish/es_europe_s2/p004 --part train --task finnish --model es_europe_s2_p4=v19_es_europe_s2:4 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: es_europe_s2_p4 = v19_es_europe_s2 phase 4 (last trained on es) | languages es, de, ru
+  es_europe_s2_p6 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 8.347 -> 1.574 | chrF 4.0 -> 47.9 | 142s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s2_p26 | next | none    | none      | seed 0 | 0 neurons | loss 4.752 -> 1.487 | chrF 5.9 -> 45.3 | 144s | left in this call: 2 runs, about 5 min
+[W1203 13:01:26.356684754 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2048917504 bytes (free: 944046080, total: 33670758400).
+  es_europe_s2_p8 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 6.690 -> 1.662 | chrF 1.0 -> 43.3 | 142s | left in this call: 0 runs, about 0 min
+done
+
+===== Thu 13:01 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out heldout_korean/es_europe_s2/p004 --part train --task korean --model es_europe_s2_p4=v19_es_europe_s2:4 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+  enc0: working 2560, self 1763, task 797 -> count-matched n_max 797
+  enc1: working 2560, self 1353, task 1207 -> count-matched n_max 1207
+  enc2: working 2560, self 1433, task 1127 -> count-matched n_max 1127
+  enc3: working 2560, self 1613, task 947 -> count-matched n_max 947
+  dec0: working 2560, self 1439, task 1121 -> count-matched n_max 1121
+  dec1: working 2560, self 1291, task 1269 -> count-matched n_max 1269
+  dec2: working 2560, self 1308, task 1252 -> count-matched n_max 1252
+  dec3: working 2560, self 1500, task 1060 -> count-matched n_max 1060
+  self found in 11s
+
+===== Thu 13:01 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out heldout_indonesian/es_europe_s2/p008 --part train --task indonesian --model es_europe_s2_p8=v19_es_europe_s2:8 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: es_europe_s2_p4 = v19_es_europe_s2 phase 4 (last trained on es) | languages es, de, ru
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  es_europe_s2_p18 | next | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 8.885 -> 1.522 | chrF 2.0 -> 48.3 | 141s | left in this call: 1 runs, about 2 min
+start model: es_europe_s2_p8 = v19_es_europe_s2 phase 8 (last trained on de) | languages es, de, ru
+[W1203 13:01:37.080508743 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2048917504 bytes (free: 1550123008, total: 33670758400).
+  enc0: working 2560, self 1763, task 797 -> count-matched n_max 797
+  enc1: working 2560, self 1353, task 1207 -> count-matched n_max 1207
+  enc2: working 2560, self 1433, task 1127 -> count-matched n_max 1127
+  enc3: working 2560, self 1613, task 947 -> count-matched n_max 947
+  dec0: working 2560, self 1439, task 1121 -> count-matched n_max 1121
+  dec1: working 2560, self 1291, task 1269 -> count-matched n_max 1269
+  dec2: working 2560, self 1308, task 1252 -> count-matched n_max 1252
+  dec3: working 2560, self 1500, task 1060 -> count-matched n_max 1060
+  self found in 10s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  enc0: working 2560, self 1797, task 763 -> count-matched n_max 763
+  enc1: working 2560, self 1297, task 1263 -> count-matched n_max 1263
+  enc2: working 2560, self 1330, task 1230 -> count-matched n_max 1230
+  enc3: working 2560, self 1678, task 882 -> count-matched n_max 882
+  dec0: working 2560, self 1603, task 957 -> count-matched n_max 957
+  dec1: working 2560, self 1277, task 1283 -> count-matched n_max 1277
+  dec2: working 2560, self 1291, task 1269 -> count-matched n_max 1269
+  dec3: working 2560, self 1371, task 1189 -> count-matched n_max 1189
+  self found in 9s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  es_europe_s2_p28 | next | none    | none      | seed 0 | 0 neurons | loss 7.001 -> 1.786 | chrF 21.2 -> 51.8 | 123s | left in this call: 2 runs, about 4 min
+  es_europe_s2_p10 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 8.483 -> 1.920 | chrF 12.2 -> 50.4 | 122s | left in this call: 0 runs, about 0 min
+done
+
+===== Thu 13:02 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out heldout_turkish/es_europe_s2/p008 --part train --task turkish --model es_europe_s2_p8=v19_es_europe_s2:8 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: es_europe_s2_p8 = v19_es_europe_s2 phase 8 (last trained on de) | languages es, de, ru
+  enc0: working 2560, self 1797, task 763 -> count-matched n_max 763
+  enc1: working 2560, self 1297, task 1263 -> count-matched n_max 1263
+  enc2: working 2560, self 1330, task 1230 -> count-matched n_max 1230
+  enc3: working 2560, self 1678, task 882 -> count-matched n_max 882
+  dec0: working 2560, self 1603, task 957 -> count-matched n_max 957
+  dec1: working 2560, self 1277, task 1283 -> count-matched n_max 1277
+  dec2: working 2560, self 1291, task 1269 -> count-matched n_max 1269
+  dec3: working 2560, self 1371, task 1189 -> count-matched n_max 1189
+  self found in 9s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  es_europe_s2_p22 | next | shuffle | self@1.0  | seed 0 | 5119 neurons | loss 8.869 -> 1.890 | chrF 3.3 -> 50.5 | 143s | left in this call: 1 runs, about 2 min
+  es_europe_s2_p20 | next | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 7.326 -> 1.584 | chrF 0.2 -> 43.5 | 144s | left in this call: 1 runs, about 2 min
+  es_europe_s2_p30 | next | none    | none      | seed 0 | 0 neurons | loss 7.702 -> 1.414 | chrF 11.2 -> 49.2 | 142s | left in this call: 2 runs, about 5 min
+[W1203 13:02:49.613137715 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2046820352 bytes (free: 1092943872, total: 33670758400).
+  es_europe_s2_p24 | next | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 9.356 -> 1.506 | chrF 6.1 -> 48.7 | 126s | left in this call: 1 runs, about 2 min
+  es_europe_s2_p4 | indonesian | none    | none      | seed 0 | 0 neurons | loss 9.797 -> 1.787 | chrF 22.3 -> 54.0 | 142s | left in this call: 2 runs, about 5 min
+  es_europe_s2_p14 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 6.822 -> 1.587 | chrF 0.6 -> 44.0 | 117s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s2_p12 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 9.044 -> 1.515 | chrF 3.3 -> 48.3 | 141s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s2_p16 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 8.326 -> 1.883 | chrF 3.4 -> 50.6 | 118s | left in this call: 0 runs, about 0 min
+done
+
+===== Thu 13:03 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out heldout_finnish/es_europe_s2/p008 --part train --task finnish --model es_europe_s2_p8=v19_es_europe_s2:8 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+
+===== Thu 13:03 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out heldout_korean/es_europe_s2/p008 --part train --task korean --model es_europe_s2_p8=v19_es_europe_s2:8 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: es_europe_s2_p8 = v19_es_europe_s2 phase 8 (last trained on de) | languages es, de, ru
+start model: es_europe_s2_p8 = v19_es_europe_s2 phase 8 (last trained on de) | languages es, de, ru
+
+===== Thu 13:03 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out heldout_indonesian/es_europe_s2/p012 --part train --task indonesian --model es_europe_s2_p12=v19_es_europe_s2:12 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: es_europe_s2_p12 = v19_es_europe_s2 phase 12 (last trained on ru) | languages es, de, ru
+  enc0: working 2560, self 1797, task 763 -> count-matched n_max 763
+  enc1: working 2560, self 1297, task 1263 -> count-matched n_max 1263
+  enc2: working 2560, self 1330, task 1230 -> count-matched n_max 1230
+  enc3: working 2560, self 1678, task 882 -> count-matched n_max 882
+  dec0: working 2560, self 1603, task 957 -> count-matched n_max 957
+  dec1: working 2560, self 1277, task 1283 -> count-matched n_max 1277
+  dec2: working 2560, self 1291, task 1269 -> count-matched n_max 1269
+  dec3: working 2560, self 1371, task 1189 -> count-matched n_max 1189
+  self found in 11s
+  enc0: working 2560, self 1797, task 763 -> count-matched n_max 763
+  enc1: working 2560, self 1297, task 1263 -> count-matched n_max 1263
+  enc2: working 2560, self 1330, task 1230 -> count-matched n_max 1230
+  enc3: working 2560, self 1678, task 882 -> count-matched n_max 882
+  dec0: working 2560, self 1603, task 957 -> count-matched n_max 957
+  dec1: working 2560, self 1277, task 1283 -> count-matched n_max 1277
+  dec2: working 2560, self 1291, task 1269 -> count-matched n_max 1269
+  dec3: working 2560, self 1371, task 1189 -> count-matched n_max 1189
+  self found in 12s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  enc0: working 2560, self 1763, task 797 -> count-matched n_max 797
+  enc1: working 2560, self 1233, task 1327 -> count-matched n_max 1233
+  enc2: working 2560, self 1301, task 1259 -> count-matched n_max 1259
+  enc3: working 2560, self 1540, task 1020 -> count-matched n_max 1020
+  dec0: working 2560, self 1189, task 1371 -> count-matched n_max 1189
+  dec1: working 2560, self 1026, task 1534 -> count-matched n_max 1026
+  dec2: working 2560, self 1061, task 1499 -> count-matched n_max 1061
+  dec3: working 2560, self 1684, task 876 -> count-matched n_max 876
+  self found in 11s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  es_europe_s2_p4 | turkish | none    | none      | seed 0 | 0 neurons | loss 10.079 -> 2.301 | chrF 19.5 -> 35.3 | 158s | left in this call: 2 runs, about 5 min
+  es_europe_s2_p26 | next | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 7.086 -> 1.571 | chrF 1.5 -> 43.8 | 143s | left in this call: 1 runs, about 2 min
+  es_europe_s2_p18 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 8.902 -> 1.504 | chrF 3.6 -> 48.3 | 142s | left in this call: 0 runs, about 0 min
+done
+
+===== Thu 13:04 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out heldout_turkish/es_europe_s2/p012 --part train --task turkish --model es_europe_s2_p12=v19_es_europe_s2:12 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+  es_europe_s2_p4 | korean | none    | none      | seed 0 | 0 neurons | loss 9.047 -> 3.251 | chrF 3.4 -> 12.2 | 138s | left in this call: 2 runs, about 5 min
+  es_europe_s2_p8 | indonesian | none    | none      | seed 0 | 0 neurons | loss 9.769 -> 1.748 | chrF 21.5 -> 54.4 | 137s | left in this call: 2 runs, about 5 min
+start model: es_europe_s2_p12 = v19_es_europe_s2 phase 12 (last trained on ru) | languages es, de, ru
+  enc0: working 2560, self 1763, task 797 -> count-matched n_max 797
+  enc1: working 2560, self 1233, task 1327 -> count-matched n_max 1233
+  enc2: working 2560, self 1301, task 1259 -> count-matched n_max 1259
+  enc3: working 2560, self 1540, task 1020 -> count-matched n_max 1020
+  dec0: working 2560, self 1189, task 1371 -> count-matched n_max 1189
+  dec1: working 2560, self 1026, task 1534 -> count-matched n_max 1026
+  dec2: working 2560, self 1061, task 1499 -> count-matched n_max 1061
+  dec3: working 2560, self 1684, task 876 -> count-matched n_max 876
+  self found in 9s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  es_europe_s2_p4 | finnish | none    | none      | seed 0 | 0 neurons | loss 10.059 -> 2.312 | chrF 19.0 -> 38.5 | 162s | left in this call: 2 runs, about 5 min
+  es_europe_s2_p28 | next | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 8.725 -> 1.886 | chrF 4.3 -> 49.8 | 144s | left in this call: 1 runs, about 2 min
+  es_europe_s2_p30 | next | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 8.803 -> 1.498 | chrF 4.3 -> 48.5 | 117s | left in this call: 1 runs, about 2 min
+  es_europe_s2_p22 | next | shuffle | task@1.0  | seed 0 | 5119 neurons | loss 8.775 -> 1.873 | chrF 9.5 -> 51.5 | 143s | left in this call: 0 runs, about 0 min
+done
+
+===== Thu 13:04 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out heldout_finnish/es_europe_s2/p012 --part train --task finnish --model es_europe_s2_p12=v19_es_europe_s2:12 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+  es_europe_s2_p20 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 7.075 -> 1.579 | chrF 4.1 -> 43.5 | 143s | left in this call: 0 runs, about 0 min
+done
+start model: es_europe_s2_p12 = v19_es_europe_s2 phase 12 (last trained on ru) | languages es, de, ru
+
+===== Thu 13:04 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out heldout_korean/es_europe_s2/p012 --part train --task korean --model es_europe_s2_p12=v19_es_europe_s2:12 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: es_europe_s2_p12 = v19_es_europe_s2 phase 12 (last trained on ru) | languages es, de, ru
+  enc0: working 2560, self 1763, task 797 -> count-matched n_max 797
+  enc1: working 2560, self 1233, task 1327 -> count-matched n_max 1233
+  enc2: working 2560, self 1301, task 1259 -> count-matched n_max 1259
+  enc3: working 2560, self 1540, task 1020 -> count-matched n_max 1020
+  dec0: working 2560, self 1189, task 1371 -> count-matched n_max 1189
+  dec1: working 2560, self 1026, task 1534 -> count-matched n_max 1026
+  dec2: working 2560, self 1061, task 1499 -> count-matched n_max 1061
+  dec3: working 2560, self 1684, task 876 -> count-matched n_max 876
+  self found in 8s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  es_europe_s2_p8 | turkish | none    | none      | seed 0 | 0 neurons | loss 10.091 -> 2.222 | chrF 19.0 -> 37.5 | 163s | left in this call: 2 runs, about 5 min
+  es_europe_s2_p24 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 8.993 -> 1.482 | chrF 7.2 -> 48.2 | 140s | left in this call: 0 runs, about 0 min
+done
+  enc0: working 2560, self 1763, task 797 -> count-matched n_max 797
+  enc1: working 2560, self 1233, task 1327 -> count-matched n_max 1233
+  enc2: working 2560, self 1301, task 1259 -> count-matched n_max 1259
+  enc3: working 2560, self 1540, task 1020 -> count-matched n_max 1020
+  dec0: working 2560, self 1189, task 1371 -> count-matched n_max 1189
+  dec1: working 2560, self 1026, task 1534 -> count-matched n_max 1026
+  dec2: working 2560, self 1061, task 1499 -> count-matched n_max 1061
+  dec3: working 2560, self 1684, task 876 -> count-matched n_max 876
+  self found in 9s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+
+===== Thu 13:05 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out heldout_indonesian/es_europe_s2/p016 --part train --task indonesian --model es_europe_s2_p16=v19_es_europe_s2:16 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: es_europe_s2_p16 = v19_es_europe_s2 phase 16 (last trained on es) | languages es, de, ru
+  enc0: working 2560, self 1858, task 702 -> count-matched n_max 702
+  enc1: working 2560, self 1280, task 1280 -> count-matched n_max 1280
+  enc2: working 2560, self 1330, task 1230 -> count-matched n_max 1230
+  enc3: working 2560, self 1525, task 1035 -> count-matched n_max 1035
+  dec0: working 2560, self 1542, task 1018 -> count-matched n_max 1018
+  dec1: working 2560, self 1225, task 1335 -> count-matched n_max 1225
+  dec2: working 2560, self 1164, task 1396 -> count-matched n_max 1164
+  dec3: working 2560, self 1583, task 977 -> count-matched n_max 977
+  self found in 9s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  es_europe_s2_p4 | indonesian | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.569 -> 1.818 | chrF 9.5 -> 53.1 | 159s | left in this call: 1 runs, about 3 min
+  es_europe_s2_p26 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 7.419 -> 1.556 | chrF 0.3 -> 44.3 | 120s | left in this call: 0 runs, about 0 min
+done
+
+===== Thu 13:05 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out heldout_turkish/es_europe_s2/p016 --part train --task turkish --model es_europe_s2_p16=v19_es_europe_s2:16 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+  es_europe_s2_p4 | turkish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.647 -> 2.354 | chrF 8.4 -> 34.8 | 137s | left in this call: 1 runs, about 2 min
+start model: es_europe_s2_p16 = v19_es_europe_s2 phase 16 (last trained on es) | languages es, de, ru
+  es_europe_s2_p8 | finnish | none    | none      | seed 0 | 0 neurons | loss 10.059 -> 2.217 | chrF 18.1 -> 40.0 | 157s | left in this call: 2 runs, about 5 min
+  es_europe_s2_p8 | korean | none    | none      | seed 0 | 0 neurons | loss 9.289 -> 3.172 | chrF 3.6 -> 13.7 | 160s | left in this call: 2 runs, about 5 min
+  enc0: working 2560, self 1858, task 702 -> count-matched n_max 702
+  enc1: working 2560, self 1280, task 1280 -> count-matched n_max 1280
+  enc2: working 2560, self 1330, task 1230 -> count-matched n_max 1230
+  enc3: working 2560, self 1525, task 1035 -> count-matched n_max 1035
+  dec0: working 2560, self 1542, task 1018 -> count-matched n_max 1018
+  dec1: working 2560, self 1225, task 1335 -> count-matched n_max 1225
+  dec2: working 2560, self 1164, task 1396 -> count-matched n_max 1164
+  dec3: working 2560, self 1583, task 977 -> count-matched n_max 977
+  self found in 10s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  es_europe_s2_p12 | indonesian | none    | none      | seed 0 | 0 neurons | loss 9.485 -> 1.741 | chrF 1.3 -> 55.5 | 164s | left in this call: 2 runs, about 5 min
+  es_europe_s2_p12 | turkish | none    | none      | seed 0 | 0 neurons | loss 9.746 -> 2.209 | chrF 1.2 -> 37.6 | 143s | left in this call: 2 runs, about 5 min
+  es_europe_s2_p4 | korean | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 9.467 -> 3.305 | chrF 0.4 -> 11.2 | 160s | left in this call: 1 runs, about 2 min
+  es_europe_s2_p28 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 8.867 -> 1.863 | chrF 4.6 -> 51.1 | 145s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s2_p8 | indonesian | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 11.100 -> 1.790 | chrF 8.0 -> 53.4 | 161s | left in this call: 1 runs, about 2 min
+
+===== Thu 13:06 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out heldout_finnish/es_europe_s2/p016 --part train --task finnish --model es_europe_s2_p16=v19_es_europe_s2:16 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+  es_europe_s2_p4 | finnish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.675 -> 2.391 | chrF 8.9 -> 38.2 | 155s | left in this call: 1 runs, about 3 min
+start model: es_europe_s2_p16 = v19_es_europe_s2 phase 16 (last trained on es) | languages es, de, ru
+  enc0: working 2560, self 1858, task 702 -> count-matched n_max 702
+  enc1: working 2560, self 1280, task 1280 -> count-matched n_max 1280
+  enc2: working 2560, self 1330, task 1230 -> count-matched n_max 1230
+  enc3: working 2560, self 1525, task 1035 -> count-matched n_max 1035
+  dec0: working 2560, self 1542, task 1018 -> count-matched n_max 1018
+  dec1: working 2560, self 1225, task 1335 -> count-matched n_max 1225
+  dec2: working 2560, self 1164, task 1396 -> count-matched n_max 1164
+  dec3: working 2560, self 1583, task 977 -> count-matched n_max 977
+  self found in 9s
+  es_europe_s2_p30 | next | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 8.440 -> 1.480 | chrF 4.4 -> 48.3 | 141s | left in this call: 0 runs, about 0 min
+done
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+
+===== Thu 13:07 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out heldout_korean/es_europe_s2/p016 --part train --task korean --model es_europe_s2_p16=v19_es_europe_s2:16 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: es_europe_s2_p16 = v19_es_europe_s2 phase 16 (last trained on es) | languages es, de, ru
+  enc0: working 2560, self 1858, task 702 -> count-matched n_max 702
+  enc1: working 2560, self 1280, task 1280 -> count-matched n_max 1280
+  enc2: working 2560, self 1330, task 1230 -> count-matched n_max 1230
+  enc3: working 2560, self 1525, task 1035 -> count-matched n_max 1035
+  dec0: working 2560, self 1542, task 1018 -> count-matched n_max 1018
+  dec1: working 2560, self 1225, task 1335 -> count-matched n_max 1225
+  dec2: working 2560, self 1164, task 1396 -> count-matched n_max 1164
+  dec3: working 2560, self 1583, task 977 -> count-matched n_max 977
+  self found in 9s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  es_europe_s2_p12 | finnish | none    | none      | seed 0 | 0 neurons | loss 9.862 -> 2.195 | chrF 1.1 -> 40.8 | 160s | left in this call: 2 runs, about 5 min
+  es_europe_s2_p8 | turkish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 11.031 -> 2.294 | chrF 7.5 -> 36.3 | 162s | left in this call: 1 runs, about 3 min
+  es_europe_s2_p12 | korean | none    | none      | seed 0 | 0 neurons | loss 9.857 -> 3.117 | chrF 1.5 -> 13.6 | 166s | left in this call: 2 runs, about 6 min
+  es_europe_s2_p16 | indonesian | none    | none      | seed 0 | 0 neurons | loss 10.041 -> 1.720 | chrF 22.4 -> 54.7 | 157s | left in this call: 2 runs, about 5 min
+  es_europe_s2_p4 | indonesian | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 9.942 -> 1.804 | chrF 10.2 -> 53.8 | 162s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s2_p8 | korean | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 9.729 -> 3.233 | chrF 0.3 -> 12.6 | 138s | left in this call: 1 runs, about 2 min
+
+===== Thu 13:08 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out heldout_indonesian/es_europe_s2/p020 --part train --task indonesian --model es_europe_s2_p20=v19_es_europe_s2:20 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: es_europe_s2_p20 = v19_es_europe_s2 phase 20 (last trained on de) | languages es, de, ru
+  es_europe_s2_p4 | turkish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 9.981 -> 2.344 | chrF 9.6 -> 34.9 | 159s | left in this call: 0 runs, about 0 min
+done
+  enc0: working 2560, self 1872, task 688 -> count-matched n_max 688
+  enc1: working 2560, self 1288, task 1272 -> count-matched n_max 1272
+  enc2: working 2560, self 1324, task 1236 -> count-matched n_max 1236
+  enc3: working 2560, self 1510, task 1050 -> count-matched n_max 1050
+  dec0: working 2560, self 1657, task 903 -> count-matched n_max 903
+  dec1: working 2560, self 1227, task 1333 -> count-matched n_max 1227
+  dec2: working 2560, self 1155, task 1405 -> count-matched n_max 1155
+  dec3: working 2560, self 1316, task 1244 -> count-matched n_max 1244
+  self found in 10s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+
+===== Thu 13:08 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out heldout_turkish/es_europe_s2/p020 --part train --task turkish --model es_europe_s2_p20=v19_es_europe_s2:20 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+  es_europe_s2_p8 | finnish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 11.062 -> 2.307 | chrF 8.0 -> 38.9 | 159s | left in this call: 1 runs, about 3 min
+start model: es_europe_s2_p20 = v19_es_europe_s2 phase 20 (last trained on de) | languages es, de, ru
+  enc0: working 2560, self 1872, task 688 -> count-matched n_max 688
+  enc1: working 2560, self 1288, task 1272 -> count-matched n_max 1272
+  enc2: working 2560, self 1324, task 1236 -> count-matched n_max 1236
+  enc3: working 2560, self 1510, task 1050 -> count-matched n_max 1050
+  dec0: working 2560, self 1657, task 903 -> count-matched n_max 903
+  dec1: working 2560, self 1227, task 1333 -> count-matched n_max 1227
+  dec2: working 2560, self 1155, task 1405 -> count-matched n_max 1155
+  dec3: working 2560, self 1316, task 1244 -> count-matched n_max 1244
+  self found in 9s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  es_europe_s2_p16 | turkish | none    | none      | seed 0 | 0 neurons | loss 10.311 -> 2.221 | chrF 19.3 -> 38.2 | 162s | left in this call: 2 runs, about 5 min
+  es_europe_s2_p12 | indonesian | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.480 -> 1.791 | chrF 3.6 -> 53.3 | 163s | left in this call: 1 runs, about 3 min
+  es_europe_s2_p4 | finnish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.031 -> 2.355 | chrF 9.9 -> 37.9 | 148s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s2_p4 | korean | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 9.454 -> 3.276 | chrF 0.7 -> 12.0 | 161s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s2_p12 | turkish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.554 -> 2.287 | chrF 3.1 -> 36.7 | 164s | left in this call: 1 runs, about 3 min
+
+===== Thu 13:09 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out heldout_finnish/es_europe_s2/p020 --part train --task finnish --model es_europe_s2_p20=v19_es_europe_s2:20 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+
+===== Thu 13:09 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out heldout_korean/es_europe_s2/p020 --part train --task korean --model es_europe_s2_p20=v19_es_europe_s2:20 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+  es_europe_s2_p8 | indonesian | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.478 -> 1.777 | chrF 7.2 -> 53.2 | 162s | left in this call: 0 runs, about 0 min
+done
+start model: es_europe_s2_p20 = v19_es_europe_s2 phase 20 (last trained on de) | languages es, de, ru
+start model: es_europe_s2_p20 = v19_es_europe_s2 phase 20 (last trained on de) | languages es, de, ru
+
+===== Thu 13:09 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out heldout_indonesian/es_europe_s2/p024 --part train --task indonesian --model es_europe_s2_p24=v19_es_europe_s2:24 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: es_europe_s2_p24 = v19_es_europe_s2 phase 24 (last trained on ru) | languages es, de, ru
+  es_europe_s2_p16 | finnish | none    | none      | seed 0 | 0 neurons | loss 10.333 -> 2.201 | chrF 19.0 -> 40.4 | 149s | left in this call: 2 runs, about 5 min
+  enc0: working 2560, self 1872, task 688 -> count-matched n_max 688
+  enc1: working 2560, self 1288, task 1272 -> count-matched n_max 1272
+  enc2: working 2560, self 1324, task 1236 -> count-matched n_max 1236
+  enc3: working 2560, self 1510, task 1050 -> count-matched n_max 1050
+  dec0: working 2560, self 1657, task 903 -> count-matched n_max 903
+  dec1: working 2560, self 1227, task 1333 -> count-matched n_max 1227
+  dec2: working 2560, self 1155, task 1405 -> count-matched n_max 1155
+  dec3: working 2560, self 1316, task 1244 -> count-matched n_max 1244
+  self found in 11s
+  enc0: working 2560, self 1872, task 688 -> count-matched n_max 688
+  enc1: working 2560, self 1288, task 1272 -> count-matched n_max 1272
+  enc2: working 2560, self 1324, task 1236 -> count-matched n_max 1236
+  enc3: working 2560, self 1510, task 1050 -> count-matched n_max 1050
+  dec0: working 2560, self 1657, task 903 -> count-matched n_max 903
+  dec1: working 2560, self 1227, task 1333 -> count-matched n_max 1227
+  dec2: working 2560, self 1155, task 1405 -> count-matched n_max 1155
+  dec3: working 2560, self 1316, task 1244 -> count-matched n_max 1244
+  self found in 12s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  enc0: working 2560, self 1871, task 689 -> count-matched n_max 689
+  enc1: working 2560, self 1270, task 1290 -> count-matched n_max 1270
+  enc2: working 2560, self 1150, task 1410 -> count-matched n_max 1150
+  enc3: working 2560, self 1443, task 1117 -> count-matched n_max 1117
+  dec0: working 2560, self 1254, task 1306 -> count-matched n_max 1254
+  dec1: working 2560, self 983, task 1577 -> count-matched n_max 983
+  dec2: working 2560, self 1060, task 1500 -> count-matched n_max 1060
+  dec3: working 2560, self 1630, task 930 -> count-matched n_max 930
+  self found in 11s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  es_europe_s2_p8 | turkish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.425 -> 2.269 | chrF 6.8 -> 37.1 | 140s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s2_p16 | korean | none    | none      | seed 0 | 0 neurons | loss 9.098 -> 3.155 | chrF 3.4 -> 14.1 | 161s | left in this call: 2 runs, about 5 min
+
+===== Thu 13:10 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out heldout_turkish/es_europe_s2/p024 --part train --task turkish --model es_europe_s2_p24=v19_es_europe_s2:24 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: es_europe_s2_p24 = v19_es_europe_s2 phase 24 (last trained on ru) | languages es, de, ru
+  es_europe_s2_p16 | indonesian | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.735 -> 1.778 | chrF 4.1 -> 53.8 | 139s | left in this call: 1 runs, about 2 min
+  enc0: working 2560, self 1871, task 689 -> count-matched n_max 689
+  enc1: working 2560, self 1270, task 1290 -> count-matched n_max 1270
+  enc2: working 2560, self 1150, task 1410 -> count-matched n_max 1150
+  enc3: working 2560, self 1443, task 1117 -> count-matched n_max 1117
+  dec0: working 2560, self 1254, task 1306 -> count-matched n_max 1254
+  dec1: working 2560, self 983, task 1577 -> count-matched n_max 983
+  dec2: working 2560, self 1060, task 1500 -> count-matched n_max 1060
+  dec3: working 2560, self 1630, task 930 -> count-matched n_max 930
+  self found in 10s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  es_europe_s2_p12 | finnish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.585 -> 2.317 | chrF 3.5 -> 39.6 | 162s | left in this call: 1 runs, about 3 min
+  es_europe_s2_p12 | korean | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 9.665 -> 3.233 | chrF 0.1 -> 12.4 | 165s | left in this call: 1 runs, about 3 min
+  es_europe_s2_p8 | finnish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.631 -> 2.271 | chrF 6.5 -> 39.6 | 138s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s2_p8 | korean | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 9.306 -> 3.204 | chrF 0.6 -> 12.3 | 160s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s2_p20 | indonesian | none    | none      | seed 0 | 0 neurons | loss 10.056 -> 1.726 | chrF 21.5 -> 54.9 | 142s | left in this call: 2 runs, about 5 min
+
+===== Thu 13:11 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out heldout_finnish/es_europe_s2/p024 --part train --task finnish --model es_europe_s2_p24=v19_es_europe_s2:24 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+
+===== Thu 13:11 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out heldout_korean/es_europe_s2/p024 --part train --task korean --model es_europe_s2_p24=v19_es_europe_s2:24 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: es_europe_s2_p24 = v19_es_europe_s2 phase 24 (last trained on ru) | languages es, de, ru
+start model: es_europe_s2_p24 = v19_es_europe_s2 phase 24 (last trained on ru) | languages es, de, ru
+  es_europe_s2_p12 | indonesian | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.415 -> 1.776 | chrF 3.4 -> 53.5 | 144s | left in this call: 0 runs, about 0 min
+done
+  enc0: working 2560, self 1871, task 689 -> count-matched n_max 689
+  enc1: working 2560, self 1270, task 1290 -> count-matched n_max 1270
+  enc2: working 2560, self 1150, task 1410 -> count-matched n_max 1150
+  enc3: working 2560, self 1443, task 1117 -> count-matched n_max 1117
+  dec0: working 2560, self 1254, task 1306 -> count-matched n_max 1254
+  dec1: working 2560, self 983, task 1577 -> count-matched n_max 983
+  dec2: working 2560, self 1060, task 1500 -> count-matched n_max 1060
+  dec3: working 2560, self 1630, task 930 -> count-matched n_max 930
+  self found in 10s
+  enc0: working 2560, self 1871, task 689 -> count-matched n_max 689
+  enc1: working 2560, self 1270, task 1290 -> count-matched n_max 1270
+  enc2: working 2560, self 1150, task 1410 -> count-matched n_max 1150
+  enc3: working 2560, self 1443, task 1117 -> count-matched n_max 1117
+  dec0: working 2560, self 1254, task 1306 -> count-matched n_max 1254
+  dec1: working 2560, self 983, task 1577 -> count-matched n_max 983
+  dec2: working 2560, self 1060, task 1500 -> count-matched n_max 1060
+  dec3: working 2560, self 1630, task 930 -> count-matched n_max 930
+  self found in 10s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+
+===== Thu 13:11 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out heldout_indonesian/es_europe_s2/p028 --part train --task indonesian --model es_europe_s2_p28=v19_es_europe_s2:28 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: es_europe_s2_p28 = v19_es_europe_s2 phase 28 (last trained on es) | languages es, de, ru
+  es_europe_s2_p20 | turkish | none    | none      | seed 0 | 0 neurons | loss 10.382 -> 2.189 | chrF 19.0 -> 37.7 | 158s | left in this call: 2 runs, about 5 min
+  es_europe_s2_p16 | turkish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.699 -> 2.306 | chrF 4.0 -> 37.1 | 162s | left in this call: 1 runs, about 3 min
+  enc0: working 2560, self 1909, task 651 -> count-matched n_max 651
+  enc1: working 2560, self 1281, task 1279 -> count-matched n_max 1279
+  enc2: working 2560, self 1253, task 1307 -> count-matched n_max 1253
+  enc3: working 2560, self 1458, task 1102 -> count-matched n_max 1102
+  dec0: working 2560, self 1565, task 995 -> count-matched n_max 995
+  dec1: working 2560, self 1243, task 1317 -> count-matched n_max 1243
+  dec2: working 2560, self 1093, task 1467 -> count-matched n_max 1093
+  dec3: working 2560, self 1571, task 989 -> count-matched n_max 989
+  self found in 9s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  es_europe_s2_p20 | korean | none    | none      | seed 0 | 0 neurons | loss 9.334 -> 3.112 | chrF 3.6 -> 14.5 | 141s | left in this call: 2 runs, about 5 min
+  es_europe_s2_p12 | turkish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.328 -> 2.275 | chrF 2.8 -> 36.5 | 165s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s2_p24 | indonesian | none    | none      | seed 0 | 0 neurons | loss 9.526 -> 1.724 | chrF 1.6 -> 55.3 | 142s | left in this call: 2 runs, about 5 min
+  es_europe_s2_p16 | finnish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.693 -> 2.301 | chrF 3.6 -> 39.3 | 155s | left in this call: 1 runs, about 3 min
+
+===== Thu 13:12 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out heldout_turkish/es_europe_s2/p028 --part train --task turkish --model es_europe_s2_p28=v19_es_europe_s2:28 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: es_europe_s2_p28 = v19_es_europe_s2 phase 28 (last trained on es) | languages es, de, ru
+  es_europe_s2_p20 | finnish | none    | none      | seed 0 | 0 neurons | loss 10.368 -> 2.175 | chrF 18.1 -> 42.0 | 162s | left in this call: 2 runs, about 5 min
+  enc0: working 2560, self 1909, task 651 -> count-matched n_max 651
+  enc1: working 2560, self 1281, task 1279 -> count-matched n_max 1279
+  enc2: working 2560, self 1253, task 1307 -> count-matched n_max 1253
+  enc3: working 2560, self 1458, task 1102 -> count-matched n_max 1102
+  dec0: working 2560, self 1565, task 995 -> count-matched n_max 995
+  dec1: working 2560, self 1243, task 1317 -> count-matched n_max 1243
+  dec2: working 2560, self 1093, task 1467 -> count-matched n_max 1093
+  dec3: working 2560, self 1571, task 989 -> count-matched n_max 989
+  self found in 9s
+  es_europe_s2_p16 | korean | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 9.610 -> 3.240 | chrF 0.2 -> 12.5 | 141s | left in this call: 1 runs, about 3 min
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  es_europe_s2_p16 | indonesian | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.453 -> 1.759 | chrF 3.5 -> 55.0 | 159s | left in this call: 0 runs, about 0 min
+done
+
+===== Thu 13:13 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out heldout_finnish/es_europe_s2/p028 --part train --task finnish --model es_europe_s2_p28=v19_es_europe_s2:28 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+start model: es_europe_s2_p28 = v19_es_europe_s2 phase 28 (last trained on es) | languages es, de, ru
+  es_europe_s2_p12 | finnish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.466 -> 2.260 | chrF 2.7 -> 39.5 | 162s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s2_p24 | turkish | none    | none      | seed 0 | 0 neurons | loss 9.820 -> 2.191 | chrF 1.6 -> 39.1 | 163s | left in this call: 2 runs, about 5 min
+
+===== Thu 13:13 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v19 --family es_europe --tau 0.2 --fixed_n 640 --out heldout_korean/es_europe_s2/p028 --part train --task korean --model es_europe_s2_p28=v19_es_europe_s2:28 --mode shuffle --conds none,self@1.0,task@1.0 --lr 1e-4 --seeds 0 --steps 1500
+  enc0: working 2560, self 1909, task 651 -> count-matched n_max 651
+  enc1: working 2560, self 1281, task 1279 -> count-matched n_max 1279
+  enc2: working 2560, self 1253, task 1307 -> count-matched n_max 1253
+  enc3: working 2560, self 1458, task 1102 -> count-matched n_max 1102
+  dec0: working 2560, self 1565, task 995 -> count-matched n_max 995
+  dec1: working 2560, self 1243, task 1317 -> count-matched n_max 1243
+  dec2: working 2560, self 1093, task 1467 -> count-matched n_max 1093
+  dec3: working 2560, self 1571, task 989 -> count-matched n_max 989
+  self found in 10s
+start model: es_europe_s2_p28 = v19_es_europe_s2 phase 28 (last trained on es) | languages es, de, ru
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  es_europe_s2_p12 | korean | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 9.767 -> 3.179 | chrF 0.1 -> 13.2 | 157s | left in this call: 0 runs, about 0 min
+done
+  enc0: working 2560, self 1909, task 651 -> count-matched n_max 651
+  enc1: working 2560, self 1281, task 1279 -> count-matched n_max 1279
+  enc2: working 2560, self 1253, task 1307 -> count-matched n_max 1253
+  enc3: working 2560, self 1458, task 1102 -> count-matched n_max 1102
+  dec0: working 2560, self 1565, task 995 -> count-matched n_max 995
+  dec1: working 2560, self 1243, task 1317 -> count-matched n_max 1243
+  dec2: working 2560, self 1093, task 1467 -> count-matched n_max 1093
+  dec3: working 2560, self 1571, task 989 -> count-matched n_max 989
+  self found in 7s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  es_europe_s2_p20 | indonesian | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 11.383 -> 1.773 | chrF 1.7 -> 53.5 | 161s | left in this call: 1 runs, about 3 min
+  es_europe_s2_p20 | turkish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 11.408 -> 2.273 | chrF 1.6 -> 36.0 | 137s | left in this call: 1 runs, about 2 min
+  es_europe_s2_p16 | turkish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.566 -> 2.275 | chrF 3.5 -> 37.2 | 140s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s2_p24 | finnish | none    | none      | seed 0 | 0 neurons | loss 9.886 -> 2.171 | chrF 1.4 -> 41.1 | 160s | left in this call: 2 runs, about 5 min
+  es_europe_s2_p24 | korean | none    | none      | seed 0 | 0 neurons | loss 9.982 -> 3.086 | chrF 1.6 -> 14.5 | 161s | left in this call: 2 runs, about 5 min
+  es_europe_s2_p28 | indonesian | none    | none      | seed 0 | 0 neurons | loss 10.031 -> 1.719 | chrF 22.4 -> 55.2 | 163s | left in this call: 2 runs, about 5 min
+  es_europe_s2_p20 | korean | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 9.677 -> 3.220 | chrF 0.2 -> 12.5 | 162s | left in this call: 1 runs, about 3 min
+  es_europe_s2_p24 | indonesian | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.440 -> 1.784 | chrF 5.6 -> 53.2 | 162s | left in this call: 1 runs, about 3 min
+  es_europe_s2_p16 | finnish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.709 -> 2.258 | chrF 3.1 -> 39.2 | 162s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s2_p28 | turkish | none    | none      | seed 0 | 0 neurons | loss 10.359 -> 2.186 | chrF 19.4 -> 38.3 | 144s | left in this call: 2 runs, about 5 min
+  es_europe_s2_p20 | finnish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 11.480 -> 2.282 | chrF 1.6 -> 40.0 | 155s | left in this call: 1 runs, about 3 min
+  es_europe_s2_p16 | korean | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 9.466 -> 3.184 | chrF 0.6 -> 13.5 | 160s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s2_p24 | turkish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.458 -> 2.292 | chrF 4.8 -> 36.0 | 161s | left in this call: 1 runs, about 3 min
+  es_europe_s2_p28 | finnish | none    | none      | seed 0 | 0 neurons | loss 10.374 -> 2.186 | chrF 19.0 -> 41.1 | 156s | left in this call: 2 runs, about 5 min
+  es_europe_s2_p28 | korean | none    | none      | seed 0 | 0 neurons | loss 9.225 -> 3.123 | chrF 3.4 -> 14.6 | 155s | left in this call: 2 runs, about 5 min
+  es_europe_s2_p24 | korean | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 9.998 -> 3.207 | chrF 0.2 -> 12.6 | 141s | left in this call: 1 runs, about 3 min
+  es_europe_s2_p20 | indonesian | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 11.398 -> 1.756 | chrF 6.5 -> 53.6 | 161s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s2_p20 | turkish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 11.367 -> 2.247 | chrF 5.6 -> 37.7 | 158s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s2_p24 | finnish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.525 -> 2.288 | chrF 4.9 -> 39.3 | 158s | left in this call: 1 runs, about 3 min
+  es_europe_s2_p28 | indonesian | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 11.257 -> 1.770 | chrF 3.6 -> 54.5 | 162s | left in this call: 1 runs, about 3 min
+  es_europe_s2_p20 | finnish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 11.442 -> 2.240 | chrF 6.8 -> 40.1 | 148s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s2_p20 | korean | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 9.991 -> 3.164 | chrF 0.3 -> 14.1 | 163s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s2_p24 | indonesian | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.524 -> 1.760 | chrF 5.7 -> 54.2 | 161s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s2_p28 | turkish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 11.401 -> 2.287 | chrF 3.5 -> 36.1 | 163s | left in this call: 1 runs, about 3 min
+  es_europe_s2_p28 | finnish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 11.364 -> 2.296 | chrF 3.6 -> 38.9 | 131s | left in this call: 1 runs, about 2 min
+  es_europe_s2_p24 | turkish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.518 -> 2.260 | chrF 5.6 -> 36.8 | 140s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s2_p28 | korean | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 9.554 -> 3.215 | chrF 0.1 -> 13.0 | 163s | left in this call: 1 runs, about 3 min
+  es_europe_s2_p24 | finnish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.741 -> 2.248 | chrF 5.8 -> 40.7 | 136s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s2_p24 | korean | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 9.489 -> 3.153 | chrF 0.4 -> 13.5 | 160s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s2_p28 | indonesian | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 11.045 -> 1.745 | chrF 3.1 -> 54.0 | 140s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s2_p28 | turkish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 11.014 -> 2.247 | chrF 3.0 -> 37.4 | 163s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s2_p28 | finnish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 11.223 -> 2.259 | chrF 2.7 -> 40.0 | 155s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s2_p28 | korean | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 9.405 -> 3.186 | chrF 0.1 -> 13.5 | 148s | left in this call: 0 runs, about 0 min
+done

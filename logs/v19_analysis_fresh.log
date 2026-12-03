@@ -1,0 +1,28 @@
+
+===== Thu 14:31 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v19 --family fresh --out heldout_indonesian/fresh/p000 --part train --task indonesian --model fresh --seeds 0,1,2 --steps 1500 --lr 1e-4
+runs to do in this call: 3 (mode lesion; conditions ['none']; seeds [0, 1, 2]; finished runs are skipped)
+
+===== Thu 14:31 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v19 --family fresh --out heldout_turkish/fresh/p000 --part train --task turkish --model fresh --seeds 0,1,2 --steps 1500 --lr 1e-4
+runs to do in this call: 3 (mode lesion; conditions ['none']; seeds [0, 1, 2]; finished runs are skipped)
+
+===== Thu 14:31 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v19 --family fresh --out heldout_finnish/fresh/p000 --part train --task finnish --model fresh --seeds 0,1,2 --steps 1500 --lr 1e-4
+runs to do in this call: 3 (mode lesion; conditions ['none']; seeds [0, 1, 2]; finished runs are skipped)
+
+===== Thu 14:32 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v19 --family fresh --out heldout_korean/fresh/p000 --part train --task korean --model fresh --seeds 0,1,2 --steps 1500 --lr 1e-4
+runs to do in this call: 3 (mode lesion; conditions ['none']; seeds [0, 1, 2]; finished runs are skipped)
+  fresh | indonesian | none    | none      | seed 0 | 0 neurons | loss 10.480 -> 2.777 | chrF 3.6 -> 24.3 | 155s | left in this call: 2 runs, about 5 min
+  fresh | turkish | none    | none      | seed 0 | 0 neurons | loss 10.465 -> 3.797 | chrF 3.0 -> 9.3 | 163s | left in this call: 2 runs, about 5 min
+  fresh | finnish | none    | none      | seed 0 | 0 neurons | loss 10.473 -> 3.900 | chrF 3.4 -> 14.2 | 164s | left in this call: 2 runs, about 5 min
+  fresh | korean | none    | none      | seed 0 | 0 neurons | loss 10.479 -> 4.586 | chrF 0.1 -> 1.3 | 165s | left in this call: 2 runs, about 6 min
+  fresh | indonesian | none    | none      | seed 1 | 0 neurons | loss 10.488 -> 2.746 | chrF 2.6 -> 21.1 | 161s | left in this call: 1 runs, about 3 min
+  fresh | turkish | none    | none      | seed 1 | 0 neurons | loss 10.498 -> 3.655 | chrF 2.3 -> 14.7 | 161s | left in this call: 1 runs, about 3 min
+  fresh | finnish | none    | none      | seed 1 | 0 neurons | loss 10.501 -> 3.849 | chrF 2.8 -> 13.4 | 162s | left in this call: 1 runs, about 3 min
+  fresh | korean | none    | none      | seed 1 | 0 neurons | loss 10.519 -> 4.626 | chrF 0.1 -> 1.6 | 149s | left in this call: 1 runs, about 3 min
+  fresh | indonesian | none    | none      | seed 2 | 0 neurons | loss 10.509 -> 2.745 | chrF 1.5 -> 23.6 | 161s | left in this call: 0 runs, about 0 min
+done
+  fresh | turkish | none    | none      | seed 2 | 0 neurons | loss 10.505 -> 3.646 | chrF 1.3 -> 8.2 | 153s | left in this call: 0 runs, about 0 min
+done
+  fresh | finnish | none    | none      | seed 2 | 0 neurons | loss 10.511 -> 3.863 | chrF 1.6 -> 12.5 | 141s | left in this call: 0 runs, about 0 min
+done
+  fresh | korean | none    | none      | seed 2 | 0 neurons | loss 10.490 -> 4.662 | chrF 0.0 -> 1.4 | 164s | left in this call: 0 runs, about 0 min
+done
