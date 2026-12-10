@@ -1,0 +1,303 @@
+\documentclass{article}
+% ICML 2027 submission version. Put icml2027.sty and icml2027.bst (from the official icml2027.zip) in this folder.
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\IfFileExists{icml2027.sty}{\usepackage{icml2027}\newcommand{\bibstylename}{icml2027}}{\usepackage{icml_standin}\newcommand{\bibstylename}{plainnat}}
+\newcommand{\self}{\textsc{self}}
+\newcommand{\task}{\textsc{task}}
+\icmltitlerunning{Is There an Emergent ``Self'' in Continual Language Learning?}
+
+\begin{document}
+\twocolumn[
+\icmltitle{Is There an Emergent ``Self'' in Continual Language Learning?\\Persistent Neuron Groups in Translation Transformers}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Author}{inst}
+\end{icmlauthorlist}
+\icmlaffiliation{inst}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Author}{anon@example.org}
+\icmlkeywords{continual learning, multilingual translation, neuron analysis, lesion studies}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+Recent work on legged robots reported that a network trained on a changing sequence of tasks develops a stable group of neurons that persists while the rest of the network reorganises, and called this group an emergent ``self''. We ask whether the same thing happens in a very different setting: encoder-decoder transformers that learn to translate from English into several languages, one language at a time, in rotation. We train 27 models (9 language sets, 3 seeds) from scratch with one shared tokenizer, define the self as the largest group of co-firing MLP neurons in each layer, and test it with size-matched lesions. Four results are stable across seeds. (1) A large co-firing group exists in every layer of every model and its neurons persist more across training phases than other neurons. (2) Damaging the self slows later learning about twice as much as damaging the same number of other neurons. (3) The self stands out more when the model switches between languages than when it trains on one language: the persistence gap is 0.06 to 0.09 against 0.02. (4) Contrary to our hypothesis, the self does not become more important as the languages become less related; relative to other neurons it becomes slightly less important. We also report what is weak. The group is found at a threshold where an untrained network also has a giant group, the group is not a dense block, the lesion cost mostly disappears with enough retraining, and the multi-task baseline exists for one seed only. We close with the experiments that would turn this into a complete paper.
+\end{abstract}
+
+\section{Introduction}
+A system that learns many things over a long time must keep something fixed. In people we call part of that fixed core a self. \citet{jhunjhunwala2026self} looked for a computational version of this idea in robots. They trained a locomotion policy on tasks that alternate, tracked which neurons fire together, and found a sub-network that stays the same from one task to the next while the remaining neurons change. A network trained on a single task showed much less of this structure. Freezing or lesioning the stable sub-network hurt later learning more than doing the same to other neurons.
+
+This report asks whether that observation is specific to robots. We move the question to language. Our models translate English into other languages. A model learns Hindi until its validation loss stops improving, then Marathi, then Nepali, then Hindi again, and so on. Each language is a task, and the tasks share a great deal (the English encoder, word order knowledge, sometimes a script). Language also gives us something robots do not: a graded notion of how related two tasks are. Spanish and Portuguese are close, Spanish and Chinese are not. This lets us test a specific hypothesis suggested by the robot work:
+
+\begin{quote}
+\emph{The more different the tasks a model must switch between, the more it needs a stable shared core, so the self should matter more when the languages are less related.}
+\end{quote}
+
+Our contributions are the following.
+\begin{itemize}\setlength\itemsep{0pt}
+\item A translation of the robot method to transformers: a definition of the self for MLP neurons, a persistence score, and lesions that compare the self with the same number of other neurons under the same weight statistics (Section~\ref{sec:method}).
+\item Evidence from 27 models that a persistent co-firing group exists, that damaging it costs about twice as much as damaging other neurons, and that the persistence gap is three to four times larger under language switching than under single-language training (Sections~\ref{sec:exist} and \ref{sec:lesion}).
+\item A negative result: across two ladders of language sets, importance of the self does not rise with language distance (Section~\ref{sec:related}).
+\item Two robustness analyses that the original method leaves open: how the results depend on the co-firing threshold, and whether a multi-task model is a better baseline than a single-task model (Section~\ref{sec:reviewers}).
+\end{itemize}
+
+\section{Related Work}
+
+\textbf{Emergent self in continual learning.} Our starting point is \citet{jhunjhunwala2026self}. We keep their main tools (co-activation matrix, a persistence score based on matching neurons between checkpoints, lesioning and freezing of same-sized groups) and change the domain, the architecture and the group definition.
+
+\textbf{Continual learning.} Networks trained on a sequence of tasks forget earlier tasks \citep{mccloskey1989}, and methods such as elastic weight consolidation protect weights that were important for earlier tasks \citep{kirkpatrick2017}. Networks trained for a long time on changing data can also lose the ability to learn at all \citep{dohare2024}. We do not propose a continual learning method. We use plain training and ask what structure appears by itself.
+
+\textbf{Multilingual translation.} A single model can translate into many languages when the target language is given as a tag \citep{johnson2017}. Joint training on all tasks at once \citep{caruana1997} is the usual way to train such a model and is the natural upper baseline for our sequential setting. Individual neurons in translation models are known to carry interpretable and shared information \citep{bau2019}.
+
+\textbf{Language distance.} URIEL \citep{littell2017} gives distances between languages based on family trees, syntax, phonology and geography. We use these as the x-axis of our main test.
+
+\section{Method}\label{sec:method}
+
+\subsection{Model, data and training}
+
+\textbf{Model.} A standard encoder-decoder transformer \citep{vaswani2017} with 4 encoder and 4 decoder layers, width 640, 10 heads and 2{,}560 MLP neurons per layer, about 67 million parameters. We study the 8 MLP layers, 20{,}480 neurons in total.
+
+\textbf{Data.} English to X translation with up to about one million sentence pairs per language, mostly from OPUS-100 \citep{zhang2020} and Samanantar \citep{ramesh2022}; Nepali uses mined NLLB data \citep{nllb2022}. One SentencePiece tokenizer \citep{kudo2018} with 32{,}000 pieces is shared by all models, so differences between models cannot come from the vocabulary. The target language is given by a tag token. All analysis uses the FLORES-200 development set \citep{nllb2022}, which is never used in training. We report translation quality as chrF \citep{popovic2015}.
+
+\textbf{Continual training.} Training is divided into \emph{phases}. In a phase the model trains on one language until its validation loss stops improving (less than 0.5\% improvement between two windows of evaluations), followed by a short learning-rate cooldown. The next phase switches to the next language of the set. With three languages, 30 phases are 10 full cycles. A one-language model is trained for 30 phases on the same language with the same schedule. We use AdamW with learning rate $2\times10^{-4}$, weight decay 0.1, dropout 0.1 and label smoothing 0.1. A checkpoint is saved after every phase.
+
+\textbf{Language sets.} Table~\ref{tab:sets} lists the nine sets. They form two ladders that go from one language to three unrelated languages. Every set of a ladder starts with the same language. Each set is trained with 3 seeds, which gives 27 models and 837 checkpoints. Four further languages from four different families (Indonesian, Turkish, Finnish, Korean) are never trained on and are used as new tasks.
+
+\begin{table*}[t]
+\centering\small
+\caption{The nine language sets. Token distance is the Jensen-Shannon divergence between the token frequencies of the set's languages under our tokenizer (average over pairs). Genetic and featural distances are from URIEL (average over pairs).}\label{tab:sets}
+\begin{tabular}{llccc}
+\toprule
+Ladder & Languages (training order) & Token dist. & Genetic dist. & Featural dist. \\
+\midrule
+Hindi & Hindi & n/a & n/a & n/a \\
+ & Hindi, Marathi, Nepali (same script) & 0.45 & 0.45 & 0.22 \\
+ & Hindi, Gujarati, Punjabi (three scripts) & 0.92 & 0.45 & 0.16 \\
+ & Hindi, Chinese, Arabic & 0.93 & 1.00 & 0.34 \\
+\midrule
+Spanish & Spanish & n/a & n/a & n/a \\
+ & Spanish, Portuguese, Italian & 0.43 & 0.22 & 0.13 \\
+ & Spanish, French, Romanian & 0.50 & 0.34 & 0.22 \\
+ & Spanish, German, Russian & 0.75 & 0.85 & 0.26 \\
+ & Spanish, Chinese, Arabic & 0.91 & 1.00 & 0.35 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Defining the self}
+
+For a checkpoint, we run the FLORES development sentences of the languages the model was trained on and record the activation of every MLP neuron at every token position. In the decoder we subtract each language's mean activation, so that neurons do not look correlated only because they all respond to the language tag. For each layer we compute the correlation between every pair of neurons and connect two neurons when the absolute correlation is at least $\tau = 0.2$. The \self{} of the layer is the largest connected group in this graph. The \task{} neurons are all other neurons that are active at all. The self is found again at every checkpoint.
+
+This differs from the robot paper, which used block diagonalisation of the co-activation matrix. In our models the matrix has no clean blocks, so we use the largest connected group. Section~\ref{sec:reviewers} examines the choice of $\tau$.
+
+\subsection{Persistence}
+
+Following \citet{jhunjhunwala2026self}, we ask how much each neuron stays the same from one phase to the next. Neurons of the two checkpoints are matched with the Hungarian method \citep{kuhn1955}. The persistence of a neuron is the average of two similarities between it and its match: similarity of its activations on the same sentences, and similarity of its connections. A score of 1 means the neuron did not change.
+
+\subsection{Lesions with a fair control}
+
+To test whether the self is functionally special, we damage it and compare against damaging the same number of task neurons in the same layers. We use three kinds of damage.
+\begin{itemize}\setlength\itemsep{0pt}
+\item \textbf{Re-initialise:} a neuron's incoming weights, bias and outgoing weights are drawn again at random.
+\item \textbf{Shuffle:} a neuron's incoming weights are put in a random order, and so are its outgoing weights. The neuron keeps exactly the same weight values, so its mean and spread do not change, but what it computes is destroyed. This is closest to the lesion of the robot paper.
+\item \textbf{Freeze:} the incoming weights and bias of the neuron cannot change during later training.
+\end{itemize}
+After the damage we measure one of four things: the loss right away with no retraining; how well the model then learns a \emph{new} language that no model has seen; how well it learns the \emph{next} language of its own set; and how much it \emph{forgets} the language it learned just before. Every number is reported as a percent of the loss of the same checkpoint with no damage and the same training, which we call the baseline. In the main campaign every lesion uses exactly 640 neurons per layer (a quarter of a layer) for both groups.
+
+\section{Results}
+
+\subsection{A persistent co-firing group exists, and switching makes it stand out}\label{sec:exist}
+
+In every one of the 27 models and all 8 layers there is one large co-firing group that contains 46\% to 58\% of the active neurons. In the earlier models where we measured it, the second largest group was below 1\% of the layer. Figure~\ref{fig:maps} shows the co-activation matrix of one layer, in the format of the robot paper.
+
+Self neurons persist more than task neurons in every model (Figure~\ref{fig:pers}a). In one-language models almost nothing changes between phases and the two groups are close: 0.95 for the self against 0.93 for the task neurons. In the three-language models everything changes more, and the gap opens: for example 0.72 against 0.64 for Hindi, Gujarati, Punjabi, and 0.56 against 0.48 for Hindi, Chinese, Arabic. The gap is 0.017 to 0.020 for one language and 0.060 to 0.086 for three languages, with seed-to-seed standard deviations near 0.001. Figure~\ref{fig:pers}b shows that the gap is present from the first cycles and stays for all 30 phases.
+
+This matches the central claim of the robot paper: a stable sub-network becomes visible when tasks alternate, and much less so under a single task.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{../figs/persistence.pdf}
+\caption{Persistence of self and task neurons in the 27 models. (a) Average over layers and phases; each dot is one seed. (b) Self minus task at every phase transition, one line per language set (average of 3 seeds).}\label{fig:pers}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figs/maps_sample.png}
+\caption{Co-activation matrices of one layer with neurons ordered by group, and the persistence of each neuron below, in the format of Figure 3 of the robot paper. These maps come from earlier seed-0 models and show the strength of the correlation only. The self is a large group held together by sparse strong links, not a dense block: the average co-firing inside it is 0.016 against 0.011 outside.}\label{fig:maps}
+\end{figure}
+
+\subsection{Damaging the self costs more than damaging other neurons}\label{sec:lesion}
+
+\textbf{Six trials.} We first ran the six trials of the robot paper on 13 earlier models (4 Hindi only; 5 Hindi, Gujarati, Punjabi; 4 Hindi, Chinese, Arabic), lesioning half of each layer. Table~\ref{tab:trials} gives the result. With lesions, the self costs more than the task neurons in all 13 models in every trial. With freezing there is no difference between the groups in any trial. Freezing the incoming weights of half a layer barely matters for learning the next language (under 1\%), which says that the model does not need to change these neurons to learn a new language. It needs what they already compute.
+
+\begin{table*}[t]
+\centering\small
+\caption{Six trials on 13 earlier models. Each cell is ``self / task'': extra validation loss as a percent of the baseline loss (same checkpoint, no damage, same training) after 1{,}000 training steps (1{,}500 for Indonesian). Half of each layer is damaged in both groups. Lesion here is re-initialisation.}\label{tab:trials}
+\begin{tabular}{lccc}
+\toprule
+Trial & Hindi only & Hindi, Gujarati, Punjabi & Hindi, Chinese, Arabic \\
+\midrule
+Lesion, then new language (Indonesian) & 4.5 / 1.1 & 3.3 / 0.6 & 5.3 / 1.6 \\
+Lesion, then next language of the set & n/a & 7.3 / 5.5 & 7.3 / 5.6 \\
+Lesion, then same language again & 12.5 / 11.3 & 6.6 / 5.5 & 7.1 / 6.0 \\
+\midrule
+Freeze, then new language & 3.2 / 3.0 & 2.9 / 2.9 & 2.9 / 3.0 \\
+Freeze, then next language & n/a & 0.3 / 0.5 & 0.9 / 1.0 \\
+Freeze, then same language & $-0.9$ / $-0.8$ & $-0.6$ / $-0.6$ & $-0.6$ / $-0.5$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{The cost is a delay, not permanent damage.} Figure~\ref{fig:recovery} follows the lesioned models for 5{,}000 steps of training on Indonesian. The cost of the self lesion peaks at 4\% to 7\% within the first few hundred steps and falls to 1.0\% to 1.7\% by step 5{,}000. The task lesion ends 0.7\% to 1.0\% above baseline. The self stays behind the task neurons at every step, but both curves are still falling. We therefore describe the effect as slower recovery.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{../figs/recovery.pdf}
+\caption{Loss on a new language (Indonesian) after re-initialising half of each layer, as a percent above the baseline with no lesion at the same step. Bands show the middle half of checkpoints.}\label{fig:recovery}
+\end{figure*}
+
+\textbf{The result does not depend on the kind of lesion.} Re-initialising changes the size of the weights, so a larger cost could come from weight statistics. With the shuffle lesion, which keeps every weight value, the self still costs more in all 13 models: 11.5 / 5.8, 12.5 / 7.2 and 16.8 / 10.2 (self / task, percent, new language, half a layer) for the three sets. Shuffling task neurons also costs 6\% to 10\%, so task neurons are not empty.
+
+\textbf{Main campaign.} Table~\ref{tab:main} gives the same test in the 27 new models, with a fixed 640 shuffled neurons per layer and four new languages. In every set the self lesion costs about twice as much as the task lesion (ratio 1.7 to 2.4). With no retraining at all the self lesion also raises the loss more than the task lesion in every set (for example 175\% against 152\% for Hindi, Marathi, Nepali, and 138\% against 93\% for Spanish, Portuguese, Italian).
+
+\begin{table*}[t]
+\centering\small
+\caption{Main campaign, average of 3 seeds. ``New language'' is the extra loss while learning Indonesian, Turkish, Finnish and Korean after shuffling 640 neurons per layer, as a percent of the baseline, averaged from step 100 to 1{,}500. ``Next'' and ``Forgetting'' are self minus task in percent: loss on the next language of the set after 1{,}000 steps, and loss on the language learned just before.}\label{tab:main}
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{4}{c}{New language} & Next & Forgetting & \multicolumn{2}{c}{Persistence} \\
+\cmidrule(lr){2-5}\cmidrule(lr){8-9}
+Set & self & task & diff. & ratio & diff. & diff. & self & task \\
+\midrule
+Hindi & 5.0 & 2.5 & 2.5 & 2.0 & 0.5 & n/a & 0.95 & 0.93 \\
+Hindi, Marathi, Nepali & 7.7 & 4.2 & 3.5 & 1.8 & 1.2 & 1.4 & 0.62 & 0.54 \\
+Hindi, Gujarati, Punjabi & 7.7 & 4.3 & 3.4 & 1.8 & 1.1 & 2.2 & 0.73 & 0.64 \\
+Hindi, Chinese, Arabic & 7.5 & 4.5 & 3.0 & 1.7 & 0.9 & 3.0 & 0.56 & 0.48 \\
+\midrule
+Spanish & 2.6 & 1.1 & 1.5 & 2.4 & 0.1 & n/a & 0.95 & 0.94 \\
+Spanish, Portuguese, Italian & 3.9 & 1.8 & 2.1 & 2.1 & 0.7 & 1.2 & 0.72 & 0.66 \\
+Spanish, French, Romanian & 4.0 & 1.9 & 2.0 & 2.1 & 0.9 & 0.9 & 0.66 & 0.60 \\
+Spanish, German, Russian & 5.0 & 2.7 & 2.3 & 1.9 & 1.2 & 3.5 & 0.60 & 0.53 \\
+Spanish, Chinese, Arabic & 5.0 & 2.9 & 2.1 & 1.7 & 0.7 & 2.9 & 0.60 & 0.53 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Does the self matter more when the languages are less related?}\label{sec:related}
+
+\textbf{One language against three.} The difference between self and task on a new language is larger in every three-language set than in the one-language model of the same ladder: 3.0 to 3.5 against 2.5 points in the Hindi ladder and 2.0 to 2.3 against 1.5 in the Spanish ladder. The same holds for learning the next language. So in absolute terms, a model that switches languages depends more on its self.
+
+\textbf{Distance among the three-language sets.} Here the hypothesis fails. Figure~\ref{fig:rel}a shows the difference on new languages against two distance measures. In the Hindi ladder it falls with distance (Spearman $\rho=-0.84$, $p=0.004$, 9 models). In the Spanish ladder it is flat ($\rho=-0.02$).
+
+The picture is clearer when the self and task costs are looked at separately (Table~\ref{tab:main}). As languages get less related, \emph{any} lesion costs more: in the Spanish ladder the task cost rises from 1.8\% to 2.9\% and the self cost from 3.9\% to 5.0\%. The task cost rises faster. The ratio of self cost to task cost therefore falls with distance in both ladders (Figure~\ref{fig:rel}c; $\rho=-0.84$ in the Hindi ladder and $\rho=-0.91$ in the Spanish ladder), and it is highest of all in the one-language models (2.0 and 2.4). One reading is that when languages are distant, less of the network is redundant, so the neurons outside the self carry more that a new language needs.
+
+\textbf{Forgetting is the exception.} After a self lesion the model forgets the previous language more than after a task lesion, and this difference grows with distance in both ladders (Figure~\ref{fig:rel}b): from about 0.9 to 1.4 points for the closest sets to about 3 points for the most distant sets ($\rho=0.95$ Hindi, $0.58$ Spanish). We tested many measures against many distances, so this single positive trend needs confirmation on new seeds before we rely on it.
+
+\textbf{An unexplained difference between ladders.} Lesions cost about twice as much in the Hindi ladder as in the Spanish ladder for both groups, so the ladders cannot be put on one axis in absolute terms. The ratio is similar in both. We do not yet know the cause. Candidates are the non-Latin scripts and the lower translation quality of some Hindi-ladder languages.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{../figs/relatedness.pdf}
+\caption{Importance of the self against the distance between the languages of a set. One point per model, lines join set averages. Top row: token distance. Bottom row: URIEL genetic distance.}\label{fig:rel}
+\end{figure*}
+
+\section{Robustness: Threshold and Baseline}\label{sec:reviewers}
+
+Two choices inherited from the robot paper could drive the results: the co-firing threshold, and the use of a single-task model as the only baseline. We examine both.
+
+\subsection{The threshold $\tau$}
+
+\textbf{What the threshold does.} Figure~\ref{fig:tau}a shows the size of the largest group as $\tau$ changes. There is a sharp transition. Below 0.15 nearly all neurons are in one group; above 0.35 no large group exists. At $\tau=0.2$ the group is about half a layer in trained models.
+
+\textbf{A problem.} In \emph{untrained} models, the largest group at $\tau=0.2$ contains 95\% of the layer. So the existence of a giant group at this threshold is not evidence of learned structure. Training shrinks the group from 95\% to about 50\%. A threshold calibrated so that untrained models have no large group (0.30 to 0.40, depending on the layer) gives a self of 5\% to 9\% of a layer. The group at 0.2 is also not very stable to the sample of sentences: when it is computed on two halves of the data, the two versions share 65\% of their neurons.
+
+\textbf{What survives.} The claims of this paper are about what the group does, and these hold across thresholds. We recomputed the self of all 27 models at $\tau=0.15$, 0.25 and 0.30. The persistence gap is positive in every set at every threshold, and the three-language sets stay three to four times above the one-language models (Figure~\ref{fig:tau}b; Table~\ref{tab:tau} in Appendix~\ref{app:tau}). In an earlier sweep on four models the gap was also positive for every threshold from 0.10 to 0.30, and remained after matching self and task neurons on their average activity. The lesion tests have been run at $\tau=0.2$ only.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{../figs/threshold.pdf}
+\caption{(a) Size of the largest co-firing group against the threshold, for trained and untrained models (average of 8 layers, earlier models). The dotted line marks $\tau=0.2$. (b) Persistence gap at four thresholds in the 27 models; bars show the spread over models.}\label{fig:tau}
+\end{figure*}
+
+
+\subsection{The baseline}
+
+The robot paper compared continual learning with a single task (walk only). A single-task network differs from a continual one in two ways at once: it sees one task, and it never switches. A multi-task network, trained on all tasks mixed together, sees every task but never switches, and so separates the two.
+
+Our main campaign has the single-task baseline only (Hindi only, Spanish only). We have one multi-task model, trained before the main campaign: Hindi, Chinese and Arabic with alternating batches, one seed, an older tokenizer. Table~\ref{tab:mt} gives its numbers next to the comparable models.
+
+\begin{table}[t]
+\centering\small
+\caption{One multi-task model next to comparable single-task and continual models (one seed each, trained before the main campaign). Lesion: loss rise with no retraining, self / task.}\label{tab:mt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+Model & Self size & Pers. gap & Lesion \\
+\midrule
+Hindi only & 42\% & 0.025 & 3.95 / 1.40 \\
+Multi-task (Hindi, Chinese, Arabic) & 57\% & 0.027 & 1.60 / 0.97 \\
+Continual (Hindi, Chinese, Arabic) & 46\% & 0.071 & 3.16 / 1.40 \\
+Continual (Hindi, Gujarati, Punjabi) & 53\% & 0.079 & 2.31 / 0.89 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The multi-task model behaves like the one-language model on persistence (0.027 against 0.025) and unlike the continual models (0.071, 0.079). This suggests that the persistence gap comes from switching, not from knowing several languages, which is the stronger form of the original claim. A large co-firing group with a larger lesion effect exists in all four kinds of model, so the group itself is not specific to continual learning. This is one model, so we treat it as a pointer. A multi-task model for each of the seven three-language sets, with three seeds, is the most important missing experiment.
+
+\section{Limitations}
+
+\textbf{Training length.} The robot paper trained until loss of plasticity. Our runs stop at 30 phases, and no three-language model lost plasticity by then. Effects that only appear late are not visible.
+
+\textbf{Definition.} The self at $\tau=0.2$ is half of a layer and is not a dense block. It may be better described as the well-connected half of the layer than as a module. The lesion results have not been repeated at a stricter threshold.
+
+\textbf{Data quality.} The Nepali data is mined and noisy. Translation quality differs between languages (chrF from 26 for Chinese to 63 for Portuguese and French). The Spanish-only model overfits, so its validation loss rises while chrF stays flat.
+
+\textbf{Scale and scope.} The models have 67 million parameters and are trained from scratch. We have not tested pretrained language models, attention heads, or the residual stream. The new-language test uses 7 checkpoints per model.
+
+\textbf{Statistics.} For the relatedness question we looked at eight measures and eight distances. Only patterns that hold in both ladders should be trusted.
+
+\section{Conclusion}
+
+The core observation of the robot work carries over to language. Translation transformers that switch between languages contain a group of neurons that changes less than the rest of the network, and this difference is three to four times larger than in models trained on one language. Damaging the group hurts later learning about twice as much as damaging other neurons. The hypothesis that this group matters more when the tasks are less alike is not supported: distant languages make the whole network more important, not the self in particular. The definition of the group and the choice of baseline are the two places where the current evidence is thinnest, and both can be fixed with experiments that are already specified.
+
+\section*{Impact Statement}
+This paper studies the internal structure of small translation models under continual training. Its goal is to advance the understanding of how neural networks organise shared knowledge. We do not see specific societal consequences that must be highlighted here. The word ``self'' is used in the narrow, operational sense defined in the paper and is not a claim about awareness or experience in these models.
+
+\section*{AI Disclosure Statement}
+% TO CONFIRM BY THE AUTHORS BEFORE SUBMISSION, against the ICML 2027 Generative AI Policy for Authors.
+Generative AI tools were used substantively in this work: an AI assistant helped write and debug the training and analysis code, helped run and summarise the analyses, and helped draft and edit the text of this paper. The authors designed the experiments, checked the code and the results, and take full responsibility for the content.
+
+\bibliographystyle{\bibstylename}
+\bibliography{../refs}
+
+\newpage
+\appendix
+\onecolumn
+\section{Persistence Gap at Four Thresholds}\label{app:tau}
+\begin{table}[h]
+\centering\small
+\caption{Persistence gap (self minus task) when the self is defined at four thresholds, with the size of the self as a percent of the active neurons. Average of 3 seeds.}\label{tab:tau}
+\begin{tabular}{lcccc}
+\toprule
+Set & $\tau=0.15$ & $\tau=0.20$ & $\tau=0.25$ & $\tau=0.30$ \\
+\midrule
+Hindi & 0.024 & 0.020 & 0.021 & 0.022 \\
+Hindi, Marathi, Nepali & 0.103 & 0.078 & 0.068 & 0.057 \\
+Hindi, Gujarati, Punjabi & 0.104 & 0.087 & 0.081 & 0.068 \\
+Hindi, Chinese, Arabic & 0.091 & 0.077 & 0.079 & 0.091 \\
+Spanish & 0.020 & 0.017 & 0.019 & 0.021 \\
+Spanish, Portuguese, Italian & 0.073 & 0.060 & 0.062 & 0.065 \\
+Spanish, French, Romanian & 0.080 & 0.064 & 0.064 & 0.072 \\
+Spanish, German, Russian & 0.079 & 0.066 & 0.066 & 0.072 \\
+Spanish, Chinese, Arabic & 0.082 & 0.072 & 0.078 & 0.093 \\
+\midrule
+Self size (range over sets) & 81 to 87\% & 47 to 58\% & 22 to 31\% & 7 to 13\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\end{document}

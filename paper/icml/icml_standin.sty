@@ -1,0 +1,13 @@
+% Stand-in used ONLY when the official icml2027.sty is not in this folder. It imitates the layout
+% (US Letter, two columns, 10pt Times) closely enough to check length. Delete once icml2027.sty and icml2027.bst are here.
+\NeedsTeXFormat{LaTeX2e}\ProvidesPackage{icml_standin}
+\RequirePackage[letterpaper,textwidth=6.75in,textheight=9in,top=1in,columnsep=0.25in]{geometry}
+\RequirePackage{times}\RequirePackage{natbib}\RequirePackage{lineno}
+\newcommand{\icmltitlerunning}[1]{}
+\newcommand{\icmltitle}[1]{\begin{center}\Large\bfseries #1\end{center}\vskip 0.1in}
+\newenvironment{icmlauthorlist}{\begin{center}\bfseries Anonymous Authors\end{center}\setbox0\vbox\bgroup}{\egroup}
+\newcommand{\icmlauthor}[2]{}\newcommand{\icmlaffiliation}[2]{}\newcommand{\icmlcorrespondingauthor}[2]{}
+\newcommand{\icmlkeywords}[1]{}\newcommand{\icmlsetsymbol}[2]{}
+\newcommand{\printAffiliationsAndNotice}[1]{}
+\renewenvironment{abstract}{\centerline{\large\bfseries Abstract}\vspace{0.5ex}\begin{quote}}{\end{quote}}
+\linenumbers
