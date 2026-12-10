@@ -32,7 +32,7 @@ if not os.path.exists(cache):
     pd.DataFrame(rows).to_csv(cache, index=False)
 P = pd.read_csv(cache); P["gap"] = P["self"] - P["task"]
 
-fig, ax = plt.subplots(1, 2, figsize=(6.6, 2.5), gridspec_kw={"width_ratios": [1.15, 1]})
+fig, ax = plt.subplots(1, 2, figsize=(6.6, 2.2), gridspec_kw={"width_ratios": [1.15, 1]})
 p2 = P[P.tau == 0.20]; m = p2.groupby(["family", "model"])[["self", "task"]].mean().reset_index()
 for i, f in enumerate(ORDER):
     y = len(ORDER) - 1 - i + (0.5 if f.startswith("hi") else 0); s = m[m.family == f]
@@ -71,7 +71,7 @@ tt.round(3).to_csv(f"{OUT}/threshold_table.csv"); print(tt.round(3).to_string())
 
 # ---------------------------------------------------------------- recovery curves (v16), trial A
 c = pd.read_csv(A("v16", "summary", "curves.csv")); c = c[(c.trial == "A") & (c["size"].isin(["strong", "both"])) & (c.metric == "val_loss") & (c.step > 0)]
-fig, ax = plt.subplots(1, 3, figsize=(6.6, 2.1), sharey=True)
+fig, ax = plt.subplots(1, 3, figsize=(6.6, 1.85), sharey=True)
 for a, (f, title) in zip(ax, [("hindi", "Hindi only"), ("related", "Hindi, Gujarati, Punjabi"), ("distant", "Hindi, Chinese, Arabic")]):
     b = c[(c.family == f) & (c.group == "none")].set_index("step").value
     for gname, col in [("self", SELF), ("task", TASK)]:
@@ -83,7 +83,7 @@ ax[0].set_ylabel("loss above baseline (%)"); ax[2].legend(fontsize=7)
 fig.tight_layout(); fig.savefig(f"{OUT}/recovery.pdf"); plt.close(fig)
 
 # ---------------------------------------------------------------- relatedness (v19)
-fig, ax = plt.subplots(2, 3, figsize=(6.6, 3.9), sharey="col")
+fig, ax = plt.subplots(2, 3, figsize=(6.6, 3.2), sharey="col")
 Y = [("unseen_avg", "core minus non-core (%)"), ("forgetting", "core minus non-core (%)"), ("ratio", "core cost / non-core cost")]
 T = ["(a) new language", "(b) forgetting", "(c) new language, ratio"]
 run["ratio"] = run.unseen_avg_self / run.unseen_avg_task
