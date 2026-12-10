@@ -6,6 +6,7 @@
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{hyperref}
+\usepackage{placeins}
 \usepackage{icml2027}
 \icmltitlerunning{A Persistent Core of Co-Firing Neurons in Continual Translation Models}
 
@@ -42,11 +43,12 @@ Our contributions are the following.
 \begin{itemize}\setlength\itemsep{0pt}
 \item An operational definition of a \emph{core} of MLP neurons from activation correlations, a persistence score, and an importance measure based on size-matched lesions and held-out cross-entropy (Sections~\ref{sec:method} and \ref{sec:metric}).
 \item Evidence from 27 models and 837 checkpoints that the core persists more than other neurons, that lesioning it costs about twice as much, and that the persistence difference is three to four times larger under language switching than under single-language training (Sections~\ref{sec:exist} and \ref{sec:lesion}).
+\item A first characterisation of the core: its importance sits mostly in the encoder, its neurons are driven more by the identity of the current token and are not more language-general than other neurons, and its membership is a stable majority with a margin that follows the language trained last (Sections~\ref{sec:exist} and \ref{sec:lesion}).
 \item A negative result: across two ladders of language sets, the importance of the core does not rise with language distance (Section~\ref{sec:related}).
 \item Robustness analyses: dependence on the correlation threshold, lesions against activity-matched and norm-matched neurons, and a multi-task baseline next to the single-task baseline (Section~\ref{sec:robust}).
 \end{itemize}
 
-We use the neutral word \emph{core}. We do not claim that these neurons carry meaning or any other specific content; what they compute is left for future work.
+We use the neutral word \emph{core}. We do not claim that these neurons carry meaning; our analyses of what they respond to (Section~\ref{sec:exist}) point to local, token-level processing, not to language-independent sentence content.
 
 \section{Related Work}
 
@@ -183,7 +185,7 @@ Core neurons persist more than non-core neurons in every model (Figure~\ref{fig:
 
 \textbf{Is it the same set of neurons?} Persistence follows matched neurons; we also compared the neuron indices of the core directly across checkpoints of all 27 models, from phase 6. For cores $C_p$ and $C_q$ we report the Jaccard overlap $|C_p\cap C_q|/|C_p\cup C_q|$ and the retention $|C_p\cap C_q|/|C_p|$. For random sets that are fractions $f_p$ and $f_q$ of a layer, the expected values are $f_pf_q/(f_p+f_q-f_pf_q)$ and $f_q$. In three-language models the Jaccard overlap of consecutive checkpoints is 0.62 (0.37 for random sets). It is higher, 0.73, for checkpoints three phases apart, which are the two nearest checkpoints taken after training the same language. So part of the core follows the language trained last and returns when that language returns. Across 23 phases the overlap is 0.53 and the retention 67\% (0.37 and 52\% for random sets); in one-language models they are 0.63 and 70\%. The core is a stable majority with a slowly rotating margin, not a fixed set.
 
-\textbf{What core neurons respond to.} We computed three per-neuron statistics in the same 9 models and compared core and non-core neurons inside ten bins of equal activity (Appendix~\ref{app:mech}). (i) Token identity explains more of the activity of core neurons than of non-core neurons (for example 34\% against 27\% of the variance in encoder layers of three-language models; the difference is 3 to 4 points after matching and positive in 96\% to 100\% of cells). (ii) Decoder core neurons are not more language-general: the correlation of a neuron's per-sentence activity between two target languages is 0.34 for the core and 0.33 for the rest, and after matching the core is slightly lower. (iii) The direct effect of decoder core neurons on the output vocabulary is slightly more peaked and slightly more specific to one script. The core is therefore not a language-independent backbone in the decoder. What separates it clearly is where it matters (the encoder) and how little it changes.
+\textbf{What core neurons respond to.} We computed three per-neuron statistics in 9 models (one seed per set; Appendix~\ref{app:mech}) and compared core and non-core neurons inside ten bins of equal activity. (i) Token identity explains more of the activity of core neurons than of non-core neurons (for example 34\% against 27\% of the variance in encoder layers of three-language models; the difference is 3 to 4 points after matching and positive in 96\% to 100\% of cells). (ii) Decoder core neurons are not more language-general: the correlation of a neuron's per-sentence activity between two target languages is 0.34 for the core and 0.33 for the rest, and after matching the core is slightly lower. The per-sentence activity of core neurons is also less reliable inside one language (matched difference negative in 92\% to 100\% of cells), so the core is tied more to the token than to the sentence. (iii) The direct effect of decoder core neurons on the output vocabulary is slightly more peaked and slightly more specific to one script. The core is therefore not a language-independent backbone in the decoder. What separates it clearly is where it matters (the encoder) and how little it changes.
 
 The core is not a dense block. In the models where we measured it, the mean absolute correlation between two core neurons is 0.016, against 0.011 for other pairs. The core is a large group held together by sparse strong links.
 
@@ -214,19 +216,13 @@ Spanish, Chinese, Arabic & 5.0 & 2.9 & 2.1 & 1.7 & $-1.9$ & $-1.0$ & 0.7 & 2.9 &
 
 \textbf{Main experiment.} Table~\ref{tab:main} gives the lesion costs in the 27 models. In every set the core lesion costs about twice as much as the non-core lesion while a new language is learned (ratio 1.7 to 2.4). In raw loss the core lesion is above the non-core lesion in all 756 (model, checkpoint, language) cells at step 1{,}500 (mean increase 0.10 against 0.06 nats per token). The task metric agrees: the core lesion lowers chrF on the new language by 2.2 points and the non-core lesion by 1.1, with the core worse in 711 of 756 cells (Table~\ref{tab:main}; raw values in Table~\ref{tab:chrfles}). The immediate cost ($k=0$) is also larger for the core in every set, for example 175\% against 152\% for Hindi, Marathi, Nepali and 138\% against 93\% for Spanish, Portuguese, Italian.
 
-\textbf{Encoder against decoder.} We repeated the test with the lesion restricted to the four encoder layers or to the four decoder layers (9 models, one seed per set, 36 cells; Table~\ref{tab:side}). An encoder core lesion costs 5.45\% against 3.40\% for random encoder neurons, with the core above in 36 of 36 cells. A decoder core lesion costs 0.82\% against 0.16\%, with the core above in 34 of 36 cells. The encoder lesion costs more than the decoder lesion in every cell, and the two roughly add up to the all-layer cost. The importance of the core for learning a new language therefore sits mostly in the encoder, the part of the model that reads the same English input for every task and where the persistence gap is largest.
+\textbf{Encoder against decoder.} We repeated the test with the lesion restricted to the four encoder layers or to the four decoder layers (9 models, one seed per set, 36 cells; Table~\ref{tab:side}). An encoder core lesion costs 5.45\% against 3.40\% for random encoder neurons, with the core above in 36 of 36 cells. A decoder core lesion costs 0.82\% against 0.16\%, with the core above in 34 of 36 cells. The encoder lesion costs more than the decoder lesion in every cell, and the two roughly add up to the all-layer cost. The importance of the core for learning a new language therefore sits mostly in the encoder, the part of the model that reads the same English input for every task and where the persistence gap is largest. Part of this is expected from the test itself: the English side transfers directly to a new target language, while the decoder must adapt to it in any case, so any encoder lesion costs more here. The core's advantage is not confined to the encoder, however. Random decoder neurons cost almost nothing (0.16\%), and the decoder core costs about five times more.
 
 \textbf{Lesion against freeze.} In 13 pilot models (one-language and three-language, earlier tokenizers) we lesioned or froze half of each layer (Appendix~\ref{app:trials}). With re-initialisation the core costs more than the non-core neurons in all 13 models, whether the model then learns a new language, the next language, or the same language again. With freezing there is no difference between the groups, and freezing half a layer costs under 1\% on the next language. The model does not need to change these neurons to learn a new language; it needs what they already compute.
 
-\textbf{The cost is a delay.} Figure~\ref{fig:recovery} follows lesioned pilot models for 5{,}000 steps on Indonesian. The cost of the core lesion peaks at 4\% to 7\% within the first few hundred steps and falls to 1.0\% to 1.7\% by step 5{,}000; the non-core lesion ends 0.7\% to 1.0\% above baseline. The core stays above the non-core neurons at every step, but both curves are still falling. We therefore describe the effect as slower recovery, not permanent damage.
+\textbf{The cost is a delay.} Figure~\ref{fig:recovery} (Appendix~\ref{app:trials}) follows lesioned pilot models for 5{,}000 steps on Indonesian. The cost of the core lesion peaks at 4\% to 7\% within the first few hundred steps and falls to 1.0\% to 1.7\% by step 5{,}000; the non-core lesion ends 0.7\% to 1.0\% above baseline. The core stays above the non-core neurons at every step, but both curves are still falling. We therefore describe the effect as slower recovery, not permanent damage.
 
 \textbf{Independence from the kind of lesion.} With shuffling in place of re-initialisation, the core still costs more in all 13 pilot models: 11.5 / 5.8, 12.5 / 7.2 and 16.8 / 10.2 ($c_{\text{core}}$ / $c_{\text{non}}$, new language, half a layer). The non-core costs are far from zero, so non-core neurons are not idle.
-
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=0.85\textwidth]{figs/recovery.pdf}
-\caption{Lesion cost $c$ on a new language (Indonesian) at each training step after re-initialising half of each MLP layer, in 13 pilot models. Bands: middle half of checkpoints.}\label{fig:recovery}
-\end{figure*}
 
 \subsection{Does the core matter more when the languages are less related?}\label{sec:related}
 
@@ -288,7 +284,7 @@ Continual (Hi, Gu, Pa) & 53\% & 0.079 & 2.31 / 0.89 \\
 \section{Limitations}
 
 \textbf{Training length.} Runs stop at 30 phases, and no three-language model lost plasticity by then. Effects that appear only late are not visible.
-\textbf{Definition.} The core at $\tau=0.2$ is half of a layer and is not a dense block. It may be better described as the well-connected half of a layer than as a module. The stricter-threshold and matched-lesion checks use one seed per set.
+\textbf{Definition.} The core at $\tau=0.2$ is half of a layer and is not a dense block. It may be better described as the well-connected half of a layer than as a module. The stricter-threshold, matched-lesion, one-side lesion and per-neuron checks use one seed per set, and the one-side lesions were tested on new languages only.
 \textbf{Lesion sampling.} Each lesion uses one random draw of neurons per checkpoint; variation is estimated across checkpoints and seeds, not across draws.
 \textbf{Data.} The Nepali data is mined and noisy. Translation quality differs between languages (chrF from 26 for Chinese to 63 for Portuguese and French).
 \textbf{Scale.} The models have 67 million parameters and are trained from scratch. We did not test pretrained language models, attention heads or the residual stream.
@@ -296,7 +292,7 @@ Continual (Hi, Gu, Pa) & 53\% & 0.079 & 2.31 / 0.89 \\
 
 \section{Conclusion}
 
-Translation transformers trained continually on several languages contain a group of correlated neurons that changes less than the rest of the network, and the difference is three to four times larger than in models trained on one language. Lesioning this core slows later learning about twice as much as lesioning other neurons. The hypothesis that the core matters more when tasks are less alike is not supported: distant languages make the whole network more important, not the core in particular. The definition of the group and the choice of baseline are where the evidence is thinnest.
+Translation transformers trained continually on several languages contain a group of correlated neurons that changes less than the rest of the network, and the difference is three to four times larger than in models trained on one language. Lesioning this core slows later learning about twice as much as lesioning other neurons, in cross-entropy and in chrF, at a strict threshold, and against activity-matched neurons. The effect sits mostly in the encoder, which serves every language. Core neurons are more tied to the current token and are not more language-general than other neurons, so the core looks like shared low-level machinery and not like a language-independent store of meaning. Consistent with this, it does not become more important when the languages are less alike, even though forgetting then becomes far more severe: distant languages make the whole network more important, not the core in particular. The comparison with multi-task training is where the evidence is thinnest.
 
 \section*{AI Use Statement}
 % TO CONFIRM BY THE AUTHORS BEFORE SUBMISSION, against the ICML 2027 Generative AI Policy for Authors.
@@ -341,6 +337,7 @@ Core size (range over sets) & 81 to 87\% & 47 to 58\% & 22 to 31\% & 7 to 13\% \
 \end{tabular}
 \end{table}
 
+\FloatBarrier
 \section{Lesion and Freeze Trials in Pilot Models}\label{app:trials}
 
 The 13 pilot models use the architecture and training recipe of Section~\ref{sec:setup} with earlier tokenizers: 4 trained on Hindi only, 5 on Hindi, Gujarati, Punjabi and 4 on Hindi, Chinese, Arabic, for 30 phases each. Half of each MLP layer is lesioned (re-initialised) or frozen, for the core and for the same number of non-core neurons. Table~\ref{tab:trials} reports the lesion cost $c$ after 1{,}000 training steps (averaged from step 100 to 1{,}500 for the new language).
@@ -363,7 +360,16 @@ Freeze, then same language & $-0.9$ / $-0.8$ & $-0.6$ / $-0.6$ & $-0.6$ / $-0.5$
 \end{tabular}
 \end{table}
 
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{figs/recovery.pdf}
+\caption{Lesion cost $c$ on a new language (Indonesian) at each training step after re-initialising half of each MLP layer, in 13 pilot models. Bands: middle half of checkpoints.}\label{fig:recovery}
+\end{figure}
+
+\FloatBarrier
 \section{Layer Breakdown and Activity Matching}\label{app:layers}
+
+Table~\ref{tab:layers} gives core size and persistence for each of the 8 MLP layers, and Table~\ref{tab:matched} the persistence gap after matching on activity, for all 27 models.
 
 \begin{table}[h]
 \centering\small
@@ -408,6 +414,7 @@ Spanish, Chinese, Arabic & 0.071 & 0.058 & 0.070 & 0.047 \\
 \end{tabular}
 \end{table}
 
+\FloatBarrier
 \section{Checks on the Lesion Effect and the Persistence Score}\label{app:v20}
 
 These checks use one model per language set (seed 1). Lesions start from the checkpoints after phases 20 and 28 and are followed by 1{,}500 steps on Indonesian or Turkish, giving 4 cells per set and 36 in total. Persistence uses the 16 phase transitions after phase 14.
@@ -458,6 +465,7 @@ Spanish, Chinese, Arabic & 0.069 & 0.071 & 0.068 & 0.088 & 0.086 & 0.091 \\
 \end{tabular}
 \end{table}
 
+\FloatBarrier
 \section{Main Experiment in Raw Loss and chrF}\label{app:chrf}
 
 \begin{table}[h]
@@ -482,6 +490,7 @@ Spanish, Chinese, Arabic & 2.36 & 0.090 & 0.054 & 36.4 & $-1.89$ & $-1.01$ \\
 \end{tabular}
 \end{table}
 
+\FloatBarrier
 \section{Encoder-Only and Decoder-Only Lesions, and What Core Neurons Respond To}\label{app:mech}
 
 One model per language set (seed 1). Lesions start from the checkpoints after phases 20 and 28 and are followed by 1{,}500 steps on Indonesian or Turkish. Per-neuron statistics are computed at phases 12, 20 and 28 on the probe sentences; a cell is one model, phase and layer.
