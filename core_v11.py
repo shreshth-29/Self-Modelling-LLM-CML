@@ -28,7 +28,8 @@ Parts (--part):
 import os, sys, json, time, argparse, glob, random, math
 ap = argparse.ArgumentParser()
 ap.add_argument("--gpu", default="0")
-ap.add_argument("--part", default="", choices=["", "sizes", "matrix", "static", "train"])
+ap.add_argument("--part", default="", choices=["", "sizes", "matrix", "static", "train", "mech"])
+ap.add_argument("--side", default="", choices=["", "enc", "dec"], help="lesion only the encoder layers or only the decoder layers (v21)")
 ap.add_argument("--model", default="", help="name=run:phase[,phase,...]   (train: exactly one phase)   or fresh")
 ap.add_argument("--family", default="", help="label used to group results: distant / related / hindi / mixed")
 ap.add_argument("--eval_langs", default="", help="static: comma list; default = all languages of the language set")
@@ -331,6 +332,8 @@ def pick_sets(info, seed, conds):
         d = info[L]; n_max = min(len(d["sid"]), len(d["tid"]))
         if args.fixed_n > 0:
             n_max = min(n_max, args.fixed_n)
+        if args.side and not L.startswith(args.side):          # v21: one side only. The random streams depend on the layer, so the picks of the
+            continue                                             # layers that stay are exactly those of the all-layer lesion
         if n_max < 10:
             rows.append({"layer": L, "n_self": len(d["sid"]), "n_task": len(d["tid"]), "n_max": n_max, "dose": "", "n": 0, "note": "skipped: a group has fewer than 10 neurons"})
             continue
@@ -428,6 +431,67 @@ if args.part == "sizes":
         torch.cuda.empty_cache()
     print("done"); sys.exit()
 
+# =============================================================================================== PART mech (v21)
+if args.part == "mech":
+    import mech_v21 as MV
+    name, run, phases = parse_model(args.model); ph = phases[0]
+    path = ckpt_path(run, ph)
+    if path is None:
+        print(f"  {run} phase {ph}: checkpoint not on this machine, skipped"); sys.exit()
+    t0 = time.time(); model, ck = load_model(path); model.eval()
+    torch.backends.cuda.matmul.allow_tf32 = False
+    acts, dlang = record(model, SELF_LANGS); G = groups(acts, dlang, len(SELF_LANGS), keep=True)
+    # which token and which sentence every recorded row is: the same order as record()
+    e_tok, e_sent, d_tok, d_sent = [], [], [], []
+    bs = 64
+    for s0 in range(0, len(SRC), bs):
+        S_ = pad_batch(SRC[s0:s0 + bs]); sk = (S_ != PAD) & (S_ != EOS)
+        sid = torch.arange(s0, s0 + S_.shape[0], device=S_.device)[:, None].expand_as(S_)
+        e_tok.append(S_[sk].cpu()); e_sent.append(sid[sk].cpu())
+        for l in SELF_LANGS:
+            T_ = pad_batch(TGT[l][s0:s0 + bs]); tk = T_ != PAD; tk[:, 0] = False
+            sid = torch.arange(s0, s0 + T_.shape[0], device=T_.device)[:, None].expand_as(T_)
+            d_tok.append(T_[tk].cpu()); d_sent.append(sid[tk].cpu())
+    e_tok, e_sent, d_tok, d_sent = torch.cat(e_tok), torch.cat(e_sent), torch.cat(d_tok), torch.cat(d_sent)
+    assert len(e_tok) == acts["enc0"].shape[0] and len(d_tok) == acts["dec0"].shape[0] == len(dlang), "row bookkeeping does not match record()"
+    d_lang = torch.as_tensor(dlang)
+    E_ = model.lm_head.weight.detach().float(); lnw = model.dec_ln.weight.detach().float()
+    set_classes = [SCRIPT[l] for l in SELF_LANGS]
+    rows, ex = [], []; g_ex = np.random.default_rng(0)
+    for L in LAYERS:
+        enc = L.startswith("enc"); X = acts[L].float().to(DEVICE)
+        mean, sd, fire = X.mean(0).cpu().numpy(), X.std(0, unbiased=False).cpu().numpy(), (X > 0).float().mean(0).cpu().numpy()
+        tok = (e_tok if enc else d_tok).to(DEVICE)
+        col = {}
+        if not enc:
+            MV.center_by_group(X, d_lang.to(DEVICE))
+            xl, rel = MV.sentence_stats(X, d_sent.to(DEVICE), d_lang.to(DEVICE), len(SRC))
+            col["xling"], col["sent_rel"] = xl.cpu().numpy(), rel.cpu().numpy()
+            for k, v in MV.dla_stats(mlp_mod(model, L).proj.weight.detach().float(), E_, lnw, CLS, set_classes).items():
+                col[k] = v.cpu().numpy()
+        eta2, rlf, n_used = MV.token_stats(X, tok)
+        col["eta2"], col["r_logfreq"] = eta2.cpu().numpy(), rlf.cpu().numpy()
+        alive, smask = G[L]["alive"], G[L]["self"]
+        s30 = largest_group(G[L]["R"].to(DEVICE), alive, 0.30)
+        for n_ in range(len(alive)):
+            rows.append({"model": name, "family": FAMILY, "phase": ph, "layer": L, "neuron": n_, "alive": int(alive[n_]), "in_self": int(smask[n_]), "in_self_30": int(s30[n_]),
+                         "mean": round(float(mean[n_]), 5), "std": round(float(sd[n_]), 5), "fire": round(float(fire[n_]), 4),
+                         **{k: round(float(v[n_]), 4) for k, v in col.items()}})
+        # a few examples: the token types a neuron is most active on (seen at least 5 times)
+        uniq, inv, cnt = torch.unique(tok, return_inverse=True, return_counts=True)
+        sums = torch.zeros(len(uniq), X.shape[1], device=DEVICE).index_add_(0, inv, X); tm = sums / cnt[:, None]; tm[cnt < 5] = float("-inf")
+        for grp, ids in [("core", np.nonzero(alive & smask)[0]), ("non-core", np.nonzero(alive & ~smask)[0])]:
+            for n_ in g_ex.choice(ids, min(8, len(ids)), replace=False) if len(ids) else []:
+                top = torch.topk(tm[:, int(n_)], 5).indices
+                ex.append({"model": name, "phase": ph, "layer": L, "group": grp, "neuron": int(n_), "eta2": round(float(col["eta2"][n_]), 3),
+                           "top_tokens": " | ".join(sp.id_to_piece(int(uniq[i])) for i in top)})
+        del X, sums, tm
+    pd.DataFrame(rows).to_csv(f"{OUT}/mech_p{ph:03d}.csv.gz", index=False)
+    pd.DataFrame(ex).to_csv(f"{OUT}/examples_p{ph:03d}.csv", index=False)
+    print(f"  {name} phase {ph}: mech statistics for {len(rows)} neurons | {time.time() - t0:.0f}s", flush=True)
+    print("done"); sys.exit()
+
+
 # =============================================================================================== PART matrix
 if args.part == "matrix":
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
@@ -471,6 +535,7 @@ if args.part == "matrix":
                 rows.append({"model": name, "family": FAMILY, "phase_a": pa, "phase_b": pb, "layer": L, "neuron": n_, "in_self": int(a["self"][n_]),
                              "alive": int(a["alive"][n_]), "valid": int(valid[n_]), "persistence": round(float(pers[n_]), 4),
                              "pers_act": round(float(act_np[n_]), 4), "pers_conn": round(float(conn_np[n_]), 4),     # the two halves of the score (v20)
+                             "self_match": int(perm[n_] == n_),                                                       # matched to its own index? (v21)
                              "mean": round(float(STAT[L][0][n_]), 5), "fire": round(float(STAT[L][1][n_]), 4), "std": round(float(STAT[L][2][n_]), 5),
                              **{k: int(v[n_]) for k, v in more.items()}})
             sv, tv = pers[valid & a["self"]], pers[valid & ~a["self"]]
