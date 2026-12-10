@@ -1,11 +1,11 @@
 \documentclass{article}
-% ICML 2027 submission version. Put icml2027.sty and icml2027.bst (from the official icml2027.zip) in this folder.
+% ICML 2027 submission version (official style files are in this folder).
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{amsmath}
 \usepackage{hyperref}
-\IfFileExists{icml2027.sty}{\usepackage{icml2027}\newcommand{\bibstylename}{icml2027}}{\usepackage{icml_standin}\newcommand{\bibstylename}{plainnat}}
+\usepackage{icml2027}
 \newcommand{\self}{\textsc{self}}
 \newcommand{\task}{\textsc{task}}
 \icmltitlerunning{Is There an Emergent ``Self'' in Continual Language Learning?}
@@ -66,7 +66,7 @@ Our contributions are the following.
 
 \textbf{Language sets.} Table~\ref{tab:sets} lists the nine sets. They form two ladders that go from one language to three unrelated languages. Every set of a ladder starts with the same language. Each set is trained with 3 seeds, which gives 27 models and 837 checkpoints. Four further languages from four different families (Indonesian, Turkish, Finnish, Korean) are never trained on and are used as new tasks.
 
-\begin{table*}[t]
+\begin{table*}[!t]
 \centering\small
 \caption{The nine language sets. Token distance is the Jensen-Shannon divergence between the token frequencies of the set's languages under our tokenizer (average over pairs). Genetic and featural distances are from URIEL (average over pairs).}\label{tab:sets}
 \begin{tabular}{llccc}
@@ -97,6 +97,12 @@ This differs from the robot paper, which used block diagonalisation of the co-ac
 
 Following \citet{jhunjhunwala2026self}, we ask how much each neuron stays the same from one phase to the next. Neurons of the two checkpoints are matched with the Hungarian method \citep{kuhn1955}. The persistence of a neuron is the average of two similarities between it and its match: similarity of its activations on the same sentences, and similarity of its connections. A score of 1 means the neuron did not change.
 
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{../figs/maps_sample.png}
+\caption{Co-activation matrices of one layer with neurons ordered by group, and the persistence of each neuron below, in the format of Figure 3 of the robot paper. These maps come from earlier seed-0 models and show the strength of the correlation only. The self is a large group held together by sparse strong links, not a dense block: the average co-firing inside it is 0.016 against 0.011 outside.}\label{fig:maps}
+\end{figure}
+
 \subsection{Lesions with a fair control}
 
 To test whether the self is functionally special, we damage it and compare against damaging the same number of task neurons in the same layers. We use three kinds of damage.
@@ -107,7 +113,15 @@ To test whether the self is functionally special, we damage it and compare again
 \end{itemize}
 After the damage we measure one of four things: the loss right away with no retraining; how well the model then learns a \emph{new} language that no model has seen; how well it learns the \emph{next} language of its own set; and how much it \emph{forgets} the language it learned just before. Every number is reported as a percent of the loss of the same checkpoint with no damage and the same training, which we call the baseline. In the main campaign every lesion uses exactly 640 neurons per layer (a quarter of a layer) for both groups.
 
+
+
 \section{Results}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{../figs/persistence.pdf}
+\caption{Persistence of self and task neurons in the 27 models. (a) Average over layers and phases; each dot is one seed. (b) Self minus task at every phase transition, one line per language set (average of 3 seeds).}\label{fig:pers}
+\end{figure*}
 
 \subsection{A persistent co-firing group exists, and switching makes it stand out}\label{sec:exist}
 
@@ -117,23 +131,23 @@ Self neurons persist more than task neurons in every model (Figure~\ref{fig:pers
 
 This matches the central claim of the robot paper: a stable sub-network becomes visible when tasks alternate, and much less so under a single task.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.92\textwidth]{../figs/persistence.pdf}
-\caption{Persistence of self and task neurons in the 27 models. (a) Average over layers and phases; each dot is one seed. (b) Self minus task at every phase transition, one line per language set (average of 3 seeds).}\label{fig:pers}
-\end{figure*}
 
-\begin{figure}[t]
+
+
+
+
+
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=\columnwidth]{../figs/maps_sample.png}
-\caption{Co-activation matrices of one layer with neurons ordered by group, and the persistence of each neuron below, in the format of Figure 3 of the robot paper. These maps come from earlier seed-0 models and show the strength of the correlation only. The self is a large group held together by sparse strong links, not a dense block: the average co-firing inside it is 0.016 against 0.011 outside.}\label{fig:maps}
-\end{figure}
+\includegraphics[width=0.85\textwidth]{../figs/recovery.pdf}
+\caption{Loss on a new language (Indonesian) after re-initialising half of each layer, as a percent above the baseline with no lesion at the same step. Bands show the middle half of checkpoints.}\label{fig:recovery}
+\end{figure*}
 
 \subsection{Damaging the self costs more than damaging other neurons}\label{sec:lesion}
 
 \textbf{Six trials.} We first ran the six trials of the robot paper on 13 earlier models (4 Hindi only; 5 Hindi, Gujarati, Punjabi; 4 Hindi, Chinese, Arabic), lesioning half of each layer. Table~\ref{tab:trials} gives the result. With lesions, the self costs more than the task neurons in all 13 models in every trial. With freezing there is no difference between the groups in any trial. Freezing the incoming weights of half a layer barely matters for learning the next language (under 1\%), which says that the model does not need to change these neurons to learn a new language. It needs what they already compute.
 
-\begin{table*}[t]
+\begin{table*}[!t]
 \centering\small
 \caption{Six trials on 13 earlier models. Each cell is ``self / task'': extra validation loss as a percent of the baseline loss (same checkpoint, no damage, same training) after 1{,}000 training steps (1{,}500 for Indonesian). Half of each layer is damaged in both groups. Lesion here is re-initialisation.}\label{tab:trials}
 \begin{tabular}{lccc}
@@ -151,19 +165,21 @@ Freeze, then same language & $-0.9$ / $-0.8$ & $-0.6$ / $-0.6$ & $-0.6$ / $-0.5$
 \end{tabular}
 \end{table*}
 
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.8\textwidth]{../figs/relatedness.pdf}
+\caption{Importance of the self against the distance between the languages of a set. One point per model, lines join set averages. Top row: token distance. Bottom row: URIEL genetic distance.}\label{fig:rel}
+\end{figure*}
+
 \textbf{The cost is a delay, not permanent damage.} Figure~\ref{fig:recovery} follows the lesioned models for 5{,}000 steps of training on Indonesian. The cost of the self lesion peaks at 4\% to 7\% within the first few hundred steps and falls to 1.0\% to 1.7\% by step 5{,}000. The task lesion ends 0.7\% to 1.0\% above baseline. The self stays behind the task neurons at every step, but both curves are still falling. We therefore describe the effect as slower recovery.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.92\textwidth]{../figs/recovery.pdf}
-\caption{Loss on a new language (Indonesian) after re-initialising half of each layer, as a percent above the baseline with no lesion at the same step. Bands show the middle half of checkpoints.}\label{fig:recovery}
-\end{figure*}
+
 
 \textbf{The result does not depend on the kind of lesion.} Re-initialising changes the size of the weights, so a larger cost could come from weight statistics. With the shuffle lesion, which keeps every weight value, the self still costs more in all 13 models: 11.5 / 5.8, 12.5 / 7.2 and 16.8 / 10.2 (self / task, percent, new language, half a layer) for the three sets. Shuffling task neurons also costs 6\% to 10\%, so task neurons are not empty.
 
 \textbf{Main campaign.} Table~\ref{tab:main} gives the same test in the 27 new models, with a fixed 640 shuffled neurons per layer and four new languages. In every set the self lesion costs about twice as much as the task lesion (ratio 1.7 to 2.4). With no retraining at all the self lesion also raises the loss more than the task lesion in every set (for example 175\% against 152\% for Hindi, Marathi, Nepali, and 138\% against 93\% for Spanish, Portuguese, Italian).
 
-\begin{table*}[t]
+\begin{table*}[!t]
 \centering\small
 \caption{Main campaign, average of 3 seeds. ``New language'' is the extra loss while learning Indonesian, Turkish, Finnish and Korean after shuffling 640 neurons per layer, as a percent of the baseline, averaged from step 100 to 1{,}500. ``Next'' and ``Forgetting'' are self minus task in percent: loss on the next language of the set after 1{,}000 steps, and loss on the language learned just before.}\label{tab:main}
 \begin{tabular}{lcccccccc}
@@ -198,11 +214,7 @@ The picture is clearer when the self and task costs are looked at separately (Ta
 
 \textbf{An unexplained difference between ladders.} Lesions cost about twice as much in the Hindi ladder as in the Spanish ladder for both groups, so the ladders cannot be put on one axis in absolute terms. The ratio is similar in both. We do not yet know the cause. Candidates are the non-Latin scripts and the lower translation quality of some Hindi-ladder languages.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.92\textwidth]{../figs/relatedness.pdf}
-\caption{Importance of the self against the distance between the languages of a set. One point per model, lines join set averages. Top row: token distance. Bottom row: URIEL genetic distance.}\label{fig:rel}
-\end{figure*}
+
 
 \section{Robustness: Threshold and Baseline}\label{sec:reviewers}
 
@@ -210,17 +222,13 @@ Two choices inherited from the robot paper could drive the results: the co-firin
 
 \subsection{The threshold $\tau$}
 
-\textbf{What the threshold does.} Figure~\ref{fig:tau}a shows the size of the largest group as $\tau$ changes. There is a sharp transition. Below 0.15 nearly all neurons are in one group; above 0.35 no large group exists. At $\tau=0.2$ the group is about half a layer in trained models.
+\textbf{What the threshold does.} Figure~\ref{fig:tau}a (Appendix~\ref{app:tau}) shows the size of the largest group as $\tau$ changes. There is a sharp transition. Below 0.15 nearly all neurons are in one group; above 0.35 no large group exists. At $\tau=0.2$ the group is about half a layer in trained models.
 
 \textbf{A problem.} In \emph{untrained} models, the largest group at $\tau=0.2$ contains 95\% of the layer. So the existence of a giant group at this threshold is not evidence of learned structure. Training shrinks the group from 95\% to about 50\%. A threshold calibrated so that untrained models have no large group (0.30 to 0.40, depending on the layer) gives a self of 5\% to 9\% of a layer. The group at 0.2 is also not very stable to the sample of sentences: when it is computed on two halves of the data, the two versions share 65\% of their neurons.
 
-\textbf{What survives.} The claims of this paper are about what the group does, and these hold across thresholds. We recomputed the self of all 27 models at $\tau=0.15$, 0.25 and 0.30. The persistence gap is positive in every set at every threshold, and the three-language sets stay three to four times above the one-language models (Figure~\ref{fig:tau}b; Table~\ref{tab:tau} in Appendix~\ref{app:tau}). In an earlier sweep on four models the gap was also positive for every threshold from 0.10 to 0.30, and remained after matching self and task neurons on their average activity. The lesion tests have been run at $\tau=0.2$ only.
+\textbf{What survives.} The claims of this paper are about what the group does, and these hold across thresholds. We recomputed the self of all 27 models at $\tau=0.15$, 0.25 and 0.30. The persistence gap is positive in every set at every threshold, and the three-language sets stay three to four times above the one-language models (Figure~\ref{fig:tau}b and Table~\ref{tab:tau}). In an earlier sweep on four models the gap was also positive for every threshold from 0.10 to 0.30, and remained after matching self and task neurons on their average activity. The lesion tests have been run at $\tau=0.2$ only.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.85\textwidth]{../figs/threshold.pdf}
-\caption{(a) Size of the largest co-firing group against the threshold, for trained and untrained models (average of 8 layers, earlier models). The dotted line marks $\tau=0.2$. (b) Persistence gap at four thresholds in the 27 models; bars show the spread over models.}\label{fig:tau}
-\end{figure*}
+
 
 
 \subsection{The baseline}
@@ -229,7 +237,7 @@ The robot paper compared continual learning with a single task (walk only). A si
 
 Our main campaign has the single-task baseline only (Hindi only, Spanish only). We have one multi-task model, trained before the main campaign: Hindi, Chinese and Arabic with alternating batches, one seed, an older tokenizer. Table~\ref{tab:mt} gives its numbers next to the comparable models.
 
-\begin{table}[t]
+\begin{table}[!t]
 \centering\small
 \caption{One multi-task model next to comparable single-task and continual models (one seed each, trained before the main campaign). Lesion: loss rise with no retraining, self / task.}\label{tab:mt}
 \resizebox{\columnwidth}{!}{%
@@ -263,20 +271,25 @@ The multi-task model behaves like the one-language model on persistence (0.027 a
 
 The core observation of the robot work carries over to language. Translation transformers that switch between languages contain a group of neurons that changes less than the rest of the network, and this difference is three to four times larger than in models trained on one language. Damaging the group hurts later learning about twice as much as damaging other neurons. The hypothesis that this group matters more when the tasks are less alike is not supported: distant languages make the whole network more important, not the self in particular. The definition of the group and the choice of baseline are the two places where the current evidence is thinnest, and both can be fixed with experiments that are already specified.
 
-\section*{Impact Statement}
-This paper studies the internal structure of small translation models under continual training. Its goal is to advance the understanding of how neural networks organise shared knowledge. We do not see specific societal consequences that must be highlighted here. The word ``self'' is used in the narrow, operational sense defined in the paper and is not a claim about awareness or experience in these models.
-
-\section*{AI Disclosure Statement}
+\section*{AI Use Statement}
 % TO CONFIRM BY THE AUTHORS BEFORE SUBMISSION, against the ICML 2027 Generative AI Policy for Authors.
 Generative AI tools were used substantively in this work: an AI assistant helped write and debug the training and analysis code, helped run and summarise the analyses, and helped draft and edit the text of this paper. The authors designed the experiments, checked the code and the results, and take full responsibility for the content.
 
-\bibliographystyle{\bibstylename}
+\section*{Impact Statement}
+This paper studies the internal structure of small translation models under continual training. Its goal is to advance the understanding of how neural networks organise shared knowledge. We do not see specific societal consequences that must be highlighted here. The word ``self'' is used in the narrow, operational sense defined in the paper and is not a claim about awareness or experience in these models.
+
 \bibliography{../refs}
+\bibliographystyle{icml2027}
 
 \newpage
 \appendix
 \onecolumn
-\section{Persistence Gap at Four Thresholds}\label{app:tau}
+\section{Threshold Analysis}\label{app:tau}
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{../figs/threshold.pdf}
+\caption{(a) Size of the largest co-firing group against the threshold, for trained and untrained models (average of 8 layers, earlier models). The dotted line marks $\tau=0.2$. (b) Persistence gap at four thresholds in the 27 models; bars show the spread over models.}\label{fig:tau}
+\end{figure}
 \begin{table}[h]
 \centering\small
 \caption{Persistence gap (self minus task) when the self is defined at four thresholds, with the size of the self as a percent of the active neurons. Average of 3 seeds.}\label{tab:tau}
