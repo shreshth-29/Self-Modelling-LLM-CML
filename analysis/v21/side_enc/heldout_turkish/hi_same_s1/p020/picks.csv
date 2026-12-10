@@ -1,0 +1,5 @@
+layer,n_self,n_task,n_max,dose,n,note,family,start,seed
+enc0,1237,1323,640,1.0,640,,hi_same,hi_same_s1_p20,0
+enc1,1385,1175,640,1.0,640,,hi_same,hi_same_s1_p20,0
+enc2,1195,1365,640,1.0,640,,hi_same,hi_same_s1_p20,0
+enc3,1436,1124,640,1.0,640,,hi_same,hi_same_s1_p20,0

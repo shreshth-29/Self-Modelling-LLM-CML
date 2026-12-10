@@ -1,0 +1,5 @@
+layer,n_self,n_task,n_max,dose,n,note,family,start,seed
+dec0,1279,1281,640,1.0,640,,es_only,es_only_s1_p20,0
+dec1,964,1596,640,1.0,640,,es_only,es_only_s1_p20,0
+dec2,1076,1484,640,1.0,640,,es_only,es_only_s1_p20,0
+dec3,1302,1258,640,1.0,640,,es_only,es_only_s1_p20,0

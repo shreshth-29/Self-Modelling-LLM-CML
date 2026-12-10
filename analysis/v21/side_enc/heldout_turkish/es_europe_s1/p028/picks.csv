@@ -1,0 +1,5 @@
+layer,n_self,n_task,n_max,dose,n,note,family,start,seed
+enc0,1961,599,599,1.0,599,,es_europe,es_europe_s1_p28,0
+enc1,1286,1274,640,1.0,640,,es_europe,es_europe_s1_p28,0
+enc2,1160,1400,640,1.0,640,,es_europe,es_europe_s1_p28,0
+enc3,1459,1101,640,1.0,640,,es_europe,es_europe_s1_p28,0

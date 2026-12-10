@@ -1,0 +1,166 @@
+
+===== Thu 20:07 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v21 --family es_europe --out persistence/es_europe_s1 --part matrix --compact --tau 0.2 --model es_europe_s1=v19_es_europe_s1:20 --extra_taus 0.30
+
+===== Thu 20:07 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v21 --family es_europe --out persistence/es_europe_s1 --part matrix --compact --tau 0.2 --model es_europe_s1=v19_es_europe_s1:28 --extra_taus 0.30
+  es_europe_s1 20->21 enc0: self 1886/2560 | persistence self 0.851 vs task 0.789
+  es_europe_s1 20->21 enc1: self 1268/2560 | persistence self 0.809 vs task 0.722
+  es_europe_s1 20->21 enc2: self 1249/2560 | persistence self 0.755 vs task 0.631
+  es_europe_s1 20->21 enc3: self 1484/2560 | persistence self 0.673 vs task 0.569
+  es_europe_s1 20->21 dec0: self 1634/2560 | persistence self 0.538 vs task 0.517
+  es_europe_s1 20->21 dec1: self 1245/2560 | persistence self 0.423 vs task 0.352
+  es_europe_s1 20->21 dec2: self 1176/2560 | persistence self 0.412 vs task 0.386
+  es_europe_s1 20->21 dec3: self 1324/2560 | persistence self 0.437 vs task 0.397
+done
+  es_europe_s1 28->29 enc0: self 1961/2560 | persistence self 0.865 vs task 0.806
+  es_europe_s1 28->29 enc1: self 1286/2560 | persistence self 0.816 vs task 0.724
+  es_europe_s1 28->29 enc2: self 1160/2560 | persistence self 0.752 vs task 0.633
+  es_europe_s1 28->29 enc3: self 1459/2560 | persistence self 0.661 vs task 0.548
+  es_europe_s1 28->29 dec0: self 1610/2560 | persistence self 0.505 vs task 0.500
+  es_europe_s1 28->29 dec1: self 1310/2560 | persistence self 0.370 vs task 0.346
+  es_europe_s1 28->29 dec2: self 1124/2560 | persistence self 0.350 vs task 0.352
+  es_europe_s1 28->29 dec3: self 1572/2560 | persistence self 0.430 vs task 0.381
+done
+
+===== Thu 20:33 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v21 --family es_europe --out mech/es_europe_s1 --part mech --tau 0.2 --model es_europe_s1=v19_es_europe_s1:12
+
+===== Thu 20:33 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v21 --family es_europe --out mech/es_europe_s1 --part mech --tau 0.2 --model es_europe_s1=v19_es_europe_s1:20
+
+===== Thu 20:33 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v21 --family es_europe --out mech/es_europe_s1 --part mech --tau 0.2 --model es_europe_s1=v19_es_europe_s1:28
+  es_europe_s1 phase 20: mech statistics for 20480 neurons | 20s
+done
+  es_europe_s1 phase 12: mech statistics for 20480 neurons | 20s
+done
+
+===== Thu 20:33 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v21 --family es_europe --out side_enc/heldout_indonesian/es_europe_s1/p020 --part train --task indonesian --model es_europe_s1_p20=v19_es_europe_s1:20 --mode shuffle --conds none,self@1.0,task@1.0 --side enc --tau 0.2 --fixed_n 640 --lr 1e-4 --seeds 0 --steps 1500
+
+===== Thu 20:33 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v21 --family es_europe --out side_dec/heldout_indonesian/es_europe_s1/p020 --part train --task indonesian --model es_europe_s1_p20=v19_es_europe_s1:20 --mode shuffle --conds self@1.0,task@1.0 --side dec --tau 0.2 --fixed_n 640 --lr 1e-4 --seeds 0 --steps 1500
+start model: es_europe_s1_p20 = v19_es_europe_s1 phase 20 (last trained on de) | languages es, de, ru
+start model: es_europe_s1_p20 = v19_es_europe_s1 phase 20 (last trained on de) | languages es, de, ru
+  es_europe_s1 phase 28: mech statistics for 20480 neurons | 20s
+done
+
+===== Thu 20:33 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v21 --family es_europe --out side_enc/heldout_turkish/es_europe_s1/p020 --part train --task turkish --model es_europe_s1_p20=v19_es_europe_s1:20 --mode shuffle --conds none,self@1.0,task@1.0 --side enc --tau 0.2 --fixed_n 640 --lr 1e-4 --seeds 0 --steps 1500
+start model: es_europe_s1_p20 = v19_es_europe_s1 phase 20 (last trained on de) | languages es, de, ru
+  enc0: working 2560, self 1886, task 674 -> count-matched n_max 674
+  enc1: working 2560, self 1268, task 1292 -> count-matched n_max 1268
+  enc2: working 2560, self 1249, task 1311 -> count-matched n_max 1249
+  enc3: working 2560, self 1484, task 1076 -> count-matched n_max 1076
+  dec0: working 2560, self 1634, task 926 -> count-matched n_max 926
+  dec1: working 2560, self 1245, task 1315 -> count-matched n_max 1245
+  dec2: working 2560, self 1176, task 1384 -> count-matched n_max 1176
+  dec3: working 2560, self 1324, task 1236 -> count-matched n_max 1236
+  self found in 13s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  enc0: working 2560, self 1886, task 674 -> count-matched n_max 674
+  enc1: working 2560, self 1268, task 1292 -> count-matched n_max 1268
+  enc2: working 2560, self 1249, task 1311 -> count-matched n_max 1249
+  enc3: working 2560, self 1484, task 1076 -> count-matched n_max 1076
+  dec0: working 2560, self 1634, task 926 -> count-matched n_max 926
+  dec1: working 2560, self 1245, task 1315 -> count-matched n_max 1245
+  dec2: working 2560, self 1176, task 1384 -> count-matched n_max 1176
+  dec3: working 2560, self 1324, task 1236 -> count-matched n_max 1236
+  self found in 15s
+runs to do in this call: 2 (mode shuffle; conditions ['self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  enc0: working 2560, self 1886, task 674 -> count-matched n_max 674
+  enc1: working 2560, self 1268, task 1292 -> count-matched n_max 1268
+  enc2: working 2560, self 1249, task 1311 -> count-matched n_max 1249
+  enc3: working 2560, self 1484, task 1076 -> count-matched n_max 1076
+  dec0: working 2560, self 1634, task 926 -> count-matched n_max 926
+  dec1: working 2560, self 1245, task 1315 -> count-matched n_max 1245
+  dec2: working 2560, self 1176, task 1384 -> count-matched n_max 1176
+  dec3: working 2560, self 1324, task 1236 -> count-matched n_max 1236
+  self found in 13s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+
+===== Thu 20:34 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v21 --family es_europe --out side_dec/heldout_turkish/es_europe_s1/p020 --part train --task turkish --model es_europe_s1_p20=v19_es_europe_s1:20 --mode shuffle --conds self@1.0,task@1.0 --side dec --tau 0.2 --fixed_n 640 --lr 1e-4 --seeds 0 --steps 1500
+start model: es_europe_s1_p20 = v19_es_europe_s1 phase 20 (last trained on de) | languages es, de, ru
+
+===== Thu 20:34 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v21 --family es_europe --out side_enc/heldout_indonesian/es_europe_s1/p028 --part train --task indonesian --model es_europe_s1_p28=v19_es_europe_s1:28 --mode shuffle --conds none,self@1.0,task@1.0 --side enc --tau 0.2 --fixed_n 640 --lr 1e-4 --seeds 0 --steps 1500
+
+===== Thu 20:34 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v21 --family es_europe --out side_dec/heldout_indonesian/es_europe_s1/p028 --part train --task indonesian --model es_europe_s1_p28=v19_es_europe_s1:28 --mode shuffle --conds self@1.0,task@1.0 --side dec --tau 0.2 --fixed_n 640 --lr 1e-4 --seeds 0 --steps 1500
+start model: es_europe_s1_p28 = v19_es_europe_s1 phase 28 (last trained on es) | languages es, de, ru
+start model: es_europe_s1_p28 = v19_es_europe_s1 phase 28 (last trained on es) | languages es, de, ru
+  enc0: working 2560, self 1886, task 674 -> count-matched n_max 674
+  enc1: working 2560, self 1268, task 1292 -> count-matched n_max 1268
+  enc2: working 2560, self 1249, task 1311 -> count-matched n_max 1249
+  enc3: working 2560, self 1484, task 1076 -> count-matched n_max 1076
+  dec0: working 2560, self 1634, task 926 -> count-matched n_max 926
+  dec1: working 2560, self 1245, task 1315 -> count-matched n_max 1245
+  dec2: working 2560, self 1176, task 1384 -> count-matched n_max 1176
+  dec3: working 2560, self 1324, task 1236 -> count-matched n_max 1236
+  self found in 11s
+runs to do in this call: 2 (mode shuffle; conditions ['self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+
+===== Thu 20:34 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v21 --family es_europe --out side_enc/heldout_turkish/es_europe_s1/p028 --part train --task turkish --model es_europe_s1_p28=v19_es_europe_s1:28 --mode shuffle --conds none,self@1.0,task@1.0 --side enc --tau 0.2 --fixed_n 640 --lr 1e-4 --seeds 0 --steps 1500
+  enc0: working 2560, self 1961, task 599 -> count-matched n_max 599
+  enc1: working 2560, self 1286, task 1274 -> count-matched n_max 1274
+  enc2: working 2560, self 1160, task 1400 -> count-matched n_max 1160
+  enc3: working 2560, self 1459, task 1101 -> count-matched n_max 1101
+  dec0: working 2560, self 1610, task 950 -> count-matched n_max 950
+  dec1: working 2560, self 1310, task 1250 -> count-matched n_max 1250
+  dec2: working 2560, self 1124, task 1436 -> count-matched n_max 1124
+  dec3: working 2560, self 1572, task 988 -> count-matched n_max 988
+  self found in 15s
+  enc0: working 2560, self 1961, task 599 -> count-matched n_max 599
+  enc1: working 2560, self 1286, task 1274 -> count-matched n_max 1274
+  enc2: working 2560, self 1160, task 1400 -> count-matched n_max 1160
+  enc3: working 2560, self 1459, task 1101 -> count-matched n_max 1101
+  dec0: working 2560, self 1610, task 950 -> count-matched n_max 950
+  dec1: working 2560, self 1310, task 1250 -> count-matched n_max 1250
+  dec2: working 2560, self 1124, task 1436 -> count-matched n_max 1124
+  dec3: working 2560, self 1572, task 988 -> count-matched n_max 988
+  self found in 15s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+start model: es_europe_s1_p28 = v19_es_europe_s1 phase 28 (last trained on es) | languages es, de, ru
+runs to do in this call: 2 (mode shuffle; conditions ['self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  enc0: working 2560, self 1961, task 599 -> count-matched n_max 599
+  enc1: working 2560, self 1286, task 1274 -> count-matched n_max 1274
+  enc2: working 2560, self 1160, task 1400 -> count-matched n_max 1160
+  enc3: working 2560, self 1459, task 1101 -> count-matched n_max 1101
+  dec0: working 2560, self 1610, task 950 -> count-matched n_max 950
+  dec1: working 2560, self 1310, task 1250 -> count-matched n_max 1250
+  dec2: working 2560, self 1124, task 1436 -> count-matched n_max 1124
+  dec3: working 2560, self 1572, task 988 -> count-matched n_max 988
+  self found in 12s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+
+===== Thu 20:35 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v21 --family es_europe --out side_dec/heldout_turkish/es_europe_s1/p028 --part train --task turkish --model es_europe_s1_p28=v19_es_europe_s1:28 --mode shuffle --conds self@1.0,task@1.0 --side dec --tau 0.2 --fixed_n 640 --lr 1e-4 --seeds 0 --steps 1500
+start model: es_europe_s1_p28 = v19_es_europe_s1 phase 28 (last trained on es) | languages es, de, ru
+  enc0: working 2560, self 1961, task 599 -> count-matched n_max 599
+  enc1: working 2560, self 1286, task 1274 -> count-matched n_max 1274
+  enc2: working 2560, self 1160, task 1400 -> count-matched n_max 1160
+  enc3: working 2560, self 1459, task 1101 -> count-matched n_max 1101
+  dec0: working 2560, self 1610, task 950 -> count-matched n_max 950
+  dec1: working 2560, self 1310, task 1250 -> count-matched n_max 1250
+  dec2: working 2560, self 1124, task 1436 -> count-matched n_max 1124
+  dec3: working 2560, self 1572, task 988 -> count-matched n_max 988
+  self found in 12s
+runs to do in this call: 2 (mode shuffle; conditions ['self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  es_europe_s1_p20 | indonesian | shuffle | self@1.0  | seed 0 | 2560 neurons | loss 10.857 -> 1.734 | chrF 4.6 -> 54.7 | 270s | left in this call: 1 runs, about 5 min
+  es_europe_s1_p20 | turkish | none    | none      | seed 0 | 0 neurons | loss 10.240 -> 2.193 | chrF 19.0 -> 39.0 | 310s | left in this call: 2 runs, about 10 min
+  es_europe_s1_p20 | indonesian | none    | none      | seed 0 | 0 neurons | loss 9.893 -> 1.718 | chrF 21.4 -> 55.3 | 321s | left in this call: 2 runs, about 11 min
+  es_europe_s1_p20 | turkish | shuffle | self@1.0  | seed 0 | 2560 neurons | loss 10.937 -> 2.213 | chrF 4.7 -> 38.7 | 319s | left in this call: 1 runs, about 5 min
+  es_europe_s1_p28 | turkish | none    | none      | seed 0 | 0 neurons | loss 10.442 -> 2.203 | chrF 19.3 -> 38.5 | 305s | left in this call: 2 runs, about 10 min
+  es_europe_s1_p28 | indonesian | shuffle | self@1.0  | seed 0 | 2560 neurons | loss 10.812 -> 1.728 | chrF 7.1 -> 55.6 | 322s | left in this call: 1 runs, about 5 min
+  es_europe_s1_p28 | indonesian | none    | none      | seed 0 | 0 neurons | loss 10.137 -> 1.709 | chrF 22.3 -> 54.9 | 326s | left in this call: 2 runs, about 11 min
+  es_europe_s1_p28 | turkish | shuffle | self@1.0  | seed 0 | 2560 neurons | loss 10.948 -> 2.218 | chrF 6.7 -> 37.9 | 304s | left in this call: 1 runs, about 5 min
+  es_europe_s1_p20 | indonesian | shuffle | self@1.0  | seed 0 | 2560 neurons | loss 10.845 -> 1.761 | chrF 12.4 -> 53.8 | 226s | left in this call: 1 runs, about 5 min
+  es_europe_s1_p20 | indonesian | shuffle | task@1.0  | seed 0 | 2560 neurons | loss 10.910 -> 1.732 | chrF 5.6 -> 55.0 | 320s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s1_p28 | indonesian | shuffle | self@1.0  | seed 0 | 2519 neurons | loss 10.213 -> 1.743 | chrF 9.8 -> 53.9 | 247s | left in this call: 1 runs, about 5 min
+  es_europe_s1_p20 | turkish | shuffle | self@1.0  | seed 0 | 2560 neurons | loss 11.090 -> 2.263 | chrF 11.6 -> 36.7 | 309s | left in this call: 1 runs, about 5 min
+  es_europe_s1_p28 | turkish | shuffle | self@1.0  | seed 0 | 2519 neurons | loss 10.412 -> 2.271 | chrF 9.5 -> 37.8 | 278s | left in this call: 1 runs, about 5 min
+  es_europe_s1_p28 | indonesian | shuffle | task@1.0  | seed 0 | 2560 neurons | loss 9.961 -> 1.713 | chrF 14.3 -> 56.1 | 308s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s1_p20 | turkish | shuffle | task@1.0  | seed 0 | 2560 neurons | loss 10.998 -> 2.200 | chrF 4.9 -> 38.6 | 321s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s1_p28 | turkish | shuffle | task@1.0  | seed 0 | 2560 neurons | loss 10.121 -> 2.202 | chrF 13.0 -> 38.6 | 323s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s1_p28 | indonesian | shuffle | task@1.0  | seed 0 | 2519 neurons | loss 10.708 -> 1.734 | chrF 6.1 -> 54.4 | 114s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s1_p20 | indonesian | shuffle | task@1.0  | seed 0 | 2560 neurons | loss 10.022 -> 1.749 | chrF 10.0 -> 54.0 | 214s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s1_p28 | turkish | shuffle | task@1.0  | seed 0 | 2519 neurons | loss 10.851 -> 2.261 | chrF 5.9 -> 37.4 | 209s | left in this call: 0 runs, about 0 min
+done
+  es_europe_s1_p20 | turkish | shuffle | task@1.0  | seed 0 | 2560 neurons | loss 10.264 -> 2.228 | chrF 9.3 -> 37.2 | 229s | left in this call: 0 runs, about 0 min
+done

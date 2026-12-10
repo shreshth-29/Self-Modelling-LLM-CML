@@ -1,0 +1,166 @@
+
+===== Thu 20:05 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v21 --family hi_only --out mech/hi_only_s1 --part mech --tau 0.2 --model hi_only_s1=v19_hi_only_s1:12
+
+===== Thu 20:05 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v21 --family hi_only --out mech/hi_only_s1 --part mech --tau 0.2 --model hi_only_s1=v19_hi_only_s1:20
+
+===== Thu 20:05 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v21 --family hi_only --out mech/hi_only_s1 --part mech --tau 0.2 --model hi_only_s1=v19_hi_only_s1:28
+
+===== Thu 20:05 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v21 --family hi_only --out persistence/hi_only_s1 --part matrix --compact --tau 0.2 --model hi_only_s1=v19_hi_only_s1:20 --extra_taus 0.30
+
+===== Thu 20:05 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v21 --family hi_only --out persistence/hi_only_s1 --part matrix --compact --tau 0.2 --model hi_only_s1=v19_hi_only_s1:28 --extra_taus 0.30
+
+===== Thu 20:05 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v21 --family hi_only --out side_enc/heldout_indonesian/hi_only_s1/p020 --part train --task indonesian --model hi_only_s1_p20=v19_hi_only_s1:20 --mode shuffle --conds none,self@1.0,task@1.0 --side enc --tau 0.2 --fixed_n 640 --lr 1e-4 --seeds 0 --steps 1500
+
+===== Thu 20:05 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v21 --family hi_only --out side_dec/heldout_indonesian/hi_only_s1/p020 --part train --task indonesian --model hi_only_s1_p20=v19_hi_only_s1:20 --mode shuffle --conds self@1.0,task@1.0 --side dec --tau 0.2 --fixed_n 640 --lr 1e-4 --seeds 0 --steps 1500
+
+===== Thu 20:05 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v21 --family hi_only --out side_enc/heldout_turkish/hi_only_s1/p020 --part train --task turkish --model hi_only_s1_p20=v19_hi_only_s1:20 --mode shuffle --conds none,self@1.0,task@1.0 --side enc --tau 0.2 --fixed_n 640 --lr 1e-4 --seeds 0 --steps 1500
+
+===== Thu 20:05 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v21 --family hi_only --out side_dec/heldout_turkish/hi_only_s1/p020 --part train --task turkish --model hi_only_s1_p20=v19_hi_only_s1:20 --mode shuffle --conds self@1.0,task@1.0 --side dec --tau 0.2 --fixed_n 640 --lr 1e-4 --seeds 0 --steps 1500
+
+===== Thu 20:05 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v21 --family hi_only --out side_enc/heldout_indonesian/hi_only_s1/p028 --part train --task indonesian --model hi_only_s1_p28=v19_hi_only_s1:28 --mode shuffle --conds none,self@1.0,task@1.0 --side enc --tau 0.2 --fixed_n 640 --lr 1e-4 --seeds 0 --steps 1500
+
+===== Thu 20:05 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v21 --family hi_only --out side_dec/heldout_indonesian/hi_only_s1/p028 --part train --task indonesian --model hi_only_s1_p28=v19_hi_only_s1:28 --mode shuffle --conds self@1.0,task@1.0 --side dec --tau 0.2 --fixed_n 640 --lr 1e-4 --seeds 0 --steps 1500
+
+===== Thu 20:05 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v21 --family hi_only --out side_enc/heldout_turkish/hi_only_s1/p028 --part train --task turkish --model hi_only_s1_p28=v19_hi_only_s1:28 --mode shuffle --conds none,self@1.0,task@1.0 --side enc --tau 0.2 --fixed_n 640 --lr 1e-4 --seeds 0 --steps 1500
+
+===== Thu 20:05 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v21 --family hi_only --out side_dec/heldout_turkish/hi_only_s1/p028 --part train --task turkish --model hi_only_s1_p28=v19_hi_only_s1:28 --mode shuffle --conds self@1.0,task@1.0 --side dec --tau 0.2 --fixed_n 640 --lr 1e-4 --seeds 0 --steps 1500
+start model: hi_only_s1_p20 = v19_hi_only_s1 phase 20 (last trained on hi) | languages hi
+start model: hi_only_s1_p28 = v19_hi_only_s1 phase 28 (last trained on hi) | languages hi
+start model: hi_only_s1_p28 = v19_hi_only_s1 phase 28 (last trained on hi) | languages hi
+start model: hi_only_s1_p20 = v19_hi_only_s1 phase 20 (last trained on hi) | languages hi
+start model: hi_only_s1_p28 = v19_hi_only_s1 phase 28 (last trained on hi) | languages hi
+start model: hi_only_s1_p28 = v19_hi_only_s1 phase 28 (last trained on hi) | languages hi
+start model: hi_only_s1_p20 = v19_hi_only_s1 phase 20 (last trained on hi) | languages hi
+start model: hi_only_s1_p20 = v19_hi_only_s1 phase 20 (last trained on hi) | languages hi
+  enc0: working 2560, self 1181, task 1379 -> count-matched n_max 1181
+  enc1: working 2560, self 1100, task 1460 -> count-matched n_max 1100
+  enc2: working 2560, self 1141, task 1419 -> count-matched n_max 1141
+  enc3: working 2560, self 1231, task 1329 -> count-matched n_max 1231
+  dec0: working 2560, self 1412, task 1148 -> count-matched n_max 1148
+  dec1: working 2560, self 990, task 1570 -> count-matched n_max 990
+  dec2: working 2560, self 1022, task 1538 -> count-matched n_max 1022
+  dec3: working 2560, self 1345, task 1215 -> count-matched n_max 1215
+  self found in 9s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  hi_only_s1 phase 20: mech statistics for 20480 neurons | 22s
+done
+  enc0: working 2560, self 1128, task 1432 -> count-matched n_max 1128
+  enc1: working 2560, self 1017, task 1543 -> count-matched n_max 1017
+  enc2: working 2560, self 1063, task 1497 -> count-matched n_max 1063
+  enc3: working 2560, self 1169, task 1391 -> count-matched n_max 1169
+  dec0: working 2560, self 1364, task 1196 -> count-matched n_max 1196
+  dec1: working 2560, self 952, task 1608 -> count-matched n_max 952
+  dec2: working 2560, self 961, task 1599 -> count-matched n_max 961
+  dec3: working 2560, self 1339, task 1221 -> count-matched n_max 1221
+  self found in 26s
+  enc0: working 2560, self 1128, task 1432 -> count-matched n_max 1128
+  enc1: working 2560, self 1017, task 1543 -> count-matched n_max 1017
+  enc2: working 2560, self 1063, task 1497 -> count-matched n_max 1063
+  enc3: working 2560, self 1169, task 1391 -> count-matched n_max 1169
+  dec0: working 2560, self 1364, task 1196 -> count-matched n_max 1196
+  dec1: working 2560, self 952, task 1608 -> count-matched n_max 952
+  dec2: working 2560, self 961, task 1599 -> count-matched n_max 961
+  dec3: working 2560, self 1339, task 1221 -> count-matched n_max 1221
+  self found in 28s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+runs to do in this call: 2 (mode shuffle; conditions ['self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  enc0: working 2560, self 1181, task 1379 -> count-matched n_max 1181
+  enc1: working 2560, self 1100, task 1460 -> count-matched n_max 1100
+  enc2: working 2560, self 1141, task 1419 -> count-matched n_max 1141
+  enc3: working 2560, self 1231, task 1329 -> count-matched n_max 1231
+  dec0: working 2560, self 1412, task 1148 -> count-matched n_max 1148
+  dec1: working 2560, self 990, task 1570 -> count-matched n_max 990
+  dec2: working 2560, self 1022, task 1538 -> count-matched n_max 1022
+  dec3: working 2560, self 1345, task 1215 -> count-matched n_max 1215
+  self found in 31s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  hi_only_s1 20->21 enc0: self 1181/2560 | persistence self 0.958 vs task 0.948
+  hi_only_s1 20->21 enc1: self 1100/2560 | persistence self 0.946 vs task 0.923
+  hi_only_s1 20->21 enc2: self 1141/2560 | persistence self 0.943 vs task 0.916
+  hi_only_s1 20->21 enc3: self 1231/2560 | persistence self 0.940 vs task 0.918
+  hi_only_s1 20->21 dec0: self 1412/2560 | persistence self 0.957 vs task 0.941
+  hi_only_s1 20->21 dec1: self 990/2560 | persistence self 0.940 vs task 0.913
+  hi_only_s1 20->21 dec2: self 1022/2560 | persistence self 0.944 vs task 0.925
+  hi_only_s1 20->21 dec3: self 1345/2560 | persistence self 0.946 vs task 0.930
+done
+  enc0: working 2560, self 1128, task 1432 -> count-matched n_max 1128
+  enc1: working 2560, self 1017, task 1543 -> count-matched n_max 1017
+  enc2: working 2560, self 1063, task 1497 -> count-matched n_max 1063
+  enc3: working 2560, self 1169, task 1391 -> count-matched n_max 1169
+  dec0: working 2560, self 1364, task 1196 -> count-matched n_max 1196
+  dec1: working 2560, self 952, task 1608 -> count-matched n_max 952
+  dec2: working 2560, self 961, task 1599 -> count-matched n_max 961
+  dec3: working 2560, self 1339, task 1221 -> count-matched n_max 1221
+  self found in 48s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  enc0: working 2560, self 1128, task 1432 -> count-matched n_max 1128
+  enc1: working 2560, self 1017, task 1543 -> count-matched n_max 1017
+  enc2: working 2560, self 1063, task 1497 -> count-matched n_max 1063
+  enc3: working 2560, self 1169, task 1391 -> count-matched n_max 1169
+  dec0: working 2560, self 1364, task 1196 -> count-matched n_max 1196
+  dec1: working 2560, self 952, task 1608 -> count-matched n_max 952
+  dec2: working 2560, self 961, task 1599 -> count-matched n_max 961
+  dec3: working 2560, self 1339, task 1221 -> count-matched n_max 1221
+  self found in 50s
+  hi_only_s1 phase 12: mech statistics for 20480 neurons | 54s
+done
+runs to do in this call: 2 (mode shuffle; conditions ['self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  hi_only_s1 phase 28: mech statistics for 20480 neurons | 57s
+done
+  enc0: working 2560, self 1181, task 1379 -> count-matched n_max 1181
+  enc1: working 2560, self 1100, task 1460 -> count-matched n_max 1100
+  enc2: working 2560, self 1141, task 1419 -> count-matched n_max 1141
+  enc3: working 2560, self 1231, task 1329 -> count-matched n_max 1231
+  dec0: working 2560, self 1412, task 1148 -> count-matched n_max 1148
+  dec1: working 2560, self 990, task 1570 -> count-matched n_max 990
+  dec2: working 2560, self 1022, task 1538 -> count-matched n_max 1022
+  dec3: working 2560, self 1345, task 1215 -> count-matched n_max 1215
+  self found in 54s
+  enc0: working 2560, self 1181, task 1379 -> count-matched n_max 1181
+  enc1: working 2560, self 1100, task 1460 -> count-matched n_max 1100
+  enc2: working 2560, self 1141, task 1419 -> count-matched n_max 1141
+  enc3: working 2560, self 1231, task 1329 -> count-matched n_max 1231
+  dec0: working 2560, self 1412, task 1148 -> count-matched n_max 1148
+  dec1: working 2560, self 990, task 1570 -> count-matched n_max 990
+  dec2: working 2560, self 1022, task 1538 -> count-matched n_max 1022
+  dec3: working 2560, self 1345, task 1215 -> count-matched n_max 1215
+  self found in 54s
+runs to do in this call: 2 (mode shuffle; conditions ['self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+runs to do in this call: 2 (mode shuffle; conditions ['self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  hi_only_s1 28->29 enc0: self 1128/2560 | persistence self 0.960 vs task 0.950
+  hi_only_s1 28->29 enc1: self 1017/2560 | persistence self 0.947 vs task 0.919
+  hi_only_s1 28->29 enc2: self 1063/2560 | persistence self 0.942 vs task 0.912
+  hi_only_s1 28->29 enc3: self 1169/2560 | persistence self 0.939 vs task 0.915
+  hi_only_s1 28->29 dec0: self 1364/2560 | persistence self 0.958 vs task 0.942
+  hi_only_s1 28->29 dec1: self 952/2560 | persistence self 0.940 vs task 0.913
+  hi_only_s1 28->29 dec2: self 961/2560 | persistence self 0.944 vs task 0.924
+  hi_only_s1 28->29 dec3: self 1339/2560 | persistence self 0.945 vs task 0.929
+done
+  hi_only_s1_p20 | turkish | none    | none      | seed 0 | 0 neurons | loss 9.408 -> 2.386 | chrF 3.1 -> 35.8 | 266s | left in this call: 2 runs, about 9 min
+  hi_only_s1_p20 | indonesian | none    | none      | seed 0 | 0 neurons | loss 9.381 -> 1.914 | chrF 3.3 -> 49.1 | 258s | left in this call: 2 runs, about 9 min
+  hi_only_s1_p28 | turkish | shuffle | self@1.0  | seed 0 | 2560 neurons | loss 9.986 -> 2.409 | chrF 6.9 -> 34.9 | 270s | left in this call: 1 runs, about 4 min
+  hi_only_s1_p28 | turkish | none    | none      | seed 0 | 0 neurons | loss 9.630 -> 2.401 | chrF 4.0 -> 36.4 | 293s | left in this call: 2 runs, about 10 min
+  hi_only_s1_p28 | indonesian | none    | none      | seed 0 | 0 neurons | loss 9.578 -> 1.907 | chrF 4.3 -> 48.8 | 287s | left in this call: 2 runs, about 10 min
+  hi_only_s1_p20 | turkish | shuffle | self@1.0  | seed 0 | 2560 neurons | loss 10.089 -> 2.411 | chrF 8.5 -> 34.9 | 281s | left in this call: 1 runs, about 5 min
+  hi_only_s1_p28 | indonesian | shuffle | self@1.0  | seed 0 | 2560 neurons | loss 10.026 -> 1.925 | chrF 8.4 -> 48.9 | 290s | left in this call: 1 runs, about 5 min
+  hi_only_s1_p20 | indonesian | shuffle | self@1.0  | seed 0 | 2560 neurons | loss 10.108 -> 1.921 | chrF 9.8 -> 49.2 | 313s | left in this call: 1 runs, about 5 min
+  hi_only_s1_p20 | turkish | shuffle | self@1.0  | seed 0 | 2560 neurons | loss 9.941 -> 2.497 | chrF 6.4 -> 32.7 | 318s | left in this call: 1 runs, about 5 min
+  hi_only_s1_p20 | indonesian | shuffle | self@1.0  | seed 0 | 2560 neurons | loss 9.989 -> 1.966 | chrF 7.1 -> 48.1 | 328s | left in this call: 1 runs, about 5 min
+  hi_only_s1_p28 | turkish | shuffle | task@1.0  | seed 0 | 2560 neurons | loss 10.324 -> 2.417 | chrF 6.1 -> 35.8 | 320s | left in this call: 0 runs, about 0 min
+done
+  hi_only_s1_p28 | turkish | shuffle | self@1.0  | seed 0 | 2560 neurons | loss 9.892 -> 2.500 | chrF 4.7 -> 32.8 | 325s | left in this call: 1 runs, about 5 min
+  hi_only_s1_p28 | indonesian | shuffle | self@1.0  | seed 0 | 2560 neurons | loss 9.873 -> 1.956 | chrF 5.2 -> 47.4 | 321s | left in this call: 1 runs, about 5 min
+  hi_only_s1_p28 | indonesian | shuffle | task@1.0  | seed 0 | 2560 neurons | loss 10.365 -> 1.919 | chrF 6.8 -> 49.4 | 314s | left in this call: 0 runs, about 0 min
+done
+  hi_only_s1_p20 | turkish | shuffle | task@1.0  | seed 0 | 2560 neurons | loss 9.838 -> 2.391 | chrF 6.8 -> 35.4 | 327s | left in this call: 0 runs, about 0 min
+done
+  hi_only_s1_p20 | indonesian | shuffle | task@1.0  | seed 0 | 2560 neurons | loss 9.925 -> 1.919 | chrF 8.0 -> 49.2 | 320s | left in this call: 0 runs, about 0 min
+done
+  hi_only_s1_p20 | turkish | shuffle | task@1.0  | seed 0 | 2560 neurons | loss 10.400 -> 2.454 | chrF 6.1 -> 34.0 | 289s | left in this call: 0 runs, about 0 min
+done
+  hi_only_s1_p20 | indonesian | shuffle | task@1.0  | seed 0 | 2560 neurons | loss 10.512 -> 1.944 | chrF 7.2 -> 48.2 | 313s | left in this call: 0 runs, about 0 min
+done
+  hi_only_s1_p28 | turkish | shuffle | task@1.0  | seed 0 | 2560 neurons | loss 10.360 -> 2.466 | chrF 5.0 -> 34.6 | 291s | left in this call: 0 runs, about 0 min
+done
+  hi_only_s1_p28 | indonesian | shuffle | task@1.0  | seed 0 | 2560 neurons | loss 10.226 -> 1.952 | chrF 5.5 -> 47.7 | 323s | left in this call: 0 runs, about 0 min
+done

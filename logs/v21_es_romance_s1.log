@@ -1,0 +1,166 @@
+
+===== Thu 20:06 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v21 --family es_romance --out persistence/es_romance_s1 --part matrix --compact --tau 0.2 --model es_romance_s1=v19_es_romance_s1:20 --extra_taus 0.30
+
+===== Thu 20:07 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v21 --family es_romance --out persistence/es_romance_s1 --part matrix --compact --tau 0.2 --model es_romance_s1=v19_es_romance_s1:28 --extra_taus 0.30
+  es_romance_s1 20->21 enc0: self 1902/2560 | persistence self 0.861 vs task 0.802
+  es_romance_s1 20->21 enc1: self 1210/2560 | persistence self 0.823 vs task 0.749
+  es_romance_s1 20->21 enc2: self 1211/2560 | persistence self 0.777 vs task 0.679
+  es_romance_s1 20->21 enc3: self 1527/2560 | persistence self 0.726 vs task 0.639
+  es_romance_s1 20->21 dec0: self 1971/2560 | persistence self 0.590 vs task 0.545
+  es_romance_s1 20->21 dec1: self 1485/2560 | persistence self 0.474 vs task 0.422
+  es_romance_s1 20->21 dec2: self 1340/2560 | persistence self 0.481 vs task 0.446
+  es_romance_s1 20->21 dec3: self 1482/2560 | persistence self 0.495 vs task 0.455
+done
+  es_romance_s1 28->29 enc0: self 1990/2560 | persistence self 0.873 vs task 0.816
+  es_romance_s1 28->29 enc1: self 1228/2560 | persistence self 0.839 vs task 0.765
+  es_romance_s1 28->29 enc2: self 1160/2560 | persistence self 0.800 vs task 0.697
+  es_romance_s1 28->29 enc3: self 1381/2560 | persistence self 0.756 vs task 0.659
+  es_romance_s1 28->29 dec0: self 1849/2560 | persistence self 0.634 vs task 0.595
+  es_romance_s1 28->29 dec1: self 1375/2560 | persistence self 0.518 vs task 0.468
+  es_romance_s1 28->29 dec2: self 1196/2560 | persistence self 0.531 vs task 0.497
+  es_romance_s1 28->29 dec3: self 1356/2560 | persistence self 0.562 vs task 0.512
+done
+
+===== Thu 20:28 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v21 --family es_romance --out mech/es_romance_s1 --part mech --tau 0.2 --model es_romance_s1=v19_es_romance_s1:12
+
+===== Thu 20:28 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v21 --family es_romance --out mech/es_romance_s1 --part mech --tau 0.2 --model es_romance_s1=v19_es_romance_s1:20
+
+===== Thu 20:28 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v21 --family es_romance --out mech/es_romance_s1 --part mech --tau 0.2 --model es_romance_s1=v19_es_romance_s1:28
+  es_romance_s1 phase 12: mech statistics for 20480 neurons | 19s
+done
+
+===== Thu 20:28 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v21 --family es_romance --out side_enc/heldout_indonesian/es_romance_s1/p020 --part train --task indonesian --model es_romance_s1_p20=v19_es_romance_s1:20 --mode shuffle --conds none,self@1.0,task@1.0 --side enc --tau 0.2 --fixed_n 640 --lr 1e-4 --seeds 0 --steps 1500
+  es_romance_s1 phase 28: mech statistics for 20480 neurons | 20s
+done
+  es_romance_s1 phase 20: mech statistics for 20480 neurons | 20s
+done
+
+===== Thu 20:28 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v21 --family es_romance --out side_dec/heldout_indonesian/es_romance_s1/p020 --part train --task indonesian --model es_romance_s1_p20=v19_es_romance_s1:20 --mode shuffle --conds self@1.0,task@1.0 --side dec --tau 0.2 --fixed_n 640 --lr 1e-4 --seeds 0 --steps 1500
+
+===== Thu 20:28 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v21 --family es_romance --out side_enc/heldout_turkish/es_romance_s1/p020 --part train --task turkish --model es_romance_s1_p20=v19_es_romance_s1:20 --mode shuffle --conds none,self@1.0,task@1.0 --side enc --tau 0.2 --fixed_n 640 --lr 1e-4 --seeds 0 --steps 1500
+start model: es_romance_s1_p20 = v19_es_romance_s1 phase 20 (last trained on fr) | languages es, fr, ro
+start model: es_romance_s1_p20 = v19_es_romance_s1 phase 20 (last trained on fr) | languages es, fr, ro
+start model: es_romance_s1_p20 = v19_es_romance_s1 phase 20 (last trained on fr) | languages es, fr, ro
+  enc0: working 2560, self 1902, task 658 -> count-matched n_max 658
+  enc1: working 2560, self 1210, task 1350 -> count-matched n_max 1210
+  enc2: working 2560, self 1211, task 1349 -> count-matched n_max 1211
+  enc3: working 2560, self 1527, task 1033 -> count-matched n_max 1033
+  dec0: working 2560, self 1971, task 589 -> count-matched n_max 589
+  dec1: working 2560, self 1485, task 1075 -> count-matched n_max 1075
+  dec2: working 2560, self 1340, task 1220 -> count-matched n_max 1220
+  dec3: working 2560, self 1482, task 1078 -> count-matched n_max 1078
+  self found in 11s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  enc0: working 2560, self 1902, task 658 -> count-matched n_max 658
+  enc1: working 2560, self 1210, task 1350 -> count-matched n_max 1210
+  enc2: working 2560, self 1211, task 1349 -> count-matched n_max 1211
+  enc3: working 2560, self 1527, task 1033 -> count-matched n_max 1033
+  dec0: working 2560, self 1971, task 589 -> count-matched n_max 589
+  dec1: working 2560, self 1485, task 1075 -> count-matched n_max 1075
+  dec2: working 2560, self 1340, task 1220 -> count-matched n_max 1220
+  dec3: working 2560, self 1482, task 1078 -> count-matched n_max 1078
+  self found in 11s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  enc0: working 2560, self 1902, task 658 -> count-matched n_max 658
+  enc1: working 2560, self 1210, task 1350 -> count-matched n_max 1210
+  enc2: working 2560, self 1211, task 1349 -> count-matched n_max 1211
+  enc3: working 2560, self 1527, task 1033 -> count-matched n_max 1033
+  dec0: working 2560, self 1971, task 589 -> count-matched n_max 589
+  dec1: working 2560, self 1485, task 1075 -> count-matched n_max 1075
+  dec2: working 2560, self 1340, task 1220 -> count-matched n_max 1220
+  dec3: working 2560, self 1482, task 1078 -> count-matched n_max 1078
+  self found in 13s
+runs to do in this call: 2 (mode shuffle; conditions ['self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+
+===== Thu 20:29 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v21 --family es_romance --out side_dec/heldout_turkish/es_romance_s1/p020 --part train --task turkish --model es_romance_s1_p20=v19_es_romance_s1:20 --mode shuffle --conds self@1.0,task@1.0 --side dec --tau 0.2 --fixed_n 640 --lr 1e-4 --seeds 0 --steps 1500
+
+===== Thu 20:29 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v21 --family es_romance --out side_enc/heldout_indonesian/es_romance_s1/p028 --part train --task indonesian --model es_romance_s1_p28=v19_es_romance_s1:28 --mode shuffle --conds none,self@1.0,task@1.0 --side enc --tau 0.2 --fixed_n 640 --lr 1e-4 --seeds 0 --steps 1500
+start model: es_romance_s1_p20 = v19_es_romance_s1 phase 20 (last trained on fr) | languages es, fr, ro
+start model: es_romance_s1_p28 = v19_es_romance_s1 phase 28 (last trained on es) | languages es, fr, ro
+  enc0: working 2560, self 1990, task 570 -> count-matched n_max 570
+  enc1: working 2560, self 1228, task 1332 -> count-matched n_max 1228
+  enc2: working 2560, self 1160, task 1400 -> count-matched n_max 1160
+  enc3: working 2560, self 1381, task 1179 -> count-matched n_max 1179
+  dec0: working 2560, self 1849, task 711 -> count-matched n_max 711
+  dec1: working 2560, self 1375, task 1185 -> count-matched n_max 1185
+  dec2: working 2560, self 1196, task 1364 -> count-matched n_max 1196
+  dec3: working 2560, self 1356, task 1204 -> count-matched n_max 1204
+  self found in 14s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  enc0: working 2560, self 1902, task 658 -> count-matched n_max 658
+  enc1: working 2560, self 1210, task 1350 -> count-matched n_max 1210
+  enc2: working 2560, self 1211, task 1349 -> count-matched n_max 1211
+  enc3: working 2560, self 1527, task 1033 -> count-matched n_max 1033
+  dec0: working 2560, self 1971, task 589 -> count-matched n_max 589
+  dec1: working 2560, self 1485, task 1075 -> count-matched n_max 1075
+  dec2: working 2560, self 1340, task 1220 -> count-matched n_max 1220
+  dec3: working 2560, self 1482, task 1078 -> count-matched n_max 1078
+  self found in 16s
+runs to do in this call: 2 (mode shuffle; conditions ['self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+
+===== Thu 20:31 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v21 --family es_romance --out side_dec/heldout_indonesian/es_romance_s1/p028 --part train --task indonesian --model es_romance_s1_p28=v19_es_romance_s1:28 --mode shuffle --conds self@1.0,task@1.0 --side dec --tau 0.2 --fixed_n 640 --lr 1e-4 --seeds 0 --steps 1500
+start model: es_romance_s1_p28 = v19_es_romance_s1 phase 28 (last trained on es) | languages es, fr, ro
+  enc0: working 2560, self 1990, task 570 -> count-matched n_max 570
+  enc1: working 2560, self 1228, task 1332 -> count-matched n_max 1228
+  enc2: working 2560, self 1160, task 1400 -> count-matched n_max 1160
+  enc3: working 2560, self 1381, task 1179 -> count-matched n_max 1179
+  dec0: working 2560, self 1849, task 711 -> count-matched n_max 711
+  dec1: working 2560, self 1375, task 1185 -> count-matched n_max 1185
+  dec2: working 2560, self 1196, task 1364 -> count-matched n_max 1196
+  dec3: working 2560, self 1356, task 1204 -> count-matched n_max 1204
+  self found in 11s
+runs to do in this call: 2 (mode shuffle; conditions ['self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+
+===== Thu 20:32 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v21 --family es_romance --out side_enc/heldout_turkish/es_romance_s1/p028 --part train --task turkish --model es_romance_s1_p28=v19_es_romance_s1:28 --mode shuffle --conds none,self@1.0,task@1.0 --side enc --tau 0.2 --fixed_n 640 --lr 1e-4 --seeds 0 --steps 1500
+start model: es_romance_s1_p28 = v19_es_romance_s1 phase 28 (last trained on es) | languages es, fr, ro
+  enc0: working 2560, self 1990, task 570 -> count-matched n_max 570
+  enc1: working 2560, self 1228, task 1332 -> count-matched n_max 1228
+  enc2: working 2560, self 1160, task 1400 -> count-matched n_max 1160
+  enc3: working 2560, self 1381, task 1179 -> count-matched n_max 1179
+  dec0: working 2560, self 1849, task 711 -> count-matched n_max 711
+  dec1: working 2560, self 1375, task 1185 -> count-matched n_max 1185
+  dec2: working 2560, self 1196, task 1364 -> count-matched n_max 1196
+  dec3: working 2560, self 1356, task 1204 -> count-matched n_max 1204
+  self found in 11s
+runs to do in this call: 3 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+
+===== Thu 20:33 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v21 --family es_romance --out side_dec/heldout_turkish/es_romance_s1/p028 --part train --task turkish --model es_romance_s1_p28=v19_es_romance_s1:28 --mode shuffle --conds self@1.0,task@1.0 --side dec --tau 0.2 --fixed_n 640 --lr 1e-4 --seeds 0 --steps 1500
+start model: es_romance_s1_p28 = v19_es_romance_s1 phase 28 (last trained on es) | languages es, fr, ro
+  enc0: working 2560, self 1990, task 570 -> count-matched n_max 570
+  enc1: working 2560, self 1228, task 1332 -> count-matched n_max 1228
+  enc2: working 2560, self 1160, task 1400 -> count-matched n_max 1160
+  enc3: working 2560, self 1381, task 1179 -> count-matched n_max 1179
+  dec0: working 2560, self 1849, task 711 -> count-matched n_max 711
+  dec1: working 2560, self 1375, task 1185 -> count-matched n_max 1185
+  dec2: working 2560, self 1196, task 1364 -> count-matched n_max 1196
+  dec3: working 2560, self 1356, task 1204 -> count-matched n_max 1204
+  self found in 11s
+runs to do in this call: 2 (mode shuffle; conditions ['self@1.0', 'task@1.0']; seeds [0]; finished runs are skipped)
+  es_romance_s1_p20 | indonesian | none    | none      | seed 0 | 0 neurons | loss 11.466 -> 1.731 | chrF 21.1 -> 55.4 | 310s | left in this call: 2 runs, about 10 min
+  es_romance_s1_p20 | turkish | none    | none      | seed 0 | 0 neurons | loss 11.730 -> 2.222 | chrF 18.8 -> 37.6 | 314s | left in this call: 2 runs, about 10 min
+  es_romance_s1_p20 | indonesian | shuffle | self@1.0  | seed 0 | 2509 neurons | loss 11.588 -> 1.738 | chrF 10.3 -> 55.2 | 328s | left in this call: 1 runs, about 5 min
+  es_romance_s1_p28 | indonesian | none    | none      | seed 0 | 0 neurons | loss 11.102 -> 1.716 | chrF 22.4 -> 55.2 | 309s | left in this call: 2 runs, about 10 min
+  es_romance_s1_p20 | turkish | shuffle | self@1.0  | seed 0 | 2509 neurons | loss 11.726 -> 2.225 | chrF 9.3 -> 36.8 | 319s | left in this call: 1 runs, about 5 min
+  es_romance_s1_p28 | indonesian | shuffle | self@1.0  | seed 0 | 2560 neurons | loss 10.763 -> 1.722 | chrF 15.8 -> 55.4 | 314s | left in this call: 1 runs, about 5 min
+  es_romance_s1_p28 | turkish | none    | none      | seed 0 | 0 neurons | loss 11.429 -> 2.209 | chrF 19.5 -> 38.3 | 303s | left in this call: 2 runs, about 10 min
+  es_romance_s1_p28 | turkish | shuffle | self@1.0  | seed 0 | 2560 neurons | loss 10.877 -> 2.216 | chrF 13.9 -> 38.0 | 305s | left in this call: 1 runs, about 5 min
+  es_romance_s1_p20 | indonesian | shuffle | self@1.0  | seed 0 | 2560 neurons | loss 11.967 -> 1.766 | chrF 11.4 -> 54.5 | 309s | left in this call: 1 runs, about 5 min
+  es_romance_s1_p20 | indonesian | shuffle | task@1.0  | seed 0 | 2509 neurons | loss 12.058 -> 1.730 | chrF 11.4 -> 55.3 | 302s | left in this call: 0 runs, about 0 min
+done
+  es_romance_s1_p20 | turkish | shuffle | self@1.0  | seed 0 | 2560 neurons | loss 12.109 -> 2.285 | chrF 11.1 -> 36.5 | 321s | left in this call: 1 runs, about 5 min
+  es_romance_s1_p20 | turkish | shuffle | task@1.0  | seed 0 | 2509 neurons | loss 12.121 -> 2.222 | chrF 10.3 -> 36.9 | 307s | left in this call: 0 runs, about 0 min
+done
+  es_romance_s1_p28 | indonesian | shuffle | self@1.0  | seed 0 | 2490 neurons | loss 11.855 -> 1.746 | chrF 6.9 -> 54.0 | 323s | left in this call: 1 runs, about 5 min
+  es_romance_s1_p28 | indonesian | shuffle | task@1.0  | seed 0 | 2560 neurons | loss 12.088 -> 1.725 | chrF 11.5 -> 54.4 | 327s | left in this call: 0 runs, about 0 min
+done
+  es_romance_s1_p28 | turkish | shuffle | self@1.0  | seed 0 | 2490 neurons | loss 12.119 -> 2.281 | chrF 6.7 -> 36.1 | 271s | left in this call: 1 runs, about 5 min
+  es_romance_s1_p28 | turkish | shuffle | task@1.0  | seed 0 | 2560 neurons | loss 12.223 -> 2.210 | chrF 10.2 -> 38.1 | 305s | left in this call: 0 runs, about 0 min
+done
+  es_romance_s1_p20 | turkish | shuffle | task@1.0  | seed 0 | 2560 neurons | loss 12.346 -> 2.262 | chrF 12.3 -> 36.8 | 264s | left in this call: 0 runs, about 0 min
+done
+  es_romance_s1_p20 | indonesian | shuffle | task@1.0  | seed 0 | 2560 neurons | loss 12.199 -> 1.749 | chrF 12.9 -> 54.7 | 321s | left in this call: 0 runs, about 0 min
+done
+  es_romance_s1_p28 | indonesian | shuffle | task@1.0  | seed 0 | 2490 neurons | loss 11.624 -> 1.736 | chrF 8.3 -> 54.8 | 290s | left in this call: 0 runs, about 0 min
+done
+  es_romance_s1_p28 | turkish | shuffle | task@1.0  | seed 0 | 2490 neurons | loss 11.739 -> 2.255 | chrF 8.2 -> 37.0 | 218s | left in this call: 0 runs, about 0 min
+done

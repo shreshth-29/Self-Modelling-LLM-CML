@@ -1,0 +1,5 @@
+layer,n_self,n_task,n_max,dose,n,note,family,start,seed
+enc0,1902,658,640,1.0,640,,es_romance,es_romance_s1_p20,0
+enc1,1210,1350,640,1.0,640,,es_romance,es_romance_s1_p20,0
+enc2,1211,1349,640,1.0,640,,es_romance,es_romance_s1_p20,0
+enc3,1527,1033,640,1.0,640,,es_romance,es_romance_s1_p20,0
