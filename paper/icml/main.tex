@@ -84,7 +84,7 @@ Next-language test & 14 checkpoints per model, 1{,}000 steps \\
 
 \textbf{Model.} A standard encoder-decoder transformer \citep{vaswani2017} with 4 encoder and 4 decoder layers, width 640, 10 heads, and 2{,}560 hidden units in every MLP, about 67 million parameters. A \emph{neuron} in this paper is one hidden unit of an MLP block, read after its GELU nonlinearity. We analyse all 8 MLP layers, 20{,}480 neurons per model, and report averages over the 8 layers unless a layer is named.
 
-\textbf{Data.} English to X translation with up to one million sentence pairs per language, from OPUS-100 \citep{zhang2020} and Samanantar \citep{ramesh2022}; Nepali uses mined NLLB data \citep{nllb2022}. For each language, 2{,}000 pairs are held out as a validation set. One SentencePiece tokenizer \citep{kudo2018} with 32{,}000 pieces is shared by all models, so differences between models cannot come from the vocabulary. The target language is given by a tag token \citep{johnson2017}. Activation analyses use the FLORES-200 development set \citep{nllb2022}, which is never used in training. We report translation quality as chrF \citep{popovic2015} on FLORES-200 devtest.
+\textbf{Data.} English to X translation with up to one million sentence pairs per language, from OPUS-100 \citep{zhang2020} and Samanantar \citep{ramesh2022}; Nepali uses mined NLLB data \citep{nllb2022}. For each language, 2{,}000 pairs are held out as a validation set. One SentencePiece tokenizer \citep{kudo2018} with 32{,}000 pieces is shared by all models, so differences between models cannot come from the vocabulary. The target language is given by a tag token \citep{johnson2017}. Activation analyses use the FLORES-200 development set \citep{nllb2022}, which is never used in training. Translation quality is measured as chrF \citep{popovic2015} on FLORES-200 devtest; Appendix~\ref{app:chrf} gives chrF for every language of every set.
 
 \textbf{Training loss.} Models are trained with token-level cross-entropy with label smoothing 0.1 \citep{szegedy2016}, using AdamW \citep{loshchilov2019} with learning rate $2\times10^{-4}$, weight decay 0.1 and dropout 0.1. The output distribution is restricted to tokens of the target language's script in training and evaluation.
 
@@ -152,7 +152,7 @@ Perplexity is $\exp(L_\ell)$. We use this loss because it is the quantity the mo
 \begin{equation}
 c_G = 100 \cdot \frac{L_{\ell'}(\theta^{k}_{G}) - L_{\ell'}(\theta^{k}_{\varnothing})}{L_{\ell'}(\theta^{k}_{\varnothing})}.
 \end{equation}
-We call $\theta^{k}_{\varnothing}$ the \emph{baseline}. Dividing by the baseline loss makes costs comparable across languages with different loss levels.
+We call $\theta^{k}_{\varnothing}$ the \emph{baseline}. Dividing by the baseline loss makes costs comparable across languages with different loss levels. The ratio $c_{\text{core}}/c_{\text{non}}$ does not depend on this choice: both costs share one baseline, so it equals the ratio of the raw loss increases.
 
 \textbf{Importance of the core.} We report the cost of the core lesion $c_{\text{core}}$, the cost of the size-matched non-core lesion $c_{\text{non}}$, their difference $c_{\text{core}} - c_{\text{non}}$ and their ratio $c_{\text{core}} / c_{\text{non}}$. Four settings differ in the training language $\ell$, the evaluation language $\ell'$ and $k$:
 \begin{itemize}\setlength\itemsep{0pt}
@@ -179,7 +179,7 @@ Core neurons persist more than non-core neurons in every model (Figure~\ref{fig:
 
 \textbf{Encoder and decoder.} The gap is positive in every layer, and in 99.4\% of all (model, layer, transition) cells. In three-language models it is largest in the upper encoder layers (0.09 to 0.12 in encoder layers 2 to 4) and smaller in the decoder (0.03 to 0.06); the encoder as a whole also changes much less between phases than the decoder (Table~\ref{tab:layers}). The encoder always reads English, so the part of the network that serves all tasks is where the stable group stands out most.
 
-\textbf{Is it the same set of neurons?} Persistence follows matched neurons; we also compared the core's neuron indices directly across checkpoints (Jaccard overlap, all 27 models, from phase 6). In three-language models the overlap between consecutive checkpoints is 0.62 (0.37 expected for random sets of the same sizes). It is higher, 0.73, between checkpoints three phases apart, which are the two nearest checkpoints taken after training the same language. So part of the core follows the language trained last and returns when that language returns. Across 23 phases the overlap is 0.53 and 67\% of the core's neurons are still in it (52\% expected by chance); in one-language models these numbers are 0.63 and 70\%. The core is a stable majority with a slowly rotating margin, not a fixed set.
+\textbf{Is it the same set of neurons?} Persistence follows matched neurons; we also compared the neuron indices of the core directly across checkpoints of all 27 models, from phase 6. For cores $C_p$ and $C_q$ we report the Jaccard overlap $|C_p\cap C_q|/|C_p\cup C_q|$ and the retention $|C_p\cap C_q|/|C_p|$. For random sets that are fractions $f_p$ and $f_q$ of a layer, the expected values are $f_pf_q/(f_p+f_q-f_pf_q)$ and $f_q$. In three-language models the Jaccard overlap of consecutive checkpoints is 0.62 (0.37 for random sets). It is higher, 0.73, for checkpoints three phases apart, which are the two nearest checkpoints taken after training the same language. So part of the core follows the language trained last and returns when that language returns. Across 23 phases the overlap is 0.53 and the retention 67\% (0.37 and 52\% for random sets); in one-language models they are 0.63 and 70\%. The core is a stable majority with a slowly rotating margin, not a fixed set.
 
 The core is not a dense block. In the models where we measured it, the mean absolute correlation between two core neurons is 0.016, against 0.011 for other pairs. The core is a large group held together by sparse strong links.
 
@@ -208,7 +208,7 @@ Spanish, Chinese, Arabic & 5.0 & 2.9 & 2.1 & 1.7 & 0.7 & 2.9 & 0.60 & 0.53 \\
 \end{tabular}
 \end{table*}
 
-\textbf{Main experiment.} Table~\ref{tab:main} gives the lesion costs in the 27 models. In every set the core lesion costs about twice as much as the non-core lesion while a new language is learned (ratio 1.7 to 2.4). The immediate cost ($k=0$) is also larger for the core in every set, for example 175\% against 152\% for Hindi, Marathi, Nepali and 138\% against 93\% for Spanish, Portuguese, Italian.
+\textbf{Main experiment.} Table~\ref{tab:main} gives the lesion costs in the 27 models. In every set the core lesion costs about twice as much as the non-core lesion while a new language is learned (ratio 1.7 to 2.4). In raw loss the core lesion is above the non-core lesion in all 756 (model, checkpoint, language) cells at step 1{,}500 (mean increase 0.10 against 0.06 nats per token). The task metric agrees: the core lesion lowers chrF on the new language by 2.2 points and the non-core lesion by 1.1, with the core worse in 711 of 756 cells (Table~\ref{tab:chrfles}). The immediate cost ($k=0$) is also larger for the core in every set, for example 175\% against 152\% for Hindi, Marathi, Nepali and 138\% against 93\% for Spanish, Portuguese, Italian.
 
 \textbf{Lesion against freeze.} In 13 pilot models (one-language and three-language, earlier tokenizers) we lesioned or froze half of each layer (Appendix~\ref{app:trials}). With re-initialisation the core costs more than the non-core neurons in all 13 models, whether the model then learns a new language, the next language, or the same language again. With freezing there is no difference between the groups, and freezing half a layer costs under 1\% on the next language. The model does not need to change these neurons to learn a new language; it needs what they already compute.
 
@@ -448,6 +448,50 @@ Spanish, Portuguese, Italian & 0.058 & 0.058 & 0.058 & 0.063 & 0.058 & 0.067 \\
 Spanish, French, Romanian & 0.061 & 0.060 & 0.062 & 0.072 & 0.066 & 0.077 \\
 Spanish, German, Russian & 0.061 & 0.063 & 0.059 & 0.065 & 0.064 & 0.065 \\
 Spanish, Chinese, Arabic & 0.069 & 0.071 & 0.068 & 0.088 & 0.086 & 0.091 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Translation Quality and Lesion Costs in chrF}\label{app:chrf}
+
+\begin{table}[h]
+\centering\small
+\caption{chrF (FLORES-200 devtest) of each language, mean of 3 seeds, in training order. First number: right after the last phase that trained the language. Second number: at the end of training, after phase 30, when the last language of the set has just been trained. The drop between the two is forgetting; it is much larger for unrelated languages.}\label{tab:chrf}
+\begin{tabular}{lll}
+\toprule
+First language & Second language & Third language \\
+\midrule
+Hindi 48.2 / 48.2 &  &  \\
+Hindi 51.5 / 28.2 & Marathi 39.2 / 21.6 & Nepali 49.0 / 49.0 \\
+Hindi 51.2 / 31.1 & Gujarati 44.6 / 30.6 & Punjabi 45.2 / 45.2 \\
+Hindi 50.8 / 5.5 & Chinese 27.0 / 2.9 & Arabic 52.9 / 52.9 \\
+Spanish 49.4 / 49.4 &  &  \\
+Spanish 51.6 / 29.2 & Portuguese 62.6 / 30.8 & Italian 53.0 / 53.0 \\
+Spanish 51.4 / 25.6 & French 62.6 / 25.6 & Romanian 55.5 / 55.5 \\
+Spanish 51.5 / 11.1 & German 56.5 / 13.8 & Russian 48.9 / 48.9 \\
+Spanish 51.6 / 9.1 & Chinese 26.4 / 4.3 & Arabic 52.6 / 52.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\caption{Main experiment in raw units, at step 1{,}500 of learning a new language (mean over the four new languages, 7 checkpoints and 3 seeds). Loss: held-out cross-entropy in nats per token. chrF is lower here than in Table~\ref{tab:chrf} because the new language has been trained for 1{,}500 steps only.}\label{tab:chrfles}
+\setlength{\tabcolsep}{8pt}\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Loss} & \multicolumn{3}{c}{chrF} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Set & baseline & increase, core & increase, non-core & baseline & change, core & change, non-core \\
+\midrule
+Hindi & 2.54 & 0.112 & 0.060 & 33.5 & $-2.44$ & $-1.26$ \\
+Hindi, Marathi, Nepali & 2.49 & 0.145 & 0.074 & 34.7 & $-3.32$ & $-1.75$ \\
+Hindi, Gujarati, Punjabi & 2.44 & 0.146 & 0.077 & 35.6 & $-3.22$ & $-1.70$ \\
+Hindi, Chinese, Arabic & 2.40 & 0.134 & 0.080 & 36.3 & $-2.90$ & $-1.58$ \\
+Spanish & 2.54 & 0.063 & 0.034 & 32.5 & $-1.16$ & $-0.48$ \\
+Spanish, Portuguese, Italian & 2.38 & 0.071 & 0.039 & 35.6 & $-1.36$ & $-0.68$ \\
+Spanish, French, Romanian & 2.36 & 0.072 & 0.041 & 36.1 & $-1.39$ & $-0.72$ \\
+Spanish, German, Russian & 2.33 & 0.084 & 0.049 & 36.8 & $-1.65$ & $-0.95$ \\
+Spanish, Chinese, Arabic & 2.36 & 0.090 & 0.054 & 36.4 & $-1.89$ & $-1.01$ \\
 \bottomrule
 \end{tabular}
 \end{table}
