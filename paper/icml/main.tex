@@ -179,6 +179,8 @@ Core neurons persist more than non-core neurons in every model (Figure~\ref{fig:
 
 \textbf{Encoder and decoder.} The gap is positive in every layer, and in 99.4\% of all (model, layer, transition) cells. In three-language models it is largest in the upper encoder layers (0.09 to 0.12 in encoder layers 2 to 4) and smaller in the decoder (0.03 to 0.06); the encoder as a whole also changes much less between phases than the decoder (Table~\ref{tab:layers}). The encoder always reads English, so the part of the network that serves all tasks is where the stable group stands out most.
 
+\textbf{Is it the same set of neurons?} Persistence follows matched neurons; we also compared the core's neuron indices directly across checkpoints (Jaccard overlap, all 27 models, from phase 6). In three-language models the overlap between consecutive checkpoints is 0.62 (0.37 expected for random sets of the same sizes). It is higher, 0.73, between checkpoints three phases apart, which are the two nearest checkpoints taken after training the same language. So part of the core follows the language trained last and returns when that language returns. Across 23 phases the overlap is 0.53 and 67\% of the core's neurons are still in it (52\% expected by chance); in one-language models these numbers are 0.63 and 70\%. The core is a stable majority with a slowly rotating margin, not a fixed set.
+
 The core is not a dense block. In the models where we measured it, the mean absolute correlation between two core neurons is 0.016, against 0.011 for other pairs. The core is a large group held together by sparse strong links.
 
 \subsection{Lesioning the core costs more than lesioning other neurons}\label{sec:lesion}
