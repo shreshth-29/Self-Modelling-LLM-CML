@@ -186,7 +186,7 @@ The core is not a dense block. In the models where we measured it, the mean abso
 \begin{table*}[!t]
 \centering\small
 \caption{Main experiment, mean of 3 seeds. Lesion: 640 shuffled neurons per layer in all 8 MLP layers. ``New language'': lesion cost $c$ (relative increase of held-out cross-entropy, percent) while learning Indonesian, Turkish, Finnish and Korean, averaged over steps 100 to 1{,}500. ``Next'' and ``Forgetting'': $c_{\text{core}} - c_{\text{non}}$ in percent on the next language of the set after 1{,}000 steps, and on the language trained just before. Persistence: mean over layers and 24 phase transitions.}\label{tab:main}
-\begin{tabular}{lcccccccc}
+\setlength{\tabcolsep}{9pt}\begin{tabular}{lcccccccc}
 \toprule
  & \multicolumn{4}{c}{New language} & Next & Forgetting & \multicolumn{2}{c}{Persistence} \\
 \cmidrule(lr){2-5}\cmidrule(lr){8-9}
@@ -314,7 +314,7 @@ This paper studies the internal structure of small translation models under cont
 \begin{table}[h]
 \centering\small
 \caption{Persistence gap (core minus non-core) when the core is defined at four thresholds, and the size of the core as a percent of the active neurons. Mean of 3 seeds, 8 layers and 24 phase transitions.}\label{tab:tau}
-\begin{tabular}{lcccc}
+\setlength{\tabcolsep}{9pt}\begin{tabular}{lcccc}
 \toprule
 Set & $\tau=0.15$ & $\tau=0.20$ & $\tau=0.25$ & $\tau=0.30$ \\
 \midrule
@@ -360,7 +360,7 @@ Freeze, then same language & $-0.9$ / $-0.8$ & $-0.6$ / $-0.6$ & $-0.6$ / $-0.5$
 \begin{table}[h]
 \centering\small
 \caption{Core size (percent of active neurons) and persistence by layer, mean over models and the 24 phase transitions. Layer 1 is closest to the input.}\label{tab:layers}
-\begin{tabular}{lcccccccc}
+\setlength{\tabcolsep}{9pt}\begin{tabular}{lcccccccc}
 \toprule
  & \multicolumn{4}{c}{One-language models (6)} & \multicolumn{4}{c}{Three-language models (21)} \\
 \cmidrule(lr){2-5}\cmidrule(lr){6-9}
@@ -381,7 +381,7 @@ Decoder 4 & 52 & 0.949 & 0.935 & 0.014 & 59 & 0.497 & 0.445 & 0.052 \\
 \begin{table}[h]
 \centering\small
 \caption{Persistence gap after matching core and non-core neurons on activity. Within each layer, neurons are split into ten equal bins of the named quantity, the gap is computed inside each bin, and the bins are averaged. Mean of 3 seeds, 8 layers and 24 transitions.}\label{tab:matched}
-\begin{tabular}{lcccc}
+\setlength{\tabcolsep}{9pt}\begin{tabular}{lcccc}
 \toprule
  & & \multicolumn{3}{c}{Matched on} \\
 \cmidrule(lr){3-5}
@@ -407,7 +407,7 @@ These checks use one model per language set (seed 1). Lesions start from the che
 \begin{table}[h]
 \centering\small
 \caption{Lesion cost $c$ (percent, new language) for the core, for the same number of random non-core neurons, and for non-core neurons matched to the lesioned core neurons on mean activation, firing rate, activation standard deviation and outgoing weight norm. Ratio: core over matched.}\label{tab:v20}
-\begin{tabular}{lcccccccc}
+\setlength{\tabcolsep}{9pt}\begin{tabular}{lcccccccc}
 \toprule
  & \multicolumn{4}{c}{$\tau=0.20$, 640 neurons per layer} & \multicolumn{4}{c}{$\tau=0.30$, up to 128 neurons per layer} \\
 \cmidrule(lr){2-5}\cmidrule(lr){6-9}
@@ -431,7 +431,7 @@ All sets & 6.74 & 3.95 & 4.10 & 1.64 & 1.40 & 0.56 & 1.00 & 1.40 \\
 \begin{table}[h]
 \centering\small
 \caption{Persistence gap for the whole score $P_i$ and for each of its two terms alone: same firing pattern ($S_{i\pi(i)}$) and same correlations with other neurons (the cosine term).}\label{tab:halves}
-\begin{tabular}{lcccccc}
+\setlength{\tabcolsep}{9pt}\begin{tabular}{lcccccc}
 \toprule
  & \multicolumn{3}{c}{Core at $\tau=0.20$} & \multicolumn{3}{c}{Core at $\tau=0.30$} \\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}
