@@ -1,0 +1,320 @@
+
+===== Thu 05:09 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v20 --family es_only --out persistence/es_only_s1 --part matrix --compact --tau 0.2 --model es_only_s1=v19_es_only_s1:14 --extra_taus 0.30
+
+===== Thu 05:09 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v20 --family es_only --out persistence/es_only_s1 --part matrix --compact --tau 0.2 --model es_only_s1=v19_es_only_s1:15 --extra_taus 0.30
+
+===== Thu 05:09 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v20 --family es_only --out persistence/es_only_s1 --part matrix --compact --tau 0.2 --model es_only_s1=v19_es_only_s1:16 --extra_taus 0.30
+
+===== Thu 05:09 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v20 --family es_only --out persistence/es_only_s1 --part matrix --compact --tau 0.2 --model es_only_s1=v19_es_only_s1:17 --extra_taus 0.30
+
+===== Thu 05:09 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v20 --family es_only --out persistence/es_only_s1 --part matrix --compact --tau 0.2 --model es_only_s1=v19_es_only_s1:18 --extra_taus 0.30
+
+===== Thu 05:09 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v20 --family es_only --out persistence/es_only_s1 --part matrix --compact --tau 0.2 --model es_only_s1=v19_es_only_s1:19 --extra_taus 0.30
+  es_only_s1 14->15 enc0: self 1689/2560 | persistence self 0.964 vs task 0.953
+  es_only_s1 14->15 enc1: self 1158/2560 | persistence self 0.956 vs task 0.943
+  es_only_s1 15->16 enc0: self 1674/2560 | persistence self 0.964 vs task 0.952
+  es_only_s1 15->16 enc1: self 1130/2560 | persistence self 0.956 vs task 0.940
+  es_only_s1 14->15 enc2: self 979/2560 | persistence self 0.951 vs task 0.932
+  es_only_s1 15->16 enc2: self 974/2560 | persistence self 0.950 vs task 0.930
+  es_only_s1 14->15 enc3: self 941/2560 | persistence self 0.949 vs task 0.928
+  es_only_s1 15->16 enc3: self 931/2560 | persistence self 0.947 vs task 0.927
+  es_only_s1 15->16 dec0: self 1325/2560 | persistence self 0.960 vs task 0.944
+  es_only_s1 14->15 dec0: self 1311/2560 | persistence self 0.961 vs task 0.944
+  es_only_s1 17->18 enc0: self 1679/2560 | persistence self 0.964 vs task 0.952
+  es_only_s1 15->16 dec1: self 993/2560 | persistence self 0.951 vs task 0.927
+  es_only_s1 14->15 dec1: self 1040/2560 | persistence self 0.952 vs task 0.929
+  es_only_s1 17->18 enc1: self 1083/2560 | persistence self 0.956 vs task 0.941
+  es_only_s1 15->16 dec2: self 1117/2560 | persistence self 0.952 vs task 0.935
+  es_only_s1 17->18 enc2: self 945/2560 | persistence self 0.951 vs task 0.930
+  es_only_s1 14->15 dec2: self 1134/2560 | persistence self 0.954 vs task 0.937
+
+===== Thu 05:09 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v20 --family es_only --out persistence/es_only_s1 --part matrix --compact --tau 0.2 --model es_only_s1=v19_es_only_s1:20 --extra_taus 0.30
+
+===== Thu 05:09 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v20 --family es_only --out persistence/es_only_s1 --part matrix --compact --tau 0.2 --model es_only_s1=v19_es_only_s1:21 --extra_taus 0.30
+  es_only_s1 15->16 dec3: self 1255/2560 | persistence self 0.951 vs task 0.938
+  es_only_s1 17->18 enc3: self 892/2560 | persistence self 0.947 vs task 0.927
+  es_only_s1 14->15 dec3: self 1294/2560 | persistence self 0.952 vs task 0.939
+done
+  es_only_s1 17->18 dec0: self 1306/2560 | persistence self 0.960 vs task 0.943
+done
+  es_only_s1 17->18 dec1: self 1002/2560 | persistence self 0.951 vs task 0.927
+  es_only_s1 17->18 dec2: self 1108/2560 | persistence self 0.952 vs task 0.935
+  es_only_s1 17->18 dec3: self 1297/2560 | persistence self 0.951 vs task 0.938
+  es_only_s1 16->17 enc0: self 1689/2560 | persistence self 0.963 vs task 0.951
+done
+  es_only_s1 16->17 enc1: self 1118/2560 | persistence self 0.954 vs task 0.940
+  es_only_s1 16->17 enc2: self 959/2560 | persistence self 0.948 vs task 0.927
+  es_only_s1 16->17 enc3: self 898/2560 | persistence self 0.945 vs task 0.925
+  es_only_s1 16->17 dec0: self 1319/2560 | persistence self 0.958 vs task 0.942
+
+===== Thu 05:10 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v20 --family es_only --out persistence/es_only_s1 --part matrix --compact --tau 0.2 --model es_only_s1=v19_es_only_s1:22 --extra_taus 0.30
+
+===== Thu 05:10 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v20 --family es_only --out persistence/es_only_s1 --part matrix --compact --tau 0.2 --model es_only_s1=v19_es_only_s1:23 --extra_taus 0.30
+
+===== Thu 05:10 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v20 --family es_only --out persistence/es_only_s1 --part matrix --compact --tau 0.2 --model es_only_s1=v19_es_only_s1:24 --extra_taus 0.30
+  es_only_s1 16->17 dec1: self 970/2560 | persistence self 0.949 vs task 0.925
+  es_only_s1 16->17 dec2: self 1095/2560 | persistence self 0.951 vs task 0.933
+  es_only_s1 16->17 dec3: self 1284/2560 | persistence self 0.949 vs task 0.936
+done
+
+===== Thu 05:10 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v20 --family es_only --out persistence/es_only_s1 --part matrix --compact --tau 0.2 --model es_only_s1=v19_es_only_s1:25 --extra_taus 0.30
+  es_only_s1 18->19 enc0: self 1668/2560 | persistence self 0.966 vs task 0.953
+  es_only_s1 18->19 enc1: self 1034/2560 | persistence self 0.958 vs task 0.943
+  es_only_s1 18->19 enc2: self 919/2560 | persistence self 0.952 vs task 0.933
+  es_only_s1 18->19 enc3: self 887/2560 | persistence self 0.949 vs task 0.929
+  es_only_s1 18->19 dec0: self 1295/2560 | persistence self 0.961 vs task 0.946
+  es_only_s1 18->19 dec1: self 963/2560 | persistence self 0.953 vs task 0.930
+  es_only_s1 18->19 dec2: self 1112/2560 | persistence self 0.953 vs task 0.937
+  es_only_s1 18->19 dec3: self 1303/2560 | persistence self 0.952 vs task 0.940
+  es_only_s1 19->20 enc0: self 1653/2560 | persistence self 0.964 vs task 0.952
+  es_only_s1 19->20 enc1: self 1023/2560 | persistence self 0.955 vs task 0.940
+done
+  es_only_s1 19->20 enc2: self 919/2560 | persistence self 0.949 vs task 0.928
+  es_only_s1 19->20 enc3: self 880/2560 | persistence self 0.946 vs task 0.924
+  es_only_s1 19->20 dec0: self 1318/2560 | persistence self 0.959 vs task 0.943
+  es_only_s1 19->20 dec1: self 1001/2560 | persistence self 0.949 vs task 0.925
+  es_only_s1 19->20 dec2: self 1100/2560 | persistence self 0.951 vs task 0.932
+  es_only_s1 19->20 dec3: self 1298/2560 | persistence self 0.949 vs task 0.936
+done
+
+===== Thu 05:10 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v20 --family es_only --out persistence/es_only_s1 --part matrix --compact --tau 0.2 --model es_only_s1=v19_es_only_s1:26 --extra_taus 0.30
+
+===== Thu 05:10 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v20 --family es_only --out persistence/es_only_s1 --part matrix --compact --tau 0.2 --model es_only_s1=v19_es_only_s1:27 --extra_taus 0.30
+  es_only_s1 21->22 enc0: self 1651/2560 | persistence self 0.965 vs task 0.952
+  es_only_s1 21->22 enc1: self 1036/2560 | persistence self 0.956 vs task 0.940
+  es_only_s1 21->22 enc2: self 908/2560 | persistence self 0.948 vs task 0.928
+  es_only_s1 21->22 enc3: self 855/2560 | persistence self 0.947 vs task 0.924
+  es_only_s1 21->22 dec0: self 1289/2560 | persistence self 0.959 vs task 0.943
+  es_only_s1 21->22 dec1: self 968/2560 | persistence self 0.950 vs task 0.926
+  es_only_s1 21->22 dec2: self 1053/2560 | persistence self 0.951 vs task 0.933
+  es_only_s1 20->21 enc0: self 1647/2560 | persistence self 0.966 vs task 0.953
+  es_only_s1 21->22 dec3: self 1281/2560 | persistence self 0.949 vs task 0.936
+  es_only_s1 20->21 enc1: self 1076/2560 | persistence self 0.956 vs task 0.942
+  es_only_s1 20->21 enc2: self 899/2560 | persistence self 0.950 vs task 0.931
+done
+  es_only_s1 20->21 enc3: self 868/2560 | persistence self 0.947 vs task 0.926
+  es_only_s1 20->21 dec0: self 1279/2560 | persistence self 0.960 vs task 0.945
+  es_only_s1 20->21 dec1: self 964/2560 | persistence self 0.952 vs task 0.928
+  es_only_s1 20->21 dec2: self 1076/2560 | persistence self 0.953 vs task 0.935
+  es_only_s1 20->21 dec3: self 1302/2560 | persistence self 0.951 vs task 0.937
+done
+  es_only_s1 24->25 enc0: self 1618/2560 | persistence self 0.967 vs task 0.955
+  es_only_s1 24->25 enc1: self 981/2560 | persistence self 0.960 vs task 0.944
+  es_only_s1 22->23 enc0: self 1608/2560 | persistence self 0.966 vs task 0.954
+  es_only_s1 24->25 enc2: self 876/2560 | persistence self 0.952 vs task 0.933
+  es_only_s1 22->23 enc1: self 1035/2560 | persistence self 0.957 vs task 0.943
+  es_only_s1 24->25 enc3: self 814/2560 | persistence self 0.949 vs task 0.928
+  es_only_s1 23->24 enc0: self 1623/2560 | persistence self 0.965 vs task 0.953
+  es_only_s1 22->23 enc2: self 883/2560 | persistence self 0.950 vs task 0.931
+
+===== Thu 05:10 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v20 --family es_only --out persistence/es_only_s1 --part matrix --compact --tau 0.2 --model es_only_s1=v19_es_only_s1:28 --extra_taus 0.30
+
+===== Thu 05:10 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v20 --family es_only --out persistence/es_only_s1 --part matrix --compact --tau 0.2 --model es_only_s1=v19_es_only_s1:29 --extra_taus 0.30
+  es_only_s1 24->25 dec0: self 1293/2560 | persistence self 0.962 vs task 0.946
+  es_only_s1 22->23 enc3: self 883/2560 | persistence self 0.947 vs task 0.926
+  es_only_s1 23->24 enc1: self 1010/2560 | persistence self 0.956 vs task 0.941
+  es_only_s1 24->25 dec1: self 924/2560 | persistence self 0.953 vs task 0.930
+  es_only_s1 22->23 dec0: self 1318/2560 | persistence self 0.960 vs task 0.944
+  es_only_s1 23->24 enc2: self 850/2560 | persistence self 0.950 vs task 0.929
+  es_only_s1 24->25 dec2: self 1036/2560 | persistence self 0.954 vs task 0.936
+  es_only_s1 22->23 dec1: self 958/2560 | persistence self 0.951 vs task 0.928
+  es_only_s1 24->25 dec3: self 1305/2560 | persistence self 0.952 vs task 0.939
+  es_only_s1 22->23 dec2: self 1054/2560 | persistence self 0.953 vs task 0.935
+  es_only_s1 23->24 enc3: self 819/2560 | persistence self 0.946 vs task 0.924
+done
+  es_only_s1 22->23 dec3: self 1275/2560 | persistence self 0.951 vs task 0.937
+  es_only_s1 25->26 enc0: self 1624/2560 | persistence self 0.966 vs task 0.954
+  es_only_s1 23->24 dec0: self 1273/2560 | persistence self 0.960 vs task 0.943
+done
+  es_only_s1 25->26 enc1: self 997/2560 | persistence self 0.958 vs task 0.942
+  es_only_s1 23->24 dec1: self 968/2560 | persistence self 0.950 vs task 0.925
+  es_only_s1 25->26 enc2: self 826/2560 | persistence self 0.951 vs task 0.931
+  es_only_s1 23->24 dec2: self 1075/2560 | persistence self 0.951 vs task 0.933
+  es_only_s1 25->26 enc3: self 791/2560 | persistence self 0.948 vs task 0.926
+  es_only_s1 25->26 dec0: self 1266/2560 | persistence self 0.961 vs task 0.945
+  es_only_s1 23->24 dec3: self 1301/2560 | persistence self 0.949 vs task 0.936
+  es_only_s1 25->26 dec1: self 949/2560 | persistence self 0.951 vs task 0.927
+  es_only_s1 25->26 dec2: self 1061/2560 | persistence self 0.952 vs task 0.933
+done
+  es_only_s1 25->26 dec3: self 1267/2560 | persistence self 0.951 vs task 0.937
+done
+  es_only_s1 27->28 enc0: self 1631/2560 | persistence self 0.967 vs task 0.956
+  es_only_s1 27->28 enc1: self 984/2560 | persistence self 0.960 vs task 0.944
+  es_only_s1 27->28 enc2: self 834/2560 | persistence self 0.953 vs task 0.933
+  es_only_s1 27->28 enc3: self 812/2560 | persistence self 0.949 vs task 0.928
+  es_only_s1 27->28 dec0: self 1277/2560 | persistence self 0.962 vs task 0.946
+  es_only_s1 27->28 dec1: self 932/2560 | persistence self 0.953 vs task 0.929
+  es_only_s1 27->28 dec2: self 1043/2560 | persistence self 0.954 vs task 0.935
+  es_only_s1 27->28 dec3: self 1285/2560 | persistence self 0.952 vs task 0.939
+done
+  es_only_s1 26->27 enc0: self 1638/2560 | persistence self 0.967 vs task 0.956
+  es_only_s1 26->27 enc1: self 972/2560 | persistence self 0.960 vs task 0.944
+  es_only_s1 26->27 enc2: self 841/2560 | persistence self 0.954 vs task 0.933
+  es_only_s1 26->27 enc3: self 800/2560 | persistence self 0.949 vs task 0.928
+  es_only_s1 26->27 dec0: self 1255/2560 | persistence self 0.962 vs task 0.946
+  es_only_s1 26->27 dec1: self 936/2560 | persistence self 0.952 vs task 0.929
+  es_only_s1 26->27 dec2: self 1030/2560 | persistence self 0.954 vs task 0.935
+  es_only_s1 26->27 dec3: self 1263/2560 | persistence self 0.952 vs task 0.939
+done
+  es_only_s1 29->30 enc0: self 1623/2560 | persistence self 0.967 vs task 0.955
+  es_only_s1 28->29 enc0: self 1626/2560 | persistence self 0.967 vs task 0.955
+  es_only_s1 28->29 enc1: self 979/2560 | persistence self 0.958 vs task 0.942
+  es_only_s1 29->30 enc1: self 957/2560 | persistence self 0.958 vs task 0.942
+  es_only_s1 28->29 enc2: self 827/2560 | persistence self 0.951 vs task 0.930
+  es_only_s1 29->30 enc2: self 820/2560 | persistence self 0.951 vs task 0.931
+  es_only_s1 29->30 enc3: self 784/2560 | persistence self 0.948 vs task 0.927
+  es_only_s1 28->29 enc3: self 795/2560 | persistence self 0.948 vs task 0.926
+  es_only_s1 29->30 dec0: self 1243/2560 | persistence self 0.961 vs task 0.944
+  es_only_s1 28->29 dec0: self 1249/2560 | persistence self 0.961 vs task 0.944
+  es_only_s1 29->30 dec1: self 904/2560 | persistence self 0.951 vs task 0.928
+  es_only_s1 28->29 dec1: self 917/2560 | persistence self 0.951 vs task 0.927
+  es_only_s1 29->30 dec2: self 1059/2560 | persistence self 0.952 vs task 0.933
+  es_only_s1 28->29 dec2: self 1023/2560 | persistence self 0.953 vs task 0.934
+  es_only_s1 29->30 dec3: self 1278/2560 | persistence self 0.951 vs task 0.937
+  es_only_s1 28->29 dec3: self 1284/2560 | persistence self 0.950 vs task 0.937
+done
+done
+
+===== Thu 05:41 | GPU 6 | /venv/main/bin/python -u core_v11.py --outroot v20 --family es_only --out matched/heldout_indonesian/es_only_s1/p020 --part train --task indonesian --model es_only_s1_p20=v19_es_only_s1:20 --mode shuffle --conds none,self@1.0,task@1.0,look@1.0 --match_std --lr 1e-4 --seeds 0 --steps 1500 --tau 0.2 --fixed_n 640
+start model: es_only_s1_p20 = v19_es_only_s1 phase 20 (last trained on es) | languages es
+  enc0: working 2560, self 1647, task 913 -> count-matched n_max 913
+  enc1: working 2560, self 1076, task 1484 -> count-matched n_max 1076
+  enc2: working 2560, self 899, task 1661 -> count-matched n_max 899
+  enc3: working 2560, self 868, task 1692 -> count-matched n_max 868
+  dec0: working 2560, self 1279, task 1281 -> count-matched n_max 1279
+  dec1: working 2560, self 964, task 1596 -> count-matched n_max 964
+  dec2: working 2560, self 1076, task 1484 -> count-matched n_max 1076
+  dec3: working 2560, self 1302, task 1258 -> count-matched n_max 1258
+  self found in 7s
+runs to do in this call: 4 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'look@1.0']; seeds [0]; finished runs are skipped)
+
+===== Thu 05:41 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v20 --family es_only --out tau30/heldout_indonesian/es_only_s1/p020 --part train --task indonesian --model es_only_s1_p20=v19_es_only_s1:20 --mode shuffle --conds none,self@1.0,task@1.0,look@1.0 --match_std --lr 1e-4 --seeds 0 --steps 1500 --tau 0.3 --fixed_n 128
+start model: es_only_s1_p20 = v19_es_only_s1 phase 20 (last trained on es) | languages es
+
+===== Thu 05:42 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v20 --family es_only --out matched/heldout_turkish/es_only_s1/p020 --part train --task turkish --model es_only_s1_p20=v19_es_only_s1:20 --mode shuffle --conds none,self@1.0,task@1.0,look@1.0 --match_std --lr 1e-4 --seeds 0 --steps 1500 --tau 0.2 --fixed_n 640
+start model: es_only_s1_p20 = v19_es_only_s1 phase 20 (last trained on es) | languages es
+  enc0: working 2560, self 307, task 2253 -> count-matched n_max 307
+  enc1: working 2560, self 211, task 2349 -> count-matched n_max 211
+  enc2: working 2560, self 121, task 2439 -> count-matched n_max 121
+  enc3: working 2560, self 72, task 2488 -> count-matched n_max 72
+  dec0: working 2560, self 64, task 2496 -> count-matched n_max 64
+  dec1: working 2560, self 88, task 2472 -> count-matched n_max 88
+  dec2: working 2560, self 235, task 2325 -> count-matched n_max 235
+  dec3: working 2560, self 360, task 2200 -> count-matched n_max 360
+  self found in 8s
+runs to do in this call: 4 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'look@1.0']; seeds [0]; finished runs are skipped)
+  enc0: working 2560, self 1647, task 913 -> count-matched n_max 913
+  enc1: working 2560, self 1076, task 1484 -> count-matched n_max 1076
+  enc2: working 2560, self 899, task 1661 -> count-matched n_max 899
+  enc3: working 2560, self 868, task 1692 -> count-matched n_max 868
+  dec0: working 2560, self 1279, task 1281 -> count-matched n_max 1279
+  dec1: working 2560, self 964, task 1596 -> count-matched n_max 964
+  dec2: working 2560, self 1076, task 1484 -> count-matched n_max 1076
+  dec3: working 2560, self 1302, task 1258 -> count-matched n_max 1258
+  self found in 8s
+runs to do in this call: 4 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'look@1.0']; seeds [0]; finished runs are skipped)
+
+===== Thu 05:42 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v20 --family es_only --out tau30/heldout_turkish/es_only_s1/p020 --part train --task turkish --model es_only_s1_p20=v19_es_only_s1:20 --mode shuffle --conds none,self@1.0,task@1.0,look@1.0 --match_std --lr 1e-4 --seeds 0 --steps 1500 --tau 0.3 --fixed_n 128
+start model: es_only_s1_p20 = v19_es_only_s1 phase 20 (last trained on es) | languages es
+  enc0: working 2560, self 307, task 2253 -> count-matched n_max 307
+  enc1: working 2560, self 211, task 2349 -> count-matched n_max 211
+  enc2: working 2560, self 121, task 2439 -> count-matched n_max 121
+  enc3: working 2560, self 72, task 2488 -> count-matched n_max 72
+  dec0: working 2560, self 64, task 2496 -> count-matched n_max 64
+  dec1: working 2560, self 88, task 2472 -> count-matched n_max 88
+  dec2: working 2560, self 235, task 2325 -> count-matched n_max 235
+  dec3: working 2560, self 360, task 2200 -> count-matched n_max 360
+  self found in 7s
+runs to do in this call: 4 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'look@1.0']; seeds [0]; finished runs are skipped)
+
+===== Thu 05:43 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v20 --family es_only --out matched/heldout_indonesian/es_only_s1/p028 --part train --task indonesian --model es_only_s1_p28=v19_es_only_s1:28 --mode shuffle --conds none,self@1.0,task@1.0,look@1.0 --match_std --lr 1e-4 --seeds 0 --steps 1500 --tau 0.2 --fixed_n 640
+start model: es_only_s1_p28 = v19_es_only_s1 phase 28 (last trained on es) | languages es
+  enc0: working 2560, self 1626, task 934 -> count-matched n_max 934
+  enc1: working 2560, self 979, task 1581 -> count-matched n_max 979
+  enc2: working 2560, self 827, task 1733 -> count-matched n_max 827
+  enc3: working 2560, self 795, task 1765 -> count-matched n_max 795
+  dec0: working 2560, self 1249, task 1311 -> count-matched n_max 1249
+  dec1: working 2560, self 917, task 1643 -> count-matched n_max 917
+  dec2: working 2560, self 1023, task 1537 -> count-matched n_max 1023
+  dec3: working 2560, self 1284, task 1276 -> count-matched n_max 1276
+  self found in 7s
+runs to do in this call: 4 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'look@1.0']; seeds [0]; finished runs are skipped)
+  es_only_s1_p20 | indonesian | none    | none      | seed 0 | 0 neurons | loss 10.815 -> 1.848 | chrF 21.9 -> 51.8 | 114s | left in this call: 3 runs, about 6 min
+  es_only_s1_p20 | indonesian | none    | none      | seed 0 | 0 neurons | loss 10.815 -> 1.848 | chrF 21.9 -> 51.8 | 110s | left in this call: 3 runs, about 5 min
+  es_only_s1_p20 | turkish | none    | none      | seed 0 | 0 neurons | loss 11.124 -> 2.429 | chrF 19.0 -> 32.6 | 111s | left in this call: 3 runs, about 6 min
+  es_only_s1_p20 | turkish | none    | none      | seed 0 | 0 neurons | loss 11.124 -> 2.429 | chrF 19.0 -> 32.6 | 112s | left in this call: 3 runs, about 6 min
+  es_only_s1_p28 | indonesian | none    | none      | seed 0 | 0 neurons | loss 11.093 -> 1.845 | chrF 21.8 -> 52.3 | 109s | left in this call: 3 runs, about 5 min
+  es_only_s1_p20 | indonesian | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 11.509 -> 1.888 | chrF 8.0 -> 49.9 | 108s | left in this call: 2 runs, about 4 min
+  es_only_s1_p20 | indonesian | shuffle | self@1.0  | seed 0 | 857 neurons | loss 10.860 -> 1.856 | chrF 16.7 -> 51.5 | 109s | left in this call: 2 runs, about 4 min
+  es_only_s1_p20 | turkish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 11.599 -> 2.506 | chrF 6.6 -> 30.2 | 108s | left in this call: 2 runs, about 4 min
+  es_only_s1_p20 | turkish | shuffle | self@1.0  | seed 0 | 857 neurons | loss 11.002 -> 2.432 | chrF 15.1 -> 32.4 | 109s | left in this call: 2 runs, about 4 min
+
+===== Thu 05:46 | GPU 7 | /venv/main/bin/python -u core_v11.py --outroot v20 --family es_only --out tau30/heldout_indonesian/es_only_s1/p028 --part train --task indonesian --model es_only_s1_p28=v19_es_only_s1:28 --mode shuffle --conds none,self@1.0,task@1.0,look@1.0 --match_std --lr 1e-4 --seeds 0 --steps 1500 --tau 0.3 --fixed_n 128
+start model: es_only_s1_p28 = v19_es_only_s1 phase 28 (last trained on es) | languages es
+  enc0: working 2560, self 284, task 2276 -> count-matched n_max 284
+  enc1: working 2560, self 149, task 2411 -> count-matched n_max 149
+  enc2: working 2560, self 102, task 2458 -> count-matched n_max 102
+  enc3: working 2560, self 66, task 2494 -> count-matched n_max 66
+  dec0: working 2560, self 92, task 2468 -> count-matched n_max 92
+  dec1: working 2560, self 56, task 2504 -> count-matched n_max 56
+  dec2: working 2560, self 312, task 2248 -> count-matched n_max 312
+  dec3: working 2560, self 380, task 2180 -> count-matched n_max 380
+  self found in 7s
+runs to do in this call: 4 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'look@1.0']; seeds [0]; finished runs are skipped)
+  es_only_s1_p28 | indonesian | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 12.238 -> 1.891 | chrF 8.8 -> 49.7 | 110s | left in this call: 2 runs, about 4 min
+  es_only_s1_p20 | indonesian | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 11.504 -> 1.877 | chrF 11.0 -> 51.8 | 109s | left in this call: 1 runs, about 2 min
+  es_only_s1_p20 | indonesian | shuffle | task@1.0  | seed 0 | 857 neurons | loss 10.720 -> 1.852 | chrF 21.4 -> 50.9 | 108s | left in this call: 1 runs, about 2 min
+  es_only_s1_p20 | turkish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 11.620 -> 2.475 | chrF 10.2 -> 31.1 | 110s | left in this call: 1 runs, about 2 min
+  es_only_s1_p20 | turkish | shuffle | task@1.0  | seed 0 | 857 neurons | loss 11.061 -> 2.432 | chrF 18.7 -> 32.8 | 110s | left in this call: 1 runs, about 2 min
+
+===== Thu 05:48 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v20 --family es_only --out matched/heldout_turkish/es_only_s1/p028 --part train --task turkish --model es_only_s1_p28=v19_es_only_s1:28 --mode shuffle --conds none,self@1.0,task@1.0,look@1.0 --match_std --lr 1e-4 --seeds 0 --steps 1500 --tau 0.2 --fixed_n 640
+start model: es_only_s1_p28 = v19_es_only_s1 phase 28 (last trained on es) | languages es
+  enc0: working 2560, self 1626, task 934 -> count-matched n_max 934
+  enc1: working 2560, self 979, task 1581 -> count-matched n_max 979
+  enc2: working 2560, self 827, task 1733 -> count-matched n_max 827
+  enc3: working 2560, self 795, task 1765 -> count-matched n_max 795
+  dec0: working 2560, self 1249, task 1311 -> count-matched n_max 1249
+  dec1: working 2560, self 917, task 1643 -> count-matched n_max 917
+  dec2: working 2560, self 1023, task 1537 -> count-matched n_max 1023
+  dec3: working 2560, self 1284, task 1276 -> count-matched n_max 1276
+  self found in 7s
+runs to do in this call: 4 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'look@1.0']; seeds [0]; finished runs are skipped)
+
+===== Thu 05:48 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v20 --family es_only --out tau30/heldout_turkish/es_only_s1/p028 --part train --task turkish --model es_only_s1_p28=v19_es_only_s1:28 --mode shuffle --conds none,self@1.0,task@1.0,look@1.0 --match_std --lr 1e-4 --seeds 0 --steps 1500 --tau 0.3 --fixed_n 128
+  es_only_s1_p28 | indonesian | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 11.952 -> 1.882 | chrF 8.0 -> 51.9 | 111s | left in this call: 1 runs, about 2 min
+start model: es_only_s1_p28 = v19_es_only_s1 phase 28 (last trained on es) | languages es
+  enc0: working 2560, self 284, task 2276 -> count-matched n_max 284
+  enc1: working 2560, self 149, task 2411 -> count-matched n_max 149
+  enc2: working 2560, self 102, task 2458 -> count-matched n_max 102
+  enc3: working 2560, self 66, task 2494 -> count-matched n_max 66
+  dec0: working 2560, self 92, task 2468 -> count-matched n_max 92
+  dec1: working 2560, self 56, task 2504 -> count-matched n_max 56
+  dec2: working 2560, self 312, task 2248 -> count-matched n_max 312
+  dec3: working 2560, self 380, task 2180 -> count-matched n_max 380
+  self found in 7s
+runs to do in this call: 4 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'look@1.0']; seeds [0]; finished runs are skipped)
+  es_only_s1_p20 | indonesian | shuffle | look@1.0  | seed 0 | 5120 neurons | loss 11.015 -> 1.883 | chrF 11.6 -> 51.1 | 109s | left in this call: 0 runs, about 0 min
+done
+  es_only_s1_p20 | indonesian | shuffle | look@1.0  | seed 0 | 857 neurons | loss 10.727 -> 1.858 | chrF 19.7 -> 52.0 | 108s | left in this call: 0 runs, about 0 min
+done
+  es_only_s1_p20 | turkish | shuffle | look@1.0  | seed 0 | 5120 neurons | loss 10.990 -> 2.471 | chrF 9.9 -> 32.2 | 110s | left in this call: 0 runs, about 0 min
+done
+  es_only_s1_p20 | turkish | shuffle | look@1.0  | seed 0 | 857 neurons | loss 11.072 -> 2.424 | chrF 17.5 -> 33.3 | 113s | left in this call: 0 runs, about 0 min
+done
+  es_only_s1_p28 | indonesian | shuffle | look@1.0  | seed 0 | 5120 neurons | loss 11.343 -> 1.873 | chrF 11.4 -> 50.7 | 114s | left in this call: 0 runs, about 0 min
+done
+  es_only_s1_p28 | turkish | none    | none      | seed 0 | 0 neurons | loss 11.563 -> 2.419 | chrF 19.0 -> 33.1 | 116s | left in this call: 3 runs, about 6 min
+  es_only_s1_p28 | turkish | none    | none      | seed 0 | 0 neurons | loss 11.563 -> 2.419 | chrF 19.0 -> 33.1 | 117s | left in this call: 3 runs, about 6 min
+  es_only_s1_p28 | indonesian | none    | none      | seed 0 | 0 neurons | loss 11.093 -> 1.845 | chrF 21.8 -> 52.3 | 282s | left in this call: 3 runs, about 14 min
+  es_only_s1_p28 | turkish | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 12.367 -> 2.488 | chrF 8.1 -> 30.9 | 111s | left in this call: 2 runs, about 4 min
+  es_only_s1_p28 | turkish | shuffle | self@1.0  | seed 0 | 828 neurons | loss 11.327 -> 2.424 | chrF 16.5 -> 32.8 | 111s | left in this call: 2 runs, about 4 min
+  es_only_s1_p28 | turkish | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 12.135 -> 2.451 | chrF 7.6 -> 31.4 | 110s | left in this call: 1 runs, about 2 min
+  es_only_s1_p28 | turkish | shuffle | task@1.0  | seed 0 | 828 neurons | loss 11.669 -> 2.420 | chrF 18.1 -> 33.0 | 110s | left in this call: 1 runs, about 2 min
+  es_only_s1_p28 | turkish | shuffle | look@1.0  | seed 0 | 5120 neurons | loss 11.428 -> 2.468 | chrF 10.1 -> 31.6 | 109s | left in this call: 0 runs, about 0 min
+done
+  es_only_s1_p28 | indonesian | shuffle | self@1.0  | seed 0 | 828 neurons | loss 10.906 -> 1.851 | chrF 18.6 -> 51.0 | 282s | left in this call: 2 runs, about 9 min
+  es_only_s1_p28 | turkish | shuffle | look@1.0  | seed 0 | 828 neurons | loss 11.041 -> 2.418 | chrF 17.8 -> 32.4 | 111s | left in this call: 0 runs, about 0 min
+done
+  es_only_s1_p28 | indonesian | shuffle | task@1.0  | seed 0 | 828 neurons | loss 11.236 -> 1.848 | chrF 20.8 -> 51.9 | 287s | left in this call: 1 runs, about 5 min
+  es_only_s1_p28 | indonesian | shuffle | look@1.0  | seed 0 | 828 neurons | loss 10.692 -> 1.857 | chrF 20.1 -> 51.9 | 288s | left in this call: 0 runs, about 0 min
+done

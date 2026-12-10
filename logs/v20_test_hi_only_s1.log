@@ -1,0 +1,47 @@
+
+===== Thu 04:50 | GPU 0 | /venv/main/bin/python -u core_v11.py --outroot v20_test --family hi_only --out persistence/hi_only_s1 --part matrix --compact --tau 0.2 --model hi_only_s1=v19_hi_only_s1:20 --extra_taus 0.30
+
+===== Thu 04:50 | GPU 1 | /venv/main/bin/python -u core_v11.py --outroot v20_test --family hi_only --out matched/heldout_indonesian/hi_only_s1/p020 --part train --task indonesian --model hi_only_s1_p20=v19_hi_only_s1:20 --mode shuffle --conds none,self@1.0,task@1.0,look@1.0 --match_std --lr 1e-4 --seeds 0 --steps 20 --tau 0.2 --fixed_n 640
+
+===== Thu 04:50 | GPU 2 | /venv/main/bin/python -u core_v11.py --outroot v20_test --family hi_only --out tau30/heldout_indonesian/hi_only_s1/p020 --part train --task indonesian --model hi_only_s1_p20=v19_hi_only_s1:20 --mode shuffle --conds none,self@1.0,task@1.0,look@1.0 --match_std --lr 1e-4 --seeds 0 --steps 20 --tau 0.3 --fixed_n 128
+start model: hi_only_s1_p20 = v19_hi_only_s1 phase 20 (last trained on hi) | languages hi
+start model: hi_only_s1_p20 = v19_hi_only_s1 phase 20 (last trained on hi) | languages hi
+  enc0: working 2560, self 75, task 2485 -> count-matched n_max 75
+  enc1: working 2560, self 255, task 2305 -> count-matched n_max 255
+  enc2: working 2560, self 149, task 2411 -> count-matched n_max 149
+  enc3: working 2560, self 108, task 2452 -> count-matched n_max 108
+  dec0: working 2560, self 41, task 2519 -> count-matched n_max 41
+  dec1: working 2560, self 100, task 2460 -> count-matched n_max 100
+  dec2: working 2560, self 157, task 2403 -> count-matched n_max 157
+  dec3: working 2560, self 394, task 2166 -> count-matched n_max 394
+  self found in 11s
+  enc0: working 2560, self 1181, task 1379 -> count-matched n_max 1181
+  enc1: working 2560, self 1100, task 1460 -> count-matched n_max 1100
+  enc2: working 2560, self 1141, task 1419 -> count-matched n_max 1141
+  enc3: working 2560, self 1231, task 1329 -> count-matched n_max 1231
+  dec0: working 2560, self 1412, task 1148 -> count-matched n_max 1148
+  dec1: working 2560, self 990, task 1570 -> count-matched n_max 990
+  dec2: working 2560, self 1022, task 1538 -> count-matched n_max 1022
+  dec3: working 2560, self 1345, task 1215 -> count-matched n_max 1215
+  self found in 11s
+runs to do in this call: 4 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'look@1.0']; seeds [0]; finished runs are skipped)
+runs to do in this call: 4 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'look@1.0']; seeds [0]; finished runs are skipped)
+  hi_only_s1 20->21 enc0: self 1181/2560 | persistence self 0.958 vs task 0.948
+  hi_only_s1 20->21 enc1: self 1100/2560 | persistence self 0.946 vs task 0.923
+  hi_only_s1 20->21 enc2: self 1141/2560 | persistence self 0.943 vs task 0.916
+  hi_only_s1 20->21 enc3: self 1231/2560 | persistence self 0.940 vs task 0.918
+  hi_only_s1 20->21 dec0: self 1412/2560 | persistence self 0.957 vs task 0.941
+  hi_only_s1 20->21 dec1: self 990/2560 | persistence self 0.940 vs task 0.913
+  hi_only_s1 20->21 dec2: self 1022/2560 | persistence self 0.944 vs task 0.925
+  hi_only_s1 20->21 dec3: self 1345/2560 | persistence self 0.946 vs task 0.930
+done
+  hi_only_s1_p20 | indonesian | none    | none      | seed 0 | 0 neurons | loss 9.381 -> 7.935 | chrF 3.3 -> 1.7 | 12s | left in this call: 3 runs, about 1 min
+  hi_only_s1_p20 | indonesian | none    | none      | seed 0 | 0 neurons | loss 9.381 -> 7.935 | chrF 3.3 -> 1.7 | 13s | left in this call: 3 runs, about 1 min
+  hi_only_s1_p20 | indonesian | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.048 -> 7.812 | chrF 9.6 -> 1.6 | 8s | left in this call: 2 runs, about 0 min
+  hi_only_s1_p20 | indonesian | shuffle | self@1.0  | seed 0 | 836 neurons | loss 9.716 -> 7.784 | chrF 7.1 -> 5.1 | 8s | left in this call: 2 runs, about 0 min
+  hi_only_s1_p20 | indonesian | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 10.978 -> 7.954 | chrF 6.7 -> 2.1 | 7s | left in this call: 1 runs, about 0 min
+  hi_only_s1_p20 | indonesian | shuffle | task@1.0  | seed 0 | 836 neurons | loss 9.365 -> 7.818 | chrF 6.9 -> 3.9 | 8s | left in this call: 1 runs, about 0 min
+  hi_only_s1_p20 | indonesian | shuffle | look@1.0  | seed 0 | 5120 neurons | loss 10.363 -> 7.768 | chrF 9.3 -> 4.6 | 8s | left in this call: 0 runs, about 0 min
+done
+  hi_only_s1_p20 | indonesian | shuffle | look@1.0  | seed 0 | 836 neurons | loss 9.778 -> 7.956 | chrF 8.4 -> 3.9 | 8s | left in this call: 0 runs, about 0 min
+done

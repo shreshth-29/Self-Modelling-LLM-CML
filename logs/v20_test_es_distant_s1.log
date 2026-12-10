@@ -1,0 +1,47 @@
+
+===== Thu 04:50 | GPU 3 | /venv/main/bin/python -u core_v11.py --outroot v20_test --family es_distant --out persistence/es_distant_s1 --part matrix --compact --tau 0.2 --model es_distant_s1=v19_es_distant_s1:20 --extra_taus 0.30
+
+===== Thu 04:50 | GPU 4 | /venv/main/bin/python -u core_v11.py --outroot v20_test --family es_distant --out matched/heldout_indonesian/es_distant_s1/p020 --part train --task indonesian --model es_distant_s1_p20=v19_es_distant_s1:20 --mode shuffle --conds none,self@1.0,task@1.0,look@1.0 --match_std --lr 1e-4 --seeds 0 --steps 20 --tau 0.2 --fixed_n 640
+
+===== Thu 04:50 | GPU 5 | /venv/main/bin/python -u core_v11.py --outroot v20_test --family es_distant --out tau30/heldout_indonesian/es_distant_s1/p020 --part train --task indonesian --model es_distant_s1_p20=v19_es_distant_s1:20 --mode shuffle --conds none,self@1.0,task@1.0,look@1.0 --match_std --lr 1e-4 --seeds 0 --steps 20 --tau 0.3 --fixed_n 128
+start model: es_distant_s1_p20 = v19_es_distant_s1 phase 20 (last trained on zh) | languages es, zh, ar
+start model: es_distant_s1_p20 = v19_es_distant_s1 phase 20 (last trained on zh) | languages es, zh, ar
+  enc0: working 2560, self 1576, task 984 -> count-matched n_max 984
+  enc1: working 2560, self 1203, task 1357 -> count-matched n_max 1203
+  enc2: working 2560, self 1205, task 1355 -> count-matched n_max 1205
+  enc3: working 2560, self 1519, task 1041 -> count-matched n_max 1041
+  dec0: working 2560, self 1146, task 1414 -> count-matched n_max 1146
+  dec1: working 2560, self 891, task 1669 -> count-matched n_max 891
+  dec2: working 2560, self 903, task 1657 -> count-matched n_max 903
+  dec3: working 2560, self 1095, task 1465 -> count-matched n_max 1095
+  self found in 18s
+runs to do in this call: 4 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'look@1.0']; seeds [0]; finished runs are skipped)
+  enc0: working 2560, self 76, task 2484 -> count-matched n_max 76
+  enc1: working 2560, self 125, task 2435 -> count-matched n_max 125
+  enc2: working 2560, self 105, task 2455 -> count-matched n_max 105
+  enc3: working 2560, self 218, task 2342 -> count-matched n_max 218
+  dec0: working 2560, self 213, task 2347 -> count-matched n_max 213
+  dec1: working 2560, self 91, task 2469 -> count-matched n_max 91
+  dec2: working 2560, self 130, task 2430 -> count-matched n_max 130
+  dec3: working 2560, self 154, task 2406 -> count-matched n_max 154
+  self found in 22s
+runs to do in this call: 4 (mode shuffle; conditions ['none', 'self@1.0', 'task@1.0', 'look@1.0']; seeds [0]; finished runs are skipped)
+  es_distant_s1 20->21 enc0: self 1576/2560 | persistence self 0.854 vs task 0.797
+  es_distant_s1 20->21 enc1: self 1203/2560 | persistence self 0.803 vs task 0.708
+  es_distant_s1 20->21 enc2: self 1205/2560 | persistence self 0.750 vs task 0.626
+  es_distant_s1 20->21 enc3: self 1519/2560 | persistence self 0.655 vs task 0.555
+  es_distant_s1 20->21 dec0: self 1146/2560 | persistence self 0.530 vs task 0.478
+  es_distant_s1 20->21 dec1: self 891/2560 | persistence self 0.426 vs task 0.352
+  es_distant_s1 20->21 dec2: self 903/2560 | persistence self 0.399 vs task 0.341
+  es_distant_s1 20->21 dec3: self 1095/2560 | persistence self 0.373 vs task 0.321
+  es_distant_s1_p20 | indonesian | none    | none      | seed 0 | 0 neurons | loss 9.421 -> 7.876 | chrF 5.6 -> 6.4 | 10s | left in this call: 3 runs, about 1 min
+done
+  es_distant_s1_p20 | indonesian | none    | none      | seed 0 | 0 neurons | loss 9.421 -> 7.876 | chrF 5.6 -> 6.4 | 10s | left in this call: 3 runs, about 0 min
+  es_distant_s1_p20 | indonesian | shuffle | self@1.0  | seed 0 | 5120 neurons | loss 10.487 -> 7.776 | chrF 2.2 -> 1.7 | 8s | left in this call: 2 runs, about 0 min
+  es_distant_s1_p20 | indonesian | shuffle | self@1.0  | seed 0 | 909 neurons | loss 9.700 -> 7.871 | chrF 6.4 -> 5.4 | 8s | left in this call: 2 runs, about 0 min
+  es_distant_s1_p20 | indonesian | shuffle | task@1.0  | seed 0 | 5120 neurons | loss 9.825 -> 7.797 | chrF 3.1 -> 3.2 | 8s | left in this call: 1 runs, about 0 min
+  es_distant_s1_p20 | indonesian | shuffle | task@1.0  | seed 0 | 909 neurons | loss 9.549 -> 7.787 | chrF 7.1 -> 6.0 | 8s | left in this call: 1 runs, about 0 min
+  es_distant_s1_p20 | indonesian | shuffle | look@1.0  | seed 0 | 5120 neurons | loss 9.760 -> 7.784 | chrF 4.7 -> 2.8 | 8s | left in this call: 0 runs, about 0 min
+done
+  es_distant_s1_p20 | indonesian | shuffle | look@1.0  | seed 0 | 909 neurons | loss 9.366 -> 7.719 | chrF 7.2 -> 6.0 | 8s | left in this call: 0 runs, about 0 min
+done

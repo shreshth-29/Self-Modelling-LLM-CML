@@ -1,0 +1,51 @@
+/venv/main/lib/python3.12/site-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+Generating dev split:   0%|          | 0/997 [00:00<?, ? examples/s]Generating dev split: 100%|██████████| 997/997 [00:00<00:00, 69976.42 examples/s]
+Generating devtest split:   0%|          | 0/1012 [00:00<?, ? examples/s]Generating devtest split: 100%|██████████| 1012/1012 [00:00<00:00, 93545.69 examples/s]
+  wrote data/flores/dev.es.jsonl 997
+  wrote data/flores/devtest.es.jsonl 1012
+Generating dev split:   0%|          | 0/997 [00:00<?, ? examples/s]Generating dev split: 100%|██████████| 997/997 [00:00<00:00, 109684.49 examples/s]
+Generating devtest split:   0%|          | 0/1012 [00:00<?, ? examples/s]Generating devtest split: 100%|██████████| 1012/1012 [00:00<00:00, 112119.91 examples/s]
+  wrote data/flores/dev.pt.jsonl 997
+  wrote data/flores/devtest.pt.jsonl 1012
+Generating dev split:   0%|          | 0/997 [00:00<?, ? examples/s]Generating dev split: 100%|██████████| 997/997 [00:00<00:00, 99055.36 examples/s]
+Generating devtest split:   0%|          | 0/1012 [00:00<?, ? examples/s]Generating devtest split: 100%|██████████| 1012/1012 [00:00<00:00, 112835.23 examples/s]
+  wrote data/flores/dev.it.jsonl 997
+  wrote data/flores/devtest.it.jsonl 1012
+Generating dev split:   0%|          | 0/997 [00:00<?, ? examples/s]Generating dev split: 100%|██████████| 997/997 [00:00<00:00, 100334.02 examples/s]
+Generating devtest split:   0%|          | 0/1012 [00:00<?, ? examples/s]Generating devtest split: 100%|██████████| 1012/1012 [00:00<00:00, 99234.01 examples/s]
+  wrote data/flores/dev.fr.jsonl 997
+  wrote data/flores/devtest.fr.jsonl 1012
+Generating dev split:   0%|          | 0/997 [00:00<?, ? examples/s]Generating dev split: 100%|██████████| 997/997 [00:00<00:00, 99321.21 examples/s]
+Generating devtest split:   0%|          | 0/1012 [00:00<?, ? examples/s]Generating devtest split: 100%|██████████| 1012/1012 [00:00<00:00, 119435.99 examples/s]
+  wrote data/flores/dev.ro.jsonl 997
+  wrote data/flores/devtest.ro.jsonl 1012
+Generating dev split:   0%|          | 0/997 [00:00<?, ? examples/s]Generating dev split: 100%|██████████| 997/997 [00:00<00:00, 111999.39 examples/s]
+Generating devtest split:   0%|          | 0/1012 [00:00<?, ? examples/s]Generating devtest split: 100%|██████████| 1012/1012 [00:00<00:00, 112336.53 examples/s]
+  wrote data/flores/dev.de.jsonl 997
+  wrote data/flores/devtest.de.jsonl 1012
+Generating dev split:   0%|          | 0/997 [00:00<?, ? examples/s]Generating dev split: 100%|██████████| 997/997 [00:00<00:00, 105992.47 examples/s]
+Generating devtest split:   0%|          | 0/1012 [00:00<?, ? examples/s]Generating devtest split: 100%|██████████| 1012/1012 [00:00<00:00, 114115.38 examples/s]
+  wrote data/flores/dev.ru.jsonl 997
+  wrote data/flores/devtest.ru.jsonl 1012
+tokenizer check (1,000 validation sentences per language): pieces per word | characters per piece | % byte or unknown pieces
+  hi Hindi        1.63 | 3.14 |  0.03%
+  mr Marathi      2.00 | 3.37 |  0.01%
+  ne Nepali       2.12 | 2.76 |  0.13%
+  gu Gujarati     1.98 | 2.94 |  0.03%
+  pa Punjabi      1.64 | 3.03 |  0.04%
+  zh Chinese     10.72 | 1.46 |  2.59%
+  ar Arabic       2.08 | 2.64 |  0.06%
+  es Spanish      1.77 | 3.29 |  0.01%
+  pt Portuguese   1.81 | 3.16 |  0.07%
+  it Italian      1.86 | 3.24 |  0.02%
+  fr French       1.88 | 3.18 |  0.01%
+  ro Romanian     1.83 | 2.96 |  0.00%
+  de German       2.16 | 3.06 |  0.12%
+  ru Russian      2.43 | 2.74 |  0.06%
+  id Indonesian   1.79 | 3.61 |  0.13%
+  tr Turkish      2.17 | 3.17 |  0.00%
+  fi Finnish      2.42 | 3.07 |  0.00%
+  ko Korean       2.11 | 1.81 |  1.11%
+wrote analysis/v19/token_overlap.csv and tokenizer_check.csv
+PREP OK: data, held-out languages, FLORES and the tokenizer are here
