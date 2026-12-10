@@ -315,3 +315,104 @@ Thu 20:48   finished enc only: lesion + turkish, from phase 20 es_europe_s1  (11
 Thu 20:48   finished dec only: lesion + turkish, from phase 28 es_distant_s1  (115 of 117 done)
 Thu 20:49   finished enc only: lesion + indonesian, from phase 28 es_distant_s1  (116 of 117 done)
 Thu 20:50   finished enc only: lesion + turkish, from phase 28 es_distant_s1  (117 of 117 done)
+Thu 20:51 pushed
+Thu 20:51 STAGE summary
+=== 1. Lesion in one side only (640 shuffled neurons in each of its 4 layers), then a new language: cost in % of the no-lesion loss ===
+enc = the 4 encoder layers, dec = the 4 decoder layers | core = core neurons, rand = the same number of random non-core neurons
+                              baseline_loss  enc_core  enc_rand  dec_core  dec_rand  enc core/rand  dec core/rand
+Hindi                                  3.26      5.23      3.21      0.82      0.03           1.63          31.55
+Hindi, Marathi, Nepali                 3.20      8.43      4.84      0.42      0.02           1.74          19.59
+Hindi, Gujarati, Punjabi               3.15      7.94      4.66      0.79      0.39           1.71           2.03
+Hindi, Chinese, Arabic                 3.08      8.13      5.44      0.72     -0.08           1.50          -8.94
+Spanish                                3.09      2.55      1.60      0.60      0.05           1.60          12.56
+Spanish, Portuguese, Italian           2.86      4.10      2.16      0.83      0.19           1.89           4.27
+Spanish, French, Romanian              2.84      3.66      2.26      0.77      0.14           1.62           5.40
+Spanish, German, Russian               2.82      4.26      3.04      1.35      0.43           1.40           3.13
+Spanish, Chinese, Arabic               2.91      4.78      3.39      1.08      0.24           1.41           4.53
+encoder only, all sets: core 5.45% vs random 3.40% | core costs more in 36 of 36 cells (sign test p = 2.9e-11) | chrF change: core -2.08, random -1.32
+decoder only, all sets: core 0.82% vs random 0.16% | core costs more in 34 of 36 cells (sign test p = 1.9e-08) | chrF change: core -0.38, random -0.18
+encoder core against decoder core: 5.45% vs 0.82% | the encoder lesion costs more in 36 of 36 cells
+
+=== 2. Per-neuron statistics: core against the other working neurons (cell = model x phase x layer) ===
+diff = core minus non-core | diff_matched = the same inside 10 bins of equal activity spread
+
+core found at threshold 0.20:
+                                     core  non_core   diff  diff_matched  core higher, % of cells  matched: core higher, %  cells
+metric    side    kind                                                                                                           
+dla_kurt  decoder one language     13.089    12.658  0.430         0.422                     96.0                     88.0     24
+                  three languages  10.990    10.557  0.434         0.467                     81.0                     80.0     84
+dla_spec  decoder three languages   0.332     0.308  0.024         0.020                     94.0                     92.0     48
+dla_std   decoder one language      0.031     0.030  0.002         0.002                    100.0                    100.0     24
+                  three languages   0.037     0.035  0.001         0.003                     81.0                    100.0     84
+eta2      decoder one language      0.315     0.244  0.071         0.037                    100.0                    100.0     24
+                  three languages   0.326     0.256  0.070         0.030                    100.0                     99.0     84
+          encoder one language      0.367     0.316  0.051         0.029                    100.0                     96.0     24
+                  three languages   0.336     0.272  0.065         0.036                    100.0                    100.0     84
+r_logfreq decoder one language     -0.003    -0.000 -0.003         0.007                     54.0                     75.0     24
+                  three languages   0.018     0.017  0.000         0.010                     64.0                     85.0     84
+          encoder one language     -0.012    -0.044  0.033         0.020                    100.0                    100.0     24
+                  three languages  -0.003    -0.012  0.010         0.009                     71.0                     98.0     84
+sent_rel  decoder one language      0.431     0.480 -0.049        -0.082                      0.0                      0.0     24
+                  three languages   0.336     0.351 -0.015        -0.052                     32.0                      8.0     84
+xl_share  decoder three languages   0.935     0.899  0.036         0.027                     75.0                     62.0     84
+xling     decoder three languages   0.344     0.330  0.013        -0.027                     68.0                     18.0     84
+
+core found at threshold 0.30:
+                                     core  non_core   diff  diff_matched  core higher, % of cells  matched: core higher, %  cells
+metric    side    kind                                                                                                           
+dla_kurt  decoder one language     13.612    12.792  0.820         0.436                     75.0                     71.0     24
+                  three languages  11.018    10.727  0.291         0.181                     68.0                     56.0     84
+dla_spec  decoder three languages   0.370     0.313  0.056         0.050                     96.0                     92.0     48
+dla_std   decoder one language      0.032     0.030  0.002         0.002                     79.0                     71.0     24
+                  three languages   0.038     0.036  0.002         0.004                     73.0                     88.0     84
+eta2      decoder one language      0.362     0.270  0.092         0.036                     92.0                     75.0     24
+                  three languages   0.383     0.283  0.100         0.040                     96.0                     83.0     84
+          encoder one language      0.390     0.336  0.055        -0.000                     88.0                     62.0     24
+                  three languages   0.378     0.304  0.074         0.026                     94.0                     81.0     84
+r_logfreq decoder one language      0.010    -0.002  0.012         0.026                     58.0                     79.0     24
+                  three languages   0.028     0.016  0.012         0.023                     63.0                     80.0     84
+          encoder one language      0.060    -0.038  0.098         0.059                    100.0                    100.0     24
+                  three languages   0.051    -0.011  0.061         0.048                     98.0                     98.0     84
+sent_rel  decoder one language      0.382     0.465 -0.083        -0.107                     12.0                      0.0     24
+                  three languages   0.324     0.345 -0.022        -0.058                     35.0                     23.0     84
+xl_share  decoder three languages   0.893     0.917 -0.024        -0.029                     44.0                     39.0     84
+xling     decoder three languages   0.340     0.336  0.004        -0.039                     48.0                     20.0     84
+
+share of the sentence signal that is shared between target languages (decoder, threshold 0.20), by set:
+                               core  non_core  diff_matched
+Hindi, Marathi, Nepali        1.066     1.061        -0.020
+Hindi, Gujarati, Punjabi      1.315     1.248         0.115
+Hindi, Chinese, Arabic        0.808     0.747         0.046
+Spanish, Portuguese, Italian  1.071     1.051         0.012
+Spanish, French, Romanian     0.864     0.856        -0.021
+Spanish, German, Russian      0.601     0.584        -0.008
+Spanish, Chinese, Arabic      0.819     0.744         0.067
+
+examples: the 5 token types a neuron is most active on (first model, last phase, encoder layer 3 and decoder layer 3):
+  enc2 core     neuron 2155 (eta2 0.387): ▁cost | ▁mean | ▁media | ▁level | ▁significa
+  enc2 core     neuron  347 (eta2 0.245): ▁say | ▁being | ▁" | ▁before | til
+  enc2 core     neuron 1856 (eta2 0.542): ▁point | ▁destina | port | ▁sport | ▁bri
+  enc2 core     neuron 2238 (eta2 0.227): ▁Some | ▁The | ▁Mr | ▁These | ▁One
+  enc2 non-core neuron 1484 (eta2 0.218): ▁Par | ▁relative | ▁religi | where | ▁children
+  enc2 non-core neuron 2265 (eta2 0.204): ▁Dur | rang | nge | ▁arrive | nger
+  enc2 non-core neuron  918 (eta2 0.263): met | ▁kilo | phone | tom | ▁ce
+  enc2 non-core neuron  189 (eta2 0.307): ▁agree | ▁everything | ▁things | ▁issue | ▁Th
+  dec2 core     neuron 1713 (eta2 0.108): ▁diploma | ▁internacional | ▁banco | ▁Stati | ▁cuestiones
+  dec2 core     neuron 2546 (eta2 0.208): france | ▁men | gé | ▁af | ▁terre
+  dec2 core     neuron 2221 (eta2 0.361): ▁prote | ▁os | ▁o | ▁esco | ▁O
+  dec2 core     neuron 2362 (eta2 0.294): ▁Nu | ▁Fi | ▁dar | ▁mu | ▁hizo
+  dec2 non-core neuron  861 (eta2 0.327): ▁Cre | ▁fri | ▁Ber | ▁Ra | ▁ge
+  dec2 non-core neuron  592 (eta2 0.224): ▁cine | ▁cere | ▁cuestiones | industria | ▁exce
+  dec2 non-core neuron 2263 (eta2 0.256): ▁gel | ▁emp | ▁ap | ▁agosto | bb
+  dec2 non-core neuron 1014 (eta2 0.241): izada | cida | U | rla | ▁ella
+
+=== 3. Persistence matching: % of neurons matched to their own index (between consecutive phases) ===
+group                     core  non-core
+kind            side                    
+one language    decoder  100.0     100.0
+                encoder  100.0     100.0
+three languages decoder   98.2      99.1
+                encoder   99.9     100.0
+
+wrote /workspace/shreshth/analysis/v21/summary/report.txt
+
