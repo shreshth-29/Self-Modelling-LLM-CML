@@ -456,6 +456,7 @@ if args.part == "matrix":
         A_ = Ra.clone(); A_.fill_diagonal_(0); B_ = Rb[pt_][:, pt_].clone(); B_.fill_diagonal_(0)
         conn = (A_ * B_).sum(1) / (A_.norm(dim=1) * B_.norm(dim=1) + 1e-12)
         pers = ((act + conn) / 2).cpu().numpy()
+        act_np, conn_np = act.float().cpu().numpy(), conn.float().cpu().numpy()
         valid = a["alive"] & b["alive"][perm]
         # order: reverse Cuthill-McKee on the thresholded graph (groups become blocks), self block first, dead neurons last
         rcm = np.asarray(reverse_cuthill_mckee(csr_matrix(a["A"].astype(np.int8)), symmetric_mode=True)).astype(np.int64)
@@ -469,6 +470,7 @@ if args.part == "matrix":
             for n_ in range(len(pers)):
                 rows.append({"model": name, "family": FAMILY, "phase_a": pa, "phase_b": pb, "layer": L, "neuron": n_, "in_self": int(a["self"][n_]),
                              "alive": int(a["alive"][n_]), "valid": int(valid[n_]), "persistence": round(float(pers[n_]), 4),
+                             "pers_act": round(float(act_np[n_]), 4), "pers_conn": round(float(conn_np[n_]), 4),     # the two halves of the score (v20)
                              "mean": round(float(STAT[L][0][n_]), 5), "fire": round(float(STAT[L][1][n_]), 4), "std": round(float(STAT[L][2][n_]), 5),
                              **{k: int(v[n_]) for k, v in more.items()}})
             sv, tv = pers[valid & a["self"]], pers[valid & ~a["self"]]
