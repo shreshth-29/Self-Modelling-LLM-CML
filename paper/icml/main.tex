@@ -23,7 +23,7 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-A network that learns a sequence of tasks must change to learn each new task and stay the same to keep what it knows. We ask whether a stable part appears without being imposed. We train 27 encoder-decoder translation transformers (9 language sets, 3 seeds) from scratch on English to X translation, one language at a time in rotation, and save a checkpoint after every training phase. In each MLP layer we define the \emph{core} as the largest group of neurons whose activations are correlated, and compare it with the remaining active neurons using a persistence score and size-matched weight lesions scored by held-out cross-entropy. Four results hold across seeds. (1) Core neurons change less between phases than other neurons. (2) Lesioning the core raises the loss during later learning about twice as much as lesioning the same number of other neurons. (3) The persistence difference is three to four times larger when the model switches between languages than when it trains on one language. (4) Contrary to our hypothesis, the core does not become more important as the languages become less related; relative to other neurons it becomes slightly less important. We also report the weak points: an untrained network has a similar group at our default threshold, the lesion cost mostly disappears with enough retraining, and a multi-task baseline exists for one seed only.
+A network that learns a sequence of tasks must change to learn each new task and stay the same to keep what it knows. We ask whether a stable part appears without being imposed. We train 27 encoder-decoder translation transformers (9 language sets, 3 seeds) from scratch on English to X translation, one language at a time in rotation, and save a checkpoint after every training phase. In each MLP layer we define the \emph{core} as the largest group of neurons whose activations are correlated, and compare it with the remaining active neurons using a persistence score and size-matched weight lesions scored by held-out cross-entropy. Four results hold across seeds. (1) Core neurons change less between phases than other neurons. (2) Lesioning the core raises the loss during later learning about twice as much as lesioning the same number of other neurons. (3) The persistence difference is three to four times larger when the model switches between languages than when it trains on one language. (4) Contrary to our hypothesis, the core does not become more important as the languages become less related; relative to other neurons it becomes slightly less important. We also report the weak points: an untrained network has a similar group at our default threshold (the lesion effect holds at a stricter one), the lesion cost mostly disappears with enough retraining, and a multi-task baseline exists for one seed only.
 \end{abstract}
 
 \section{Introduction}
@@ -43,7 +43,7 @@ Our contributions are the following.
 \item An operational definition of a \emph{core} of MLP neurons from activation correlations, a persistence score, and an importance measure based on size-matched lesions and held-out cross-entropy (Sections~\ref{sec:method} and \ref{sec:metric}).
 \item Evidence from 27 models and 837 checkpoints that the core persists more than other neurons, that lesioning it costs about twice as much, and that the persistence difference is three to four times larger under language switching than under single-language training (Sections~\ref{sec:exist} and \ref{sec:lesion}).
 \item A negative result: across two ladders of language sets, the importance of the core does not rise with language distance (Section~\ref{sec:related}).
-\item Two robustness analyses: dependence on the correlation threshold, and a multi-task baseline next to the single-task baseline (Section~\ref{sec:robust}).
+\item Robustness analyses: dependence on the correlation threshold, lesions against activity-matched and norm-matched neurons, and a multi-task baseline next to the single-task baseline (Section~\ref{sec:robust}).
 \end{itemize}
 
 We use the neutral word \emph{core}. We do not claim that these neurons carry meaning or any other specific content; what they compute is left for future work.
@@ -246,11 +246,15 @@ Looking at the two costs separately explains this (Table~\ref{tab:main}). As lan
 
 \textbf{A caveat.} In \emph{untrained} models the largest group at $\tau=0.2$ contains 95\% of the layer. A large group at this threshold is therefore not evidence of learned structure; training shrinks it from 95\% to about 50\%. A threshold calibrated so that untrained models have no large group (0.30 to 0.40 depending on the layer) gives a core of 5\% to 9\% of a layer. The core at 0.2 is also only moderately stable to the choice of probe sentences: computed on two halves of the data, the two versions share 65\% of their neurons.
 
-\textbf{What survives.} Our claims concern what the group does, and these hold across thresholds. We recomputed the core of all 27 models at $\tau=0.15$, 0.25 and 0.30. The persistence gap is positive in every set at every threshold, and three-language sets stay three to four times above one-language models (Figure~\ref{fig:tau}b and Table~\ref{tab:tau}). In four pilot models the gap is positive for every threshold from 0.10 to 0.30. Lesion tests were run at $\tau=0.2$ only.
+\textbf{What survives.} Our claims concern what the group does, and these hold across thresholds. We recomputed the core of all 27 models at $\tau=0.15$, 0.25 and 0.30. The persistence gap is positive in every set at every threshold, and three-language sets stay three to four times above one-language models (Figure~\ref{fig:tau}b and Table~\ref{tab:tau}). In four pilot models the gap is positive for every threshold from 0.10 to 0.30. The gap also does not depend on which half of the persistence score is used: with the first term alone (same firing pattern) it is positive in 99.7\% of (model, layer, transition) cells, and with the second alone in 93.7\% (9 models, Table~\ref{tab:halves}).
+
+\textbf{Lesions at a stricter threshold.} We repeated the new-language lesion test with the core found at $\tau=0.30$, where it is 6\% to 11\% of a layer and untrained models have no large group (9 models, one seed per set, 36 model, checkpoint and language cells; up to 128 neurons per layer). The core lesion costs 1.40\% against 0.56\% for the same number of random non-core neurons, a ratio of 2.2 to 3.1 in every set, and it costs more in 36 of 36 cells (Table~\ref{tab:v20}). The effect is therefore not produced by the loose default threshold; relative to random neurons it is larger at the strict one.
 
 \subsection{Is the core only the most active neurons?}
 
-Core neurons are more active than non-core neurons: the standard deviation of their activation is about 1.3 times larger. More active neurons could be both more correlated and more stable. We therefore recomputed the persistence gap in all 27 models inside ten bins of equal activity, so that core and non-core neurons of similar activity are compared (Table~\ref{tab:matched}). Matching on activation standard deviation removes about a third of the gap (for example 0.077 to 0.043 for Hindi, Marathi, Nepali), and the gap stays positive in every set. Three-language sets remain about three times above one-language models (0.038 to 0.055 against 0.012 to 0.013). Activity explains part of the persistence gap but not most of it. The lesion comparison has not yet been repeated with activity-matched or norm-matched non-core neurons.
+Core neurons are more active than non-core neurons: the standard deviation of their activation is about 1.3 times larger. More active neurons could be both more correlated and more stable. We therefore recomputed the persistence gap in all 27 models inside ten bins of equal activity, so that core and non-core neurons of similar activity are compared (Table~\ref{tab:matched}). Matching on activation standard deviation removes about a third of the gap (for example 0.077 to 0.043 for Hindi, Marathi, Nepali), and the gap stays positive in every set. Three-language sets remain about three times above one-language models (0.038 to 0.055 against 0.012 to 0.013). Activity explains part of the persistence gap but not most of it.
+
+\textbf{Matched lesions.} We also compared the core lesion with a lesion of non-core neurons matched one-to-one to the lesioned core neurons on mean activation, firing rate, activation standard deviation and outgoing weight norm (Table~\ref{tab:v20}). At $\tau=0.20$ matching changes nothing: matched neurons cost 4.10\%, random neurons 3.95\%, and the core 6.74\%, with the core above the matched neurons in 36 of 36 cells. At $\tau=0.30$ matching matters more: matched neurons cost 1.00\% against 0.56\% for random ones and 1.40\% for the core, and the core is above the matched neurons in 31 of 36 cells. In two sets (Hindi; Hindi, Chinese, Arabic) the core and its matched neurons are close (ratios 1.08 and 1.10). So at the default threshold activity and weight size do not explain the lesion effect, while for the small strict core they explain roughly half of its advantage over random neurons.
 
 \subsection{Single-task and multi-task baselines}
 
@@ -276,7 +280,7 @@ Continual (Hi, Gu, Pa) & 53\% & 0.079 & 2.31 / 0.89 \\
 \section{Limitations}
 
 \textbf{Training length.} Runs stop at 30 phases, and no three-language model lost plasticity by then. Effects that appear only late are not visible.
-\textbf{Definition.} The core at $\tau=0.2$ is half of a layer and is not a dense block. It may be better described as the well-connected half of a layer than as a module, and the lesion results have not been repeated at a stricter threshold.
+\textbf{Definition.} The core at $\tau=0.2$ is half of a layer and is not a dense block. It may be better described as the well-connected half of a layer than as a module. The stricter-threshold and matched-lesion checks use one seed per set.
 \textbf{Lesion sampling.} Each lesion uses one random draw of neurons per checkpoint; variation is estimated across checkpoints and seeds, not across draws.
 \textbf{Data.} The Nepali data is mined and noisy. Translation quality differs between languages (chrF from 26 for Chinese to 63 for Portuguese and French).
 \textbf{Scale.} The models have 67 million parameters and are trained from scratch. We did not test pretrained language models, attention heads or the residual stream.
@@ -392,6 +396,56 @@ Spanish, Portuguese, Italian & 0.060 & 0.045 & 0.061 & 0.038 \\
 Spanish, French, Romanian & 0.063 & 0.049 & 0.064 & 0.039 \\
 Spanish, German, Russian & 0.065 & 0.052 & 0.067 & 0.042 \\
 Spanish, Chinese, Arabic & 0.071 & 0.058 & 0.070 & 0.047 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Checks on the Lesion Effect and the Persistence Score}\label{app:v20}
+
+These checks use one model per language set (seed 1). Lesions start from the checkpoints after phases 20 and 28 and are followed by 1{,}500 steps on Indonesian or Turkish, giving 4 cells per set and 36 in total. Persistence uses the 16 phase transitions after phase 14.
+
+\begin{table}[h]
+\centering\small
+\caption{Lesion cost $c$ (percent, new language) for the core, for the same number of random non-core neurons, and for non-core neurons matched to the lesioned core neurons on mean activation, firing rate, activation standard deviation and outgoing weight norm. Ratio: core over matched.}\label{tab:v20}
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{4}{c}{$\tau=0.20$, 640 neurons per layer} & \multicolumn{4}{c}{$\tau=0.30$, up to 128 neurons per layer} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Set & core & random & matched & ratio & core & random & matched & ratio \\
+\midrule
+Hindi & 6.56 & 3.47 & 3.45 & 1.90 & 1.62 & 0.65 & 1.50 & 1.08 \\
+Hindi, Marathi, Nepali & 9.36 & 5.35 & 5.41 & 1.73 & 1.49 & 0.68 & 1.00 & 1.49 \\
+Hindi, Gujarati, Punjabi & 9.21 & 5.97 & 5.77 & 1.60 & 1.15 & 0.48 & 0.72 & 1.60 \\
+Hindi, Chinese, Arabic & 9.47 & 5.82 & 6.33 & 1.50 & 1.61 & 0.71 & 1.46 & 1.10 \\
+Spanish & 3.68 & 1.85 & 1.89 & 1.95 & 0.87 & 0.33 & 0.55 & 1.57 \\
+Spanish, Portuguese, Italian & 5.32 & 2.57 & 3.14 & 1.69 & 1.38 & 0.57 & 0.89 & 1.55 \\
+Spanish, French, Romanian & 4.73 & 2.89 & 3.00 & 1.58 & 1.32 & 0.42 & 0.90 & 1.48 \\
+Spanish, German, Russian & 6.03 & 3.86 & 3.75 & 1.61 & 1.60 & 0.63 & 1.01 & 1.58 \\
+Spanish, Chinese, Arabic & 6.33 & 3.74 & 4.14 & 1.53 & 1.53 & 0.61 & 0.94 & 1.63 \\
+\midrule
+All sets & 6.74 & 3.95 & 4.10 & 1.64 & 1.40 & 0.56 & 1.00 & 1.40 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\caption{Persistence gap for the whole score $P_i$ and for each of its two terms alone: same firing pattern ($S_{i\pi(i)}$) and same correlations with other neurons (the cosine term).}\label{tab:halves}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Core at $\tau=0.20$} & \multicolumn{3}{c}{Core at $\tau=0.30$} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Set & whole & firing & correlations & whole & firing & correlations \\
+\midrule
+Hindi & 0.021 & 0.023 & 0.019 & 0.023 & 0.026 & 0.020 \\
+Hindi, Marathi, Nepali & 0.073 & 0.075 & 0.072 & 0.052 & 0.043 & 0.062 \\
+Hindi, Gujarati, Punjabi & 0.084 & 0.092 & 0.077 & 0.063 & 0.078 & 0.048 \\
+Hindi, Chinese, Arabic & 0.073 & 0.076 & 0.071 & 0.089 & 0.086 & 0.092 \\
+Spanish & 0.017 & 0.019 & 0.016 & 0.021 & 0.026 & 0.017 \\
+Spanish, Portuguese, Italian & 0.058 & 0.058 & 0.058 & 0.063 & 0.058 & 0.067 \\
+Spanish, French, Romanian & 0.061 & 0.060 & 0.062 & 0.072 & 0.066 & 0.077 \\
+Spanish, German, Russian & 0.061 & 0.063 & 0.059 & 0.065 & 0.064 & 0.065 \\
+Spanish, Chinese, Arabic & 0.069 & 0.071 & 0.068 & 0.088 & 0.086 & 0.091 \\
 \bottomrule
 \end{tabular}
 \end{table}
