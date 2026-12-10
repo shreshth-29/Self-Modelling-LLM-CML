@@ -173,9 +173,11 @@ Values are averaged over the tested checkpoints of a model (Table~\ref{tab:confi
 
 \subsection{A persistent core exists, and switching makes it stand out}\label{sec:exist}
 
-In every one of the 27 models and all 8 layers there is one large correlated group. It contains 46\% to 58\% of the active neurons, and the picture is the same in encoder and decoder layers.
+In every one of the 27 models and all 8 layers there is one large correlated group. It contains 46\% to 58\% of the active neurons on average, and between 39\% and 62\% in individual layers (Appendix~\ref{app:layers}).
 
 Core neurons persist more than non-core neurons in every model (Figure~\ref{fig:pers}a). In one-language models almost nothing changes between phases and the two groups are close: 0.95 for the core against 0.93 for the rest. In three-language models everything changes more and the gap opens: for example 0.72 against 0.64 for Hindi, Gujarati, Punjabi, and 0.56 against 0.48 for Hindi, Chinese, Arabic. The persistence gap is 0.017 to 0.020 for one language and 0.060 to 0.086 for three languages, with standard deviations over seeds near 0.001. The gap is present from the first cycles and stays for all 30 phases (Figure~\ref{fig:pers}b).
+
+\textbf{Encoder and decoder.} The gap is positive in every layer, and in 99.4\% of all (model, layer, transition) cells. In three-language models it is largest in the upper encoder layers (0.09 to 0.12 in encoder layers 2 to 4) and smaller in the decoder (0.03 to 0.06); the encoder as a whole also changes much less between phases than the decoder (Table~\ref{tab:layers}). The encoder always reads English, so the part of the network that serves all tasks is where the stable group stands out most.
 
 The core is not a dense block. In the models where we measured it, the mean absolute correlation between two core neurons is 0.016, against 0.011 for other pairs. The core is a large group held together by sparse strong links.
 
@@ -244,7 +246,11 @@ Looking at the two costs separately explains this (Table~\ref{tab:main}). As lan
 
 \textbf{A caveat.} In \emph{untrained} models the largest group at $\tau=0.2$ contains 95\% of the layer. A large group at this threshold is therefore not evidence of learned structure; training shrinks it from 95\% to about 50\%. A threshold calibrated so that untrained models have no large group (0.30 to 0.40 depending on the layer) gives a core of 5\% to 9\% of a layer. The core at 0.2 is also only moderately stable to the choice of probe sentences: computed on two halves of the data, the two versions share 65\% of their neurons.
 
-\textbf{What survives.} Our claims concern what the group does, and these hold across thresholds. We recomputed the core of all 27 models at $\tau=0.15$, 0.25 and 0.30. The persistence gap is positive in every set at every threshold, and three-language sets stay three to four times above one-language models (Figure~\ref{fig:tau}b and Table~\ref{tab:tau}). In four pilot models the gap is positive for every threshold from 0.10 to 0.30 and remains after matching core and non-core neurons on mean activity. Lesion tests were run at $\tau=0.2$ only.
+\textbf{What survives.} Our claims concern what the group does, and these hold across thresholds. We recomputed the core of all 27 models at $\tau=0.15$, 0.25 and 0.30. The persistence gap is positive in every set at every threshold, and three-language sets stay three to four times above one-language models (Figure~\ref{fig:tau}b and Table~\ref{tab:tau}). In four pilot models the gap is positive for every threshold from 0.10 to 0.30. Lesion tests were run at $\tau=0.2$ only.
+
+\subsection{Is the core only the most active neurons?}
+
+Core neurons are more active than non-core neurons: the standard deviation of their activation is about 1.3 times larger. More active neurons could be both more correlated and more stable. We therefore recomputed the persistence gap in all 27 models inside ten bins of equal activity, so that core and non-core neurons of similar activity are compared (Table~\ref{tab:matched}). Matching on activation standard deviation removes about a third of the gap (for example 0.077 to 0.043 for Hindi, Marathi, Nepali), and the gap stays positive in every set. Three-language sets remain about three times above one-language models (0.038 to 0.055 against 0.012 to 0.013). Activity explains part of the persistence gap but not most of it. The lesion comparison has not yet been repeated with activity-matched or norm-matched non-core neurons.
 
 \subsection{Single-task and multi-task baselines}
 
@@ -341,6 +347,51 @@ Lesion, then same language again & 12.5 / 11.3 & 6.6 / 5.5 & 7.1 / 6.0 \\
 Freeze, then new language & 3.2 / 3.0 & 2.9 / 2.9 & 2.9 / 3.0 \\
 Freeze, then next language & n/a & 0.3 / 0.5 & 0.9 / 1.0 \\
 Freeze, then same language & $-0.9$ / $-0.8$ & $-0.6$ / $-0.6$ & $-0.6$ / $-0.5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Layer Breakdown and Activity Matching}\label{app:layers}
+
+\begin{table}[h]
+\centering\small
+\caption{Core size (percent of active neurons) and persistence by layer, mean over models and the 24 phase transitions. Layer 1 is closest to the input.}\label{tab:layers}
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{4}{c}{One-language models (6)} & \multicolumn{4}{c}{Three-language models (21)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Layer & size & core & non-core & gap & size & core & non-core & gap \\
+\midrule
+Encoder 1 & 56 & 0.960 & 0.948 & 0.012 & 62 & 0.850 & 0.795 & 0.055 \\
+Encoder 2 & 44 & 0.949 & 0.930 & 0.019 & 51 & 0.795 & 0.703 & 0.092 \\
+Encoder 3 & 42 & 0.946 & 0.922 & 0.024 & 50 & 0.741 & 0.620 & 0.122 \\
+Encoder 4 & 45 & 0.944 & 0.922 & 0.022 & 59 & 0.683 & 0.574 & 0.109 \\
+Decoder 1 & 53 & 0.958 & 0.942 & 0.016 & 60 & 0.588 & 0.557 & 0.031 \\
+Decoder 2 & 39 & 0.945 & 0.921 & 0.024 & 47 & 0.481 & 0.422 & 0.059 \\
+Decoder 3 & 43 & 0.949 & 0.930 & 0.019 & 44 & 0.479 & 0.430 & 0.049 \\
+Decoder 4 & 52 & 0.949 & 0.935 & 0.014 & 59 & 0.497 & 0.445 & 0.052 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\caption{Persistence gap after matching core and non-core neurons on activity. Within each layer, neurons are split into ten equal bins of the named quantity, the gap is computed inside each bin, and the bins are averaged. Mean of 3 seeds, 8 layers and 24 transitions.}\label{tab:matched}
+\begin{tabular}{lcccc}
+\toprule
+ & & \multicolumn{3}{c}{Matched on} \\
+\cmidrule(lr){3-5}
+Set & Unmatched & mean activation & firing rate & activation std \\
+\midrule
+Hindi & 0.020 & 0.017 & 0.020 & 0.013 \\
+Hindi, Marathi, Nepali & 0.077 & 0.063 & 0.078 & 0.043 \\
+Hindi, Gujarati, Punjabi & 0.086 & 0.068 & 0.087 & 0.055 \\
+Hindi, Chinese, Arabic & 0.076 & 0.065 & 0.073 & 0.047 \\
+Spanish & 0.017 & 0.014 & 0.017 & 0.012 \\
+Spanish, Portuguese, Italian & 0.060 & 0.045 & 0.061 & 0.038 \\
+Spanish, French, Romanian & 0.063 & 0.049 & 0.064 & 0.039 \\
+Spanish, German, Russian & 0.065 & 0.052 & 0.067 & 0.042 \\
+Spanish, Chinese, Arabic & 0.071 & 0.058 & 0.070 & 0.047 \\
 \bottomrule
 \end{tabular}
 \end{table}
