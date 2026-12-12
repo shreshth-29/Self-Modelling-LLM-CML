@@ -543,4 +543,55 @@ Script specificity of direct output effect & decoder & three & 0.332 & 0.308 & $
 \bottomrule
 \end{tabular}
 \end{table}
+
+% ============================================================================================
+% INTERNAL: PENDING TODO. REMOVE THIS WHOLE SECTION BEFORE SUBMISSION (it is not anonymous-safe and is not part of the paper).
+% ============================================================================================
+\FloatBarrier
+\clearpage
+\section{PENDING TODO (internal, remove before submission)}
+
+Deadlines: abstract 14 Jan 2027, full paper 22 Jan 2027. The main body limit is 8 pages and the draft is at 8.
+
+\textbf{What exists now.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item 27 continual models: 9 language sets $\times$ 3 seeds, 30 phases, 31 checkpoints each, 837 checkpoints in total.
+\item Main results on all 27 models: persistence, lesion then new language (7 checkpoints $\times$ 4 new languages per model), next language, forgetting, chrF.
+\item Extra checks on 9 models only (seed 1 of each set): lesion at threshold 0.30, lesion against activity-matched neurons, encoder-only and decoder-only lesion, per-neuron statistics.
+\item Multi-task baseline: 1 old model, 1 seed, old tokenizer.
+\end{itemize}
+
+\textbf{Experiments, in priority order.} Costs are estimates from the last runs (8 RTX 4090 at \$4.30 an hour, or 8 RTX 5090 at about \$7 an hour). Item 1 is the least certain because a multi-task model has not been timed. Items 1 to 3 together are about \$290.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.02\textwidth}p{0.17\textwidth}p{0.36\textwidth}p{0.24\textwidth}p{0.11\textwidth}@{}}
+\toprule
+\# & Item & Scope & Why & Est.\ cost \\
+\midrule
+1 & Multi-task baselines & 7 three-language sets $\times$ 3 seeds = 21 new models, mixed batches, same tokenizer, 30 phases, 31 checkpoints each. Then persistence (24 phase transitions, 8 layers) and lesion then new language (7 checkpoints $\times$ 4 languages) on each. & The claim that switching causes the persistence gap rests on one old model. This is the only major experiment missing. & about \$180 training, about \$80 analysis \\
+\addlinespace
+2 & Seeds 2 and 3 for the one-seed checks & 18 existing models, no new training. Lesion at threshold 0.30 (128 neurons per layer), matched lesion, encoder-only and decoder-only lesion: from phases 20 and 28, then 1{,}500 steps on Indonesian and Turkish. Per-neuron statistics at phases 12, 20, 28. & These results are in the paper with 1 seed per set (36 measurements). 3 seeds makes them final. & about \$25 \\
+\addlinespace
+3 & Encoder-only and decoder-only lesion on known languages & 9 existing models (seed 1), phases 20 and 28, forgetting test and no-retraining test. & The current test uses new languages, which favours the encoder by design. A reviewer will ask. & about \$5 \\
+\addlinespace
+4 & Longer training & Extend the 27 models from 30 to 60 phases. & No three-language model lost plasticity in 30 phases. Optional for this submission. & about \$370 \\
+\addlinespace
+5 & Model sizes & 1 three-language set and its one-language baseline, one smaller and one larger model. & Optional. Only after items 1 to 3. & not estimated \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{No compute needed, before 14 Jan.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item Author list and order. It cannot change after the abstract deadline.
+\item OpenReview profiles for every author. ICML suggests by 31 Dec.
+\item Whether the robot paper can be cited. The draft cites it in two sentences that can be removed.
+\item The term ``core''. ``Semantic core'' was suggested, but the checks do not show that these neurons carry meaning.
+\item All references need checking against the original papers.
+\item The AI Use Statement needs to be read and agreed.
+\item One author must be named as a reciprocal reviewer.
+\item When the multi-task results arrive, replace the single-model table in Section~\ref{sec:robust} with them; the main body has no spare room.
+\end{itemize}
+% ============================================================================================ end of the internal section
+
 \end{document}
