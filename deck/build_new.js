@@ -64,11 +64,11 @@ function exp(title, q, items, fig, result, tells) {
 const MODEL = "Models: 67M-parameter translators, 4 encoder + 4 decoder layers, 2,560 MLP neurons per layer. Self = the largest group of neurons that fire together (|correlation| ≥ 0.2); task = all other working neurons.";
 
 // =====================================================================================================  WEEK OF NOV 18
-divider("Week of Nov 18", "Planning the multi-seed runs, and checking the definition of the self",
+divider("Week of Nov 18", "Decisions and the threshold check",
   "What was decided after the Nov 18 meeting, and a first check: is the self at threshold 0.2 real structure?");
 SECTION = "Week of Nov 18 · planning and the threshold check";
 {
-  const s = slide("What we decided this week");
+  const s = slide("Decisions");
   s.addTable([
     [hdr("topic"), hdr("decision"), hdr("why")],
     [cell("Name of the baseline", { bold: true }), cell("The model trained on all three languages together is called “multitask”."), cell("Same word as the continual-learning literature.")],
@@ -80,7 +80,7 @@ SECTION = "Week of Nov 18 · planning and the threshold check";
   ], { x: 0.6, y: 1.1, w: 12.1, colW: [2.3, 5.6, 4.2], rowH: [0.38, 0.6, 0.8, 0.8, 0.6, 0.8, 0.95], ...TB });
   note(s, MODEL, 6.35);
 }
-exp("Check: an untrained model also has a big group at threshold 0.2",
+exp("Threshold check",
   "Is a large co-firing group at threshold 0.2 something the model learned?",
   [["WHAT WE DID", "Found the largest co-firing group at many thresholds, from 0.05 to 0.95, in trained models and in the same models before any training."],
    ["MODELS AND LAYERS", "4 earlier models (Hindi only, multitask, related, distant), all 8 MLP layers. Activity recorded on FLORES sentences."],
@@ -91,11 +91,11 @@ exp("Check: an untrained model also has a big group at threshold 0.2",
   "A big group at 0.2 is not proof of learned structure by itself. What the group DOES (persistence, lesions) has to carry the claim, and must hold at stricter thresholds.");
 
 // =====================================================================================================  WEEK OF NOV 25
-divider("Week of Nov 25", "A multi-seed pilot, and six lesion and freeze trials",
+divider("Week of Nov 25", "Pilot: 13 models, six trials",
   "13 models, 30 phases each. Lesion or freeze the self, compare with the same number of task neurons, then let the model keep learning.");
 SECTION = "Week of Nov 25 · multi-seed pilot, lesion and freeze trials";
 {
-  const s = slide("The pilot: 13 models, and the six trials run on them");
+  const s = slide("Pilot setup");
   txt(s, "Every trial compares the self with the SAME NUMBER of task neurons, in all 8 MLP layers, on every checkpoint from phase 4 on. Half of each layer is lesioned or frozen.", { x: 0.6, y: 1.0, w: 12.1, h: 0.6, fontSize: 14, bold: true, color: NAVY });
   s.addTable([
     [hdr("the 13 models"), hdr("how many"), hdr("training")],
@@ -117,7 +117,7 @@ SECTION = "Week of Nov 25 · multi-seed pilot, lesion and freeze trials";
   note(s, "Every number on the next slides: extra loss in % of the same checkpoint trained the same way with nothing done to it (the baseline).", 6.4);
 }
 {
-  const s = slide("Six trials: lesioning the self costs more. Freezing it does not");
+  const s = slide("Six trials: results");
   question(s, "Does disturbing the self hurt later learning more than disturbing the same number of task neurons?");
   s.addTable([
     [hdr("trial"), hdr("Hindi only\nself / task"), hdr("Hindi, Gujarati, Punjabi\nself / task"), hdr("Hindi, Chinese, Arabic\nself / task"), hdr("models where self costs more")],
@@ -133,7 +133,7 @@ SECTION = "Week of Nov 25 · multi-seed pilot, lesion and freeze trials";
   bottom(s, "Lesion: the self costs more in every model in trials A, B and C. Freeze: self and task cost the same, and freezing half a layer costs under 1% on the next language.",
     "The model needs what the self already computes. It does not need to change those neurons to learn something new.");
 }
-exp("Trial A: after a self lesion, a new language is learned worse",
+exp("Trial A: lesion, then a new language",
   "Does the model need the self to learn a language it has never seen?",
   [["WHAT WE DID", "Re-drew the weights of half of each MLP layer: self neurons, or the same number of task neurons. Then trained on Indonesian for 1,500 steps."],
    ["MODELS AND PHASES", "13 pilot models, every checkpoint from phase 4 to 30 (56 to 58 checkpoints per language set). All 8 MLP layers."],
@@ -141,7 +141,7 @@ exp("Trial A: after a self lesion, a new language is learned worse",
   "w2_trials",
   "Self 4.5 / 3.3 / 5.3% against task 1.1 / 0.6 / 1.6%. Self costs more in 13 of 13 models.",
   "The self matters for learning something new, in every model. It matters about as much in the Hindi-only model as in the continual ones.");
-exp("The cost of a lesion shrinks with more training: it is a delay",
+exp("Longer training after a lesion",
   "If the model trains much longer after the lesion, does the damage go away?",
   [["WHAT WE DID", "Same lesion as Trial A (half of each layer, self or task), but 5,000 training steps on Indonesian instead of 1,500, with the loss measured 12 times along the way."],
    ["MODELS AND PHASES", "Pilot models, 3 checkpoints per model. All 8 MLP layers."],
@@ -149,7 +149,7 @@ exp("The cost of a lesion shrinks with more training: it is a delay",
   "w2_recovery",
   "Self lesion: 4 to 7% extra loss early, 1.0 to 1.7% at step 5,000. Task lesion ends at 0.7 to 1.0%. Self is above task at every step.",
   "The effect is slower recovery, not permanent damage. Both curves are still falling at 5,000 steps.");
-exp("Shuffle lesion: the result does not depend on how the lesion is done",
+exp("Shuffle lesion",
   "Re-drawing weights changes their size. Does the self still cost more if the weight values are kept?",
   [["WHAT WE DID", "Shuffle lesion (Adi's suggestion): each chosen neuron's incoming weights are put in a random order, and so are its outgoing weights. Every weight value is kept, so the statistics do not change."],
    ["MODELS AND PHASES", "The same 13 pilot models and checkpoints as Trial A. Half of each of the 8 MLP layers. Then 1,500 steps on Indonesian."],
@@ -158,7 +158,7 @@ exp("Shuffle lesion: the result does not depend on how the lesion is done",
   "Self 11.5 / 12.5 / 16.8% against task 5.8 / 7.2 / 10.2%. Self costs more in 13 of 13 models.",
   "Same conclusion with a lesion that keeps the weight statistics. Task neurons are not empty either: shuffling them costs 6 to 10%.");
 {
-  const s = slide("The robot paper's figure: persistence and sizes over training");
+  const s = slide("Persistence over training");
   question(s, "In the paper's own format: do self neurons persist more than task neurons, and how big is each group?");
   img(s, "w2_cycles", 0.6, 1.55, 8.2, 4.35);
   card(s, [["HOW TO READ IT", "Top row: persistence from one checkpoint to the next (1 = unchanged). Bottom row: number of neurons in each group, out of 2,560 per layer."],
@@ -169,11 +169,11 @@ exp("Shuffle lesion: the result does not depend on how the lesion is done",
 }
 
 // =====================================================================================================  WEEK OF DEC 1
-divider("Week of Dec 1", "The big run: 27 models on two ladders of languages",
+divider("Week of Dec 1", "The big run: 27 models",
   "Does the self matter more when the languages are less related? One shared tokenizer, 9 language sets, 3 seeds each, 837 checkpoints.");
 SECTION = "Week of Dec 1 · the 27-model relatedness run";
 {
-  const s = slide("The question, and the nine language sets");
+  const s = slide("The nine language sets");
   question(s, "Does the self become more important as the languages of a model get less related?");
   s.addTable([
     [hdr("ladder"), hdr("languages (training order)"), hdr("how different the languages are\n(token distance, 0 to 1)"), hdr("family-tree distance\n(URIEL, 0 to 1)")],
@@ -210,7 +210,7 @@ SECTION = "Week of Dec 1 · the 27-model relatedness run";
   ], { x: 0.6, y: 3.05, w: 12.1, colW: [3.6, 4.2, 4.3], rowH: [0.38, 2.75], ...TB, fontSize: 11.5 });
   note(s, "Why 8 GPUs: 27 models to train, then several hundred lesion-and-retrain jobs on their checkpoints. Because of cost, training stopped at 30 phases and was not run until loss of plasticity.", 6.4);
 }
-exp("Result 1: self neurons persist more, and switching widens the gap",
+exp("Result 1: persistence",
   "Do self neurons stay more stable than task neurons in all 27 models?",
   [["WHAT WE DID", "For every phase change, matched each neuron to itself in the next checkpoint and scored how similar it stayed (activity and connections)."],
    ["MODELS AND PHASES", "All 27 models, all 8 MLP layers, the 24 phase changes after phase 6."],
@@ -218,7 +218,7 @@ exp("Result 1: self neurons persist more, and switching widens the gap",
   "w3_persistence",
   "One language: 0.95 vs 0.93 (gap 0.02). Three languages: gap 0.06 to 0.09 in every set. Self above task in all 27 models.",
   "This is the paper's main finding, repeated in language: switching tasks separates a stable group from the rest.");
-exp("Result 2: a self lesion costs about twice as much as a task lesion",
+exp("Result 2: lesion cost",
   "After a lesion, how much worse does each model learn a brand-new language?",
   [["WHAT WE DID", "Shuffled the weights of 640 neurons in every MLP layer: self neurons, or 640 task neurons. Then trained 1,500 steps on a new language."],
    ["MODELS AND PHASES", "All 27 models, 7 checkpoints each (every 4th phase), 4 new languages: Indonesian, Turkish, Finnish, Korean. 756 measurements."],
@@ -227,7 +227,7 @@ exp("Result 2: a self lesion costs about twice as much as a task lesion",
   "w3_lesion",
   "Self costs 1.7 to 2.4 times more than task in every set. In raw loss, self is above task in 756 of 756 measurements.",
   "The self is more important than other neurons for learning something new, in every model and with 3 seeds.");
-exp("Result 3: the self does NOT matter more for less related languages",
+exp("Result 3: language distance",
   "Our hypothesis: the more different the languages, the more the model relies on the self. Is that true?",
   [["WHAT WE DID", "Took the lesion result of the previous slide and divided: cost of a self lesion ÷ cost of a task lesion, for every set."],
    ["HOW TO READ IT", "Across: how different the three languages of the set are. Up: how many times more a self lesion costs. Dashed lines: the one-language model."],
@@ -236,7 +236,7 @@ exp("Result 3: the self does NOT matter more for less related languages",
   "w3_distance",
   "The ratio falls with distance in both ladders: 1.84 to 1.66 (Hindi sets), 2.14 to 1.72 (Spanish sets). It is highest with one language: 2.0 and 2.4.",
   "The hypothesis is not supported. Distant languages make the whole network more important, not the self in particular.");
-exp("The one measure that does rise with distance: forgetting",
+exp("Result 4: forgetting",
   "After a self lesion, is the PREVIOUS language forgotten more, and does that grow with distance?",
   [["WHAT WE DID", "Lesioned 640 neurons per layer (self or task), trained 1,000 steps on the next language of the set, then measured the loss on the language trained just before."],
    ["MODELS AND PHASES", "The 21 three-language models, 14 checkpoints each."],
@@ -245,7 +245,7 @@ exp("The one measure that does rise with distance: forgetting",
   "w3_forgetting",
   "Close sets: 0.9 to 1.4 points. Most distant sets: about 3 points. It rises in both ladders.",
   "Losing the self costs more old knowledge when languages are far apart. Promising, not yet solid.");
-exp("Check: the models are real translators, and distance causes real forgetting",
+exp("Translation quality (chrF)",
   "How well do the models translate, and how much do they forget by the end of training?",
   [["WHAT WE DID", "Measured chrF (translation quality, higher is better) of the first language of a set at two moments."],
    ["THE TWO BARS", "Blue: right after the last phase that trained that language. Grey: at the end of training, when the third language has just been trained."],
@@ -255,7 +255,7 @@ exp("Check: the models are real translators, and distance causes real forgetting
   "Hindi falls from 52 to 28 next to Marathi and Nepali, and from 51 to 6 next to Chinese and Arabic. Spanish: 52 to 29, and 52 to 9.",
   "The distance ladders are real: more distant languages interfere far more. Even so, the self does not gain importance (previous slides).");
 {
-  const s = slide("The big run: what holds and what does not");
+  const s = slide("Summary of the big run");
   s.addTable([
     [hdr("claim"), hdr("evidence from the 27 models"), hdr("verdict")],
     [cell("A large co-firing group exists in every layer", { bold: true }), cell("46 to 58% of the working neurons, in all 27 models and all 8 layers"), cc("holds", { bold: true, color: RESLINE })],
@@ -270,11 +270,11 @@ exp("Check: the models are real translators, and distance causes real forgetting
 }
 
 // =====================================================================================================  WEEK OF DEC 8
-divider("Week of Dec 8", "Writing the paper, and the checks a reviewer would ask for",
+divider("Week of Dec 8", "Paper draft and four checks",
   "A first full draft in ICML format, then five checks on the existing checkpoints: stricter threshold, matched neurons, encoder against decoder, the same neurons over time, and what the neurons respond to.");
 SECTION = "Week of Dec 8 · paper draft and reviewer checks";
 {
-  const s = slide("A full paper draft in ICML 2027 format");
+  const s = slide("Paper draft (ICML 2027 format)");
   s.addTable([
     [hdr("item"), hdr("what was done")],
     [cell("The draft", { bold: true }), cell("Written as a conference paper in the official ICML 2027 style: 8 pages of main text, plus references and appendices. Abstract deadline 14 Jan 2027, full paper 22 Jan 2027.")],
@@ -286,7 +286,7 @@ SECTION = "Week of Dec 8 · paper draft and reviewer checks";
   ], { x: 0.6, y: 1.1, w: 12.1, colW: [2.3, 9.8], rowH: [0.38, 0.75, 0.75, 0.5, 0.75, 0.75, 0.6], ...TB });
   note(s, "Cost of the checks on the next slides: about $12 in total (two runs of about 1.5 and 1 hour on 8 rented GPUs). No new models were trained.", 6.3);
 }
-exp("Check 1: stricter threshold, and matched neurons",
+exp("Check 1: stricter threshold, matched neurons",
   "Is the lesion effect an artifact of the loose threshold, or of the self simply being the most active neurons?",
   [["WHAT WE DID", "Repeated the new-language lesion test with three groups of the same size: self, random task neurons, and task neurons MATCHED one-to-one to the lesioned self neurons (same average activity, firing rate, activity spread, outgoing weight size)."],
    ["TWO THRESHOLDS", "Left: self found at 0.20. Right: at 0.30, where an untrained model has no big group and the self is 6 to 11% of a layer."],
@@ -294,7 +294,7 @@ exp("Check 1: stricter threshold, and matched neurons",
   "w4_checks",
   "At 0.20: self 6.7%, random 3.9%, matched 4.1% (self highest in 36 of 36). At 0.30: 1.4%, 0.6%, 1.0% (self above random 36 of 36, above matched 31 of 36).",
   "The effect is not made by the loose threshold. Activity explains none of it at 0.20 and about half of it at 0.30. One seed per set so far.");
-exp("Check 2: the lesion effect comes mostly from the encoder",
+exp("Check 2: encoder vs decoder",
   "Where in the model does the self matter: where it reads English, or where it writes the translation?",
   [["WHAT WE DID", "Lesioned 640 neurons in each of the 4 encoder MLP layers only, or in each of the 4 decoder MLP layers only: self neurons, or random task neurons."],
    ["MODELS AND PHASES", "9 models (seed 1 of each set), checkpoints after phases 20 and 28, then 1,500 steps on Indonesian or Turkish: 36 measurements."],
@@ -303,7 +303,7 @@ exp("Check 2: the lesion effect comes mostly from the encoder",
   "w4_encdec",
   "Encoder: self 5.45% vs random 3.40% (36 of 36). Decoder: 0.82% vs 0.16% (34 of 36). The encoder lesion costs more in 36 of 36.",
   "The self matters most in the part that reads the same English for every language. That is also where the persistence gap is largest.");
-exp("Check 3: is the self the same neurons over time?",
+exp("Check 3: same neurons over time",
   "Is the self the same set of neurons at every checkpoint, or do neurons move in and out?",
   [["WHAT WE DID", "Compared WHICH neurons are in the self at two checkpoints of the same model. Overlap = neurons in both ÷ neurons in either. 1 = identical."],
    ["MODELS AND PHASES", "The 21 three-language models, all 8 MLP layers, checkpoints from phase 6 on."],
@@ -328,7 +328,7 @@ exp("Check 3: is the self the same neurons over time?",
     "We now know where the self matters (the encoder) and that it is not a shared store of meaning. What it computes is still open.");
 }
 {
-  const s = slide("Where the project stands, and what is still needed for ICML");
+  const s = slide("Pending work");
   s.addTable([
     [hdr("#"), hdr("still to do"), hdr("scope"), hdr("why"), hdr("estimated cost")],
     [cc("1"), cell("Multitask baselines", { bold: true }), cell("7 three-language sets × 3 seeds = 21 new models, all languages mixed in every batch, same tokenizer, 30 phases. Then persistence and the new-language lesion test."), cell("“Switching causes the persistence gap” rests on one old multitask model. This is the only major experiment missing."), cc("about $260")],
