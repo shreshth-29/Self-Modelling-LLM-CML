@@ -157,6 +157,7 @@ The results address three questions in order. Does a core exist and persist more
 
 Every one of the 27 models has one large correlated group in each of its 8 layers. The group contains 46\% to 58\% of the active neurons on average over layers, and between 39\% and 62\% in individual layers (Appendix~\ref{app:layers}). Figure~\ref{fig:corr} shows the correlation matrix of two layers of one pilot model, with the core in the top left block.
 
+% TODO: this figure uses a pilot model (seed 0, earlier tokenizer). Replace it with the same heatmap from one of the 27 main-run models (for example Hindi, Chinese, Arabic, seed 1, phase 28). Needs a short GPU job on one checkpoint.
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{figs/corr_matrix.pdf}
@@ -606,6 +607,7 @@ Script specificity of direct output effect & decoder & three & 0.332 & 0.308 & $
 % \item All references need checking against the original papers.
 % \item The AI Use Statement needs to be read and agreed.
 % \item One author must be named as a reciprocal reviewer.
+% \item Correlation heatmap (Figure~\ref{fig:corr}): currently from a pilot model. Redraw it from a main-run model. A few minutes of GPU on one checkpoint, can run together with item 2.
 % \item When the multi-task results arrive, replace the single-model table in Section~\ref{sec:robust} with them; the main body has no spare room.
 % \end{itemize}
 % ============================================================================================ end of the internal section
