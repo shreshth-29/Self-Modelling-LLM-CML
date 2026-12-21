@@ -21,34 +21,30 @@ Project mentor Adi Jhunjhunwala, faculty advisor Prof.\ Hod Lipson
 
 I worked on extending the lab's result on an emergent ``self'' in continually trained robots to language models. The question was whether a translation model that learns several languages one after another develops a stable group of neurons, and whether later learning depends on that group.
 
-\begin{itemize}
-\item I built the training and analysis pipeline for encoder-decoder translation models (67 million parameters) that train on one language at a time in rotation.
-\item I ran pilot experiments from September to November, and then one large run in December with 27 models (9 language sets, 3 seeds) and 837 saved checkpoints.
-\item I measured how much each neuron changes between checkpoints, and I tested the importance of the stable group by damaging it and comparing with damaging the same number of other neurons.
-\item The main findings are that a large group of correlated neurons exists in every layer, that it changes less than the other neurons, and that damaging it slows the learning of a new language about twice as much. The hypothesis that this group matters more for less related languages was not supported.
-\item I kept a weekly slide deck of all experiments, and wrote a first full paper draft in ICML format.
-\end{itemize}
+Over the semester I built the training and analysis pipeline, ran a series of pilot experiments, and then ran one large experiment across many models and random seeds. I kept a weekly slide deck of all experiments and wrote a first full paper draft. The main result is that such a stable group exists and that later learning depends on it more than on other neurons. One of our hypotheses, that this group matters more when the languages are less related, was not supported.
 
 \section{General thoughts}
 
-The most useful thing I learned was how many early results did not survive a proper control. Several claims from October had to be withdrawn after I added more seeds, compared against the same number of random neurons, and checked an untrained model. The final claims are smaller than the first ones, but I trust them more.
+The main thing I take from this project is that a small effect that is consistent can be more meaningful than one large effect. Throughout the project we were working with small margins and small advantages. What made them convincing was that they appeared again and again, across many checkpoints, models and seeds. I now pay more attention to how often a result holds than to how large it looks in one experiment.
 
-I also learned to plan experiments around a fixed budget. Every run was written as one command with a small test first, and results were saved automatically, so that rented machines could be shut down as soon as a run finished. A negative result on the main hypothesis was disappointing at first, but it is clear in both language ladders and I think it is worth reporting as it is.
+I also learned how much a result depends on its controls. Several early findings looked strong and did not survive once I compared them against a proper baseline. The claims that remained are more modest, but I trust them more.
+
+The project also changed how I think about negative results. It was disappointing at first when one of our hypotheses did not hold. But a clear negative result is still an answer to the question, and reporting it plainly makes the rest of the work more credible.
 
 \section{Feedback}
 
-The weekly meetings with Adi worked well. Having to present results in a simple form every week showed quickly which results I did not fully understand. Adi's suggestions on controls, such as shuffling weights and comparing lesions with freezing, improved the experiments directly.
+The weekly meetings with Adi worked well. Having to present results in a simple form every week meant that I could not only run an experiment. I also had to understand how to communicate its result properly. This pushed me to see the big picture and the high-level takeaways behind many complicated experiments.
 
-Two things would have helped. A shared compute budget agreed at the start of the semester would have made it easier to plan the larger runs earlier. More contact with other students in the lab who work on related questions would also have been useful.
+Two things would have helped. More contact with other students in the lab who work on related questions would have been useful. An earlier presentation to the wider lab would also have helped, since questions from people outside a project often show gaps that are easy to miss from inside it.
 
 \section{Next steps}
 
 \begin{itemize}
-\item Train multi-task baselines (7 language sets, 3 seeds) to test whether the persistence difference comes from switching between languages. This is the most important missing experiment.
-\item Repeat the one-seed checks on the other two seeds, and test encoder and decoder lesions on languages the model already knows.
-\item Compare the persistence difference against a random-noise baseline on the main models.
-\item Redraw the correlation figure from a main-run model, and verify all references.
-\item Agree on the author list and submit to ICML 2027 (abstract 14 January, full paper 22 January).
+\item Train multi-task baselines to test whether the stability comes from switching between languages. This is the most important missing experiment.
+\item Repeat the checks that currently use one seed on the remaining seeds.
+\item Compare the main stability result against a random-noise baseline.
+\item Redraw the correlation figure from the final models, and verify all references.
+\item Discuss submission to ICML 2027.
 \end{itemize}
 
 \end{document}
