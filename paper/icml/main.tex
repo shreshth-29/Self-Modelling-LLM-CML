@@ -562,124 +562,124 @@ Script specificity of direct output effect & decoder & three & 0.332 & 0.308 & $
 \end{tabular}
 \end{table}
 
-% The internal PENDING TODO section is commented out below. Remove the leading "% " from each line to restore it.
+% The internal PENDING TODO section is active below. Remove it before submission.
 % ============================================================================================
 % INTERNAL: PENDING TODO. REMOVE THIS WHOLE SECTION BEFORE SUBMISSION (it is not anonymous-safe and is not part of the paper).
 % ============================================================================================
-% \FloatBarrier
-% \clearpage
-% \section{PENDING TODO (internal, remove before submission)}
-%
-% Deadlines: abstract 14 Jan 2027, full paper 22 Jan 2027. The main body limit is 8 pages and the draft is at 8. This list follows the document ``Results design for the ICML paper'' (23 Dec 2026).
-%
-% \textbf{The rule.} Every result in the paper uses the same 48 models, with 3 seeds per language set, and one of two fixed protocols. No pilot model appears anywhere in the final paper. The one labelled exception is the model-size ablation, which uses its own models with the same seed count and protocol.
-%
-% \textbf{Models.}
-% \begin{itemize}\setlength\itemsep{0pt}
-% \item Trained: 27 models. 2 one-language sets and 7 three-language continual sets, 3 seeds each, 30 phases, 31 checkpoints each.
-% \item To train: 21 multi-task models. The same 7 three-language sets with mixed batches, 3 seeds each, checkpoints saved at the same step counts as the continual phases.
-% \item Model-size ablation (exception): 2 extra widths (about a third of the current size, and two to three times larger), 3 sets from the Hindi ladder (one language, close, distant), 3 seeds, 18 models. Threshold calibrated per width on untrained models. Lesions sized as a quarter of a layer.
-% \end{itemize}
-%
-% \textbf{Protocols.}
-% \begin{itemize}\setlength\itemsep{0pt}
-% \item Full protocol: all 48 models, 7 checkpoints per model (after phases 4, 8, 12, 16, 20, 24, 28), 4 new languages, 1{,}500 steps. Used for the main lesion table only.
-% \item Standard check: all 48 models, 2 checkpoints per model (after phases 20 and 28), 2 new languages (Indonesian, Turkish), 1{,}500 steps. Used for every other lesion experiment.
-% \item Analyses without lesions (persistence, overlap, thresholds) use all checkpoints of all 48 models.
-% \item Controls everywhere: equal-count random non-core neurons. In the standard check also activity-matched non-core neurons and three random samples per cell.
-% \item Statistics everywhere: the unit is the model. Report the mean difference, its standard deviation over models, a 95\% interval and the number of models where the core is higher. Also mean and standard deviation over 3 seeds per set.
-% \item Next-language and forgetting tests apply to the 21 continual models only.
-% \end{itemize}
-%
-% \textbf{Results that already use the 27 trained models. Add the 21 multi-task models.}
-% \begin{itemize}\setlength\itemsep{0pt}
-% \item Language sets, distances and chrF (Table~\ref{tab:sets}).
-% \item Persistence of core and non-core, by layer, and core overlap across checkpoints.
-% \item Persistence gap at four thresholds (Table~\ref{tab:tau}) and after activity matching (Table~\ref{tab:matched}). Take the 0.20 column of both from one run. They differ by up to 0.001 now.
-% \item Main lesion table in loss and chrF, and the raw-loss appendix table (full protocol).
-% \item Importance against language distance (figure). Add the multi-task models as a second series.
-% \end{itemize}
-%
-% \textbf{Results on 9 models with one seed. Extend to all 48 models.}
-% \begin{itemize}\setlength\itemsep{0pt}
-% \item Lesion at the strict threshold, lesion against matched neurons, encoder-only and decoder-only lesions (standard check).
-% \item Persistence gap for each term of the score, per-neuron response statistics (checkpoints after phases 12, 20, 28), and the check that neuron matching is close to the identity.
-% \end{itemize}
-%
-% \textbf{Results on pilot models. Redo on all 48 models or remove.}
-% \begin{itemize}\setlength\itemsep{0pt}
-% \item Lesioning against freezing, and shuffle against re-initialisation (standard check).
-% \item Recovery over 5{,}000 steps (one checkpoint after phase 28, Indonesian).
-% \item Core size against threshold, untrained-model check and split-half check (checkpoint at initialisation and after phase 28, analysis only).
-% \item Correlation heatmap (Figure~\ref{fig:corr}): redraw from two of the 48 models.
-% \item Single-task and multi-task comparison (Section~\ref{sec:robust}): replace the single pilot multi-task model with the 21 new models.
-% \end{itemize}
-%
-% \textbf{New results, on the same design.}
-% \begin{itemize}\setlength\itemsep{0pt}
-% \item Intervals and model-level tests in every table. Already computed for the 27 trained models and not yet in the paper. New-language difference 2.49, 95\% interval 2.23 to 2.75, 27 of 27 models.
-% \item Relative persistence gap next to the absolute gap. Already computed: 27\% for one language, 14\% to 24\% for three. Then decide the wording of result 3.
-% \item Random-noise baseline for the persistence gap (checkpoints after phases 20 and 28). The pilot gave a relative gap of 20\% for noise and 14.7\% for continual switching.
-% \item Three random samples of lesioned neurons (standard check).
-% \item Dose-response inside the core: 32, 128 and 640 neurons, chosen at random and by highest connectivity (standard check).
-% \item Zero and mean ablation of activations with no retraining, on trained languages.
-% \item Encoder-only and decoder-only lesions on trained languages with no retraining. The pilot found the asymmetry in the decoder in this setting (2.1 times in the decoder, 1.1 times in the encoder).
-% \item Dead units, weight norm and effective rank per phase.
-% \item COMET next to chrF.
-% \item Syntactic distance as an extra distance column. Already computed. It does not change the conclusion on relatedness.
-% \item Number of independent directions spanned by core and non-core neurons, with size-matched groups.
-% \item Model-size ablation (standard check and all checkpoints).
-% \end{itemize}
-%
-% \textbf{Run list.} Estimates in GPU-hours, counting one H100-hour as one hour on the RTX 4090-class cards used so far. Nothing has been timed on an H100. Empire AI costs \$0.25 per H100-hour at Columbia's rate.
-%
-% \begin{center}\small
-% \begin{tabular}{@{}p{0.04\textwidth}p{0.26\textwidth}p{0.48\textwidth}p{0.12\textwidth}@{}}
-% \toprule
-% Order & Block & What runs & GPU-hours \\
-% \midrule
-% 0 & Timing test & One model alone and three at once on one H100 & under 1 \\
-% 1 & Multi-task training & 21 models, 30 phase-equivalents each & 245 \\
-% 2 & Standard checks on trained models & Strict threshold, matched control, encoder and decoder, per-neuron statistics, for seeds 2 and 3 & 45 \\
-% 3 & New lesion experiments & Three random samples, dose-response, freeze, re-initialise, on all 48 models & 140 \\
-% 4 & Recovery over 5{,}000 steps & All 48 models, one checkpoint, one language & 20 \\
-% 5 & Analyses without retraining & Zero and mean ablation, noise baseline, untrained and split-half checks, geometry, heatmaps, plasticity diagnostics, COMET & 45 \\
-% 6 & Multi-task analysis & Full protocol, persistence and standard checks on the 21 new models & 155 \\
-%   & Overhead & Loading and restarts, about 20\% & 130 \\
-% \midrule
-%   & Total without the size ablation & about \$195 & about 780 \\
-% 7 & Model-size ablation & 18 models, training and analysis, with overhead & about 480 \\
-%   & Total with the size ablation & about \$315 & about 1{,}260 \\
-% \bottomrule
-% \end{tabular}
-% \end{center}
-%
-% Blocks 2 to 5 can start on the 27 trained models while block 1 trains. With 4 GPUs the list without the size ablation takes about 8 days, and about 13 days with it.
-%
-% \textbf{Decisions needed before the runs.}
-% \begin{itemize}\setlength\itemsep{0pt}
-% \item Include the model-size ablation or not.
-% \item Standard check at 2 checkpoints and 2 languages, or the full 7 and 4 everywhere at about 7 times the cost of those blocks.
-% \item Rerun recovery over 5{,}000 steps, or drop it from the paper.
-% \item Rerun lesioning against freezing, or drop the claim that the core must stay plastic.
-% \item Save all 31 multi-task checkpoints per model, or only 7.
-% \item Empire AI details: GPU type and count, maximum job time, internet on compute nodes, storage quota, whose allocation.
-% \end{itemize}
-%
-% \textbf{No compute needed, before 14 Jan.}
-% \begin{itemize}\setlength\itemsep{0pt}
-% \item Author list and order. It cannot change after the abstract deadline.
-% \item OpenReview profiles for every author. ICML suggests by 31 Dec.
-% \item Whether the robot paper can be cited. The draft cites it in two sentences that can be removed.
-% \item The term ``core''. ``Semantic core'' was suggested, but the checks do not show that these neurons carry meaning.
-% \item All references need checking against the original papers. The 8 added on 21 Dec are checked.
-% \item References from the literature review (file \texttt{icml-comparable-papers-review.md}). Add to \texttt{refs.bib} and cite in the text: Ji 2026 (keystone neurons, ICML 2026), Ramasesh 2021, Gogoulou 2024, Peng 2026, Arora 2026, Han 2026, Prakash 2025, Kim 2026, AlKhamissi 2025, Masip 2026, Liu 2025 and Fang 2026. Dohare 2024, Tang 2024 and Nandan 2025 are already cited. Peng 2026 and Fang 2026 were not read in full and must be read before they are cited. Use them in four places: Related Work, the relatedness section (prior work finds non-monotonic and measure-dependent effects of task similarity), the Method (the norms for controls, seeds and intervals in comparable papers) and the Limitations.
-% \item Make the novelty claim stronger. Name the two closest works (Nandan 2025 and Ji 2026) in the Introduction and in Related Work, and state the three differences in plain sentences. (1) The models are trained continually on a sequence of languages, where theirs are trained once. (2) The measure is later learning after a lesion, where theirs is immediate inference. (3) The distance between tasks is varied. Rewrite the contributions list around these three points. Also answer the difference that cuts against us in the text: their neuron sets are tiny and our core is about half of a layer, so the dose-response result must be reported next to the claim. Add the multi-task comparison to the claim once it exists, since it separates the effect of switching from the effect of training on three languages.
-% \item State in the Method that cells from one model are not independent and that the unit is the model.
-% \item The AI Use Statement will be changed by the authors.
-% \item One author must be named as a reciprocal reviewer.
-% \item When the new results arrive, the main body has no spare room. Each added sentence needs a cut.
-% \end{itemize}
+\FloatBarrier
+\clearpage
+\section{PENDING TODO (internal, remove before submission)}
+
+Deadlines: abstract 14 Jan 2027, full paper 22 Jan 2027. The main body limit is 8 pages and the draft is at 8. This list follows the document ``Results design for the ICML paper'' (23 Dec 2026).
+
+\textbf{The rule.} Every result in the paper uses the same 48 models, with 3 seeds per language set, and one of two fixed protocols. No pilot model appears anywhere in the final paper. The one labelled exception is the model-size ablation, which uses its own models with the same seed count and protocol.
+
+\textbf{Models.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item Trained: 27 models. 2 one-language sets and 7 three-language continual sets, 3 seeds each, 30 phases, 31 checkpoints each.
+\item To train: 21 multi-task models. The same 7 three-language sets with mixed batches, 3 seeds each, checkpoints saved at the same step counts as the continual phases.
+\item Model-size ablation (exception): 2 extra widths (about a third of the current size, and two to three times larger), 3 sets from the Hindi ladder (one language, close, distant), 3 seeds, 18 models. Threshold calibrated per width on untrained models. Lesions sized as a quarter of a layer.
+\end{itemize}
+
+\textbf{Protocols.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item Full protocol: all 48 models, 7 checkpoints per model (after phases 4, 8, 12, 16, 20, 24, 28), 4 new languages, 1{,}500 steps. Used for the main lesion table only.
+\item Standard check: all 48 models, 2 checkpoints per model (after phases 20 and 28), 2 new languages (Indonesian, Turkish), 1{,}500 steps. Used for every other lesion experiment.
+\item Analyses without lesions (persistence, overlap, thresholds) use all checkpoints of all 48 models.
+\item Controls everywhere: equal-count random non-core neurons. In the standard check also activity-matched non-core neurons and three random samples per cell.
+\item Statistics everywhere: the unit is the model. Report the mean difference, its standard deviation over models, a 95\% interval and the number of models where the core is higher. Also mean and standard deviation over 3 seeds per set.
+\item Next-language and forgetting tests apply to the 21 continual models only.
+\end{itemize}
+
+\textbf{Results that already use the 27 trained models. Add the 21 multi-task models.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item Language sets, distances and chrF (Table~\ref{tab:sets}).
+\item Persistence of core and non-core, by layer, and core overlap across checkpoints.
+\item Persistence gap at four thresholds (Table~\ref{tab:tau}) and after activity matching (Table~\ref{tab:matched}). Take the 0.20 column of both from one run. They differ by up to 0.001 now.
+\item Main lesion table in loss and chrF, and the raw-loss appendix table (full protocol).
+\item Importance against language distance (figure). Add the multi-task models as a second series.
+\end{itemize}
+
+\textbf{Results on 9 models with one seed. Extend to all 48 models.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item Lesion at the strict threshold, lesion against matched neurons, encoder-only and decoder-only lesions (standard check).
+\item Persistence gap for each term of the score, per-neuron response statistics (checkpoints after phases 12, 20, 28), and the check that neuron matching is close to the identity.
+\end{itemize}
+
+\textbf{Results on pilot models. Redo on all 48 models or remove.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item Lesioning against freezing, and shuffle against re-initialisation (standard check).
+\item Recovery over 5{,}000 steps (one checkpoint after phase 28, Indonesian).
+\item Core size against threshold, untrained-model check and split-half check (checkpoint at initialisation and after phase 28, analysis only).
+\item Correlation heatmap (Figure~\ref{fig:corr}): redraw from two of the 48 models.
+\item Single-task and multi-task comparison (Section~\ref{sec:robust}): replace the single pilot multi-task model with the 21 new models.
+\end{itemize}
+
+\textbf{New results, on the same design.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item Intervals and model-level tests in every table. Already computed for the 27 trained models and not yet in the paper. New-language difference 2.49, 95\% interval 2.23 to 2.75, 27 of 27 models.
+\item Relative persistence gap next to the absolute gap. Already computed: 27\% for one language, 14\% to 24\% for three. Then decide the wording of result 3.
+\item Random-noise baseline for the persistence gap (checkpoints after phases 20 and 28). The pilot gave a relative gap of 20\% for noise and 14.7\% for continual switching.
+\item Three random samples of lesioned neurons (standard check).
+\item Dose-response inside the core: 32, 128 and 640 neurons, chosen at random and by highest connectivity (standard check).
+\item Zero and mean ablation of activations with no retraining, on trained languages.
+\item Encoder-only and decoder-only lesions on trained languages with no retraining. The pilot found the asymmetry in the decoder in this setting (2.1 times in the decoder, 1.1 times in the encoder).
+\item Dead units, weight norm and effective rank per phase.
+\item COMET next to chrF.
+\item Syntactic distance as an extra distance column. Already computed. It does not change the conclusion on relatedness.
+\item Number of independent directions spanned by core and non-core neurons, with size-matched groups.
+\item Model-size ablation (standard check and all checkpoints).
+\end{itemize}
+
+\textbf{Run list.} Estimates in GPU-hours, counting one H100-hour as one hour on the RTX 4090-class cards used so far. Nothing has been timed on an H100. Empire AI costs \$0.25 per H100-hour at Columbia's rate.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.04\textwidth}p{0.26\textwidth}p{0.48\textwidth}p{0.12\textwidth}@{}}
+\toprule
+Order & Block & What runs & GPU-hours \\
+\midrule
+0 & Timing test & One model alone and three at once on one H100 & under 1 \\
+1 & Multi-task training & 21 models, 30 phase-equivalents each & 245 \\
+2 & Standard checks on trained models & Strict threshold, matched control, encoder and decoder, per-neuron statistics, for seeds 2 and 3 & 45 \\
+3 & New lesion experiments & Three random samples, dose-response, freeze, re-initialise, on all 48 models & 140 \\
+4 & Recovery over 5{,}000 steps & All 48 models, one checkpoint, one language & 20 \\
+5 & Analyses without retraining & Zero and mean ablation, noise baseline, untrained and split-half checks, geometry, heatmaps, plasticity diagnostics, COMET & 45 \\
+6 & Multi-task analysis & Full protocol, persistence and standard checks on the 21 new models & 155 \\
+  & Overhead & Loading and restarts, about 20\% & 130 \\
+\midrule
+  & Total without the size ablation & about \$195 & about 780 \\
+7 & Model-size ablation & 18 models, training and analysis, with overhead & about 480 \\
+  & Total with the size ablation & about \$315 & about 1{,}260 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Blocks 2 to 5 can start on the 27 trained models while block 1 trains. With 4 GPUs the list without the size ablation takes about 8 days, and about 13 days with it.
+
+\textbf{Decisions needed before the runs.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item Include the model-size ablation or not.
+\item Standard check at 2 checkpoints and 2 languages, or the full 7 and 4 everywhere at about 7 times the cost of those blocks.
+\item Rerun recovery over 5{,}000 steps, or drop it from the paper.
+\item Rerun lesioning against freezing, or drop the claim that the core must stay plastic.
+\item Save all 31 multi-task checkpoints per model, or only 7.
+\item Empire AI details: GPU type and count, maximum job time, internet on compute nodes, storage quota, whose allocation.
+\end{itemize}
+
+\textbf{No compute needed, before 14 Jan.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item Author list and order. It cannot change after the abstract deadline.
+\item OpenReview profiles for every author. ICML suggests by 31 Dec.
+\item Whether the robot paper can be cited. The draft cites it in two sentences that can be removed.
+\item The term ``core''. ``Semantic core'' was suggested, but the checks do not show that these neurons carry meaning.
+\item All references need checking against the original papers. The 8 added on 21 Dec are checked.
+\item References from the literature review (file \texttt{icml-comparable-papers-review.md}). Add to \texttt{refs.bib} and cite in the text: Ji 2026 (keystone neurons, ICML 2026), Ramasesh 2021, Gogoulou 2024, Peng 2026, Arora 2026, Han 2026, Prakash 2025, Kim 2026, AlKhamissi 2025, Masip 2026, Liu 2025 and Fang 2026. Dohare 2024, Tang 2024 and Nandan 2025 are already cited. Peng 2026 and Fang 2026 were not read in full and must be read before they are cited. Use them in four places: Related Work, the relatedness section (prior work finds non-monotonic and measure-dependent effects of task similarity), the Method (the norms for controls, seeds and intervals in comparable papers) and the Limitations.
+\item Make the novelty claim stronger. Name the two closest works (Nandan 2025 and Ji 2026) in the Introduction and in Related Work, and state the three differences in plain sentences. (1) The models are trained continually on a sequence of languages, where theirs are trained once. (2) The measure is later learning after a lesion, where theirs is immediate inference. (3) The distance between tasks is varied. Rewrite the contributions list around these three points. Also answer the difference that cuts against us in the text: their neuron sets are tiny and our core is about half of a layer, so the dose-response result must be reported next to the claim. Add the multi-task comparison to the claim once it exists, since it separates the effect of switching from the effect of training on three languages.
+\item State in the Method that cells from one model are not independent and that the unit is the model.
+\item The AI Use Statement will be changed by the authors.
+\item One author must be named as a reciprocal reviewer.
+\item When the new results arrive, the main body has no spare room. Each added sentence needs a cut.
+\end{itemize}
 % ============================================================================================ end of the internal section
 
 \end{document}
