@@ -12,9 +12,18 @@
 
 \usepackage{xcolor}
 % Highlights counts of models, checkpoints and cells that will change when the remaining runs are done. To remove the highlights, redefine \tmp as \newcommand{\tmp}[1]{#1}.
-% Orange marks text and values that still come from the earlier (pilot) models. The text is already phrased as if the main models were used. Each orange value must be replaced after the reruns. To remove the marks, redefine \old as \newcommand{\old}[1]{#1}.
-\DeclareRobustCommand{\old}[1]{\begingroup\setlength{\fboxsep}{0.6pt}\colorbox{orange!45}{#1}\endgroup}
-\DeclareRobustCommand{\tmp}[1]{\begingroup\setlength{\fboxsep}{0.6pt}\colorbox{yellow}{#1}\endgroup}
+% COLOUR CODES (internal, remove before submission).
+%   yellow \tmp{...}  : a count of models, seeds, checkpoints or cells that will change with the remaining runs.
+%   orange \weak{...} : a weak or questionable result (for example one model, one seed, or values that still come from the earlier models).
+%   blue   \todo{...} : something that still has to be done.
+% To switch a colour off, redefine its macro as \renewcommand{\tmp}[1]{#1} (same for \weak and \todo).
+\makeatletter
+\newcommand{\hl@words}[2]{\begingroup\setlength{\fboxsep}{0.6pt}\def\hl@col{#1}\hl@next#2 \@nil\endgroup}
+\def\hl@next#1 #2\@nil{\colorbox{\hl@col}{#1}\if\relax\detokenize{#2}\relax\else\ \hl@next#2\@nil\fi}
+\DeclareRobustCommand{\tmp}[1]{\hl@words{yellow}{#1}}
+\DeclareRobustCommand{\weak}[1]{\hl@words{orange!45}{#1}}
+\DeclareRobustCommand{\todo}[1]{\hl@words{cyan!30}{#1}}
+\makeatother
 \begin{document}
 \twocolumn[
 \icmltitle{A Persistent Core of Co-Firing Neurons in\\Continually Trained Translation Transformers}
@@ -155,7 +164,7 @@ The results address three questions in order. Does a core exist and persist more
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{figs/persistence.pdf}
-\caption{Persistence of core and non-core neurons in the \tmp{27 models}, averaged over the 8 MLP layers. The two sets with Chinese and Arabic are shown as diverse sets. (a) Average over phase transitions, where each dot is one seed. The number beside each row is the size of the core in percent of the active neurons. (b) Persistence gap at every phase transition, with one line per language set (mean of 3 seeds). Three phases are one cycle through a set of three languages. Transitions before phase 4 were not computed.}\label{fig:pers}
+\caption{Persistence of core and non-core neurons in the \tmp{27 models}, averaged over the 8 MLP layers. The two sets with Chinese and Arabic are shown as diverse sets. (a) Average over phase transitions, where each dot is one seed. The number beside each row is the size of the core in percent of the active neurons. (b) Persistence gap at every phase transition, with one line per language set (mean of 3 seeds). Three phases are one cycle through a set of three languages. \todo{TODO: compute the transitions before phase 4.}}\label{fig:pers}
 \end{figure*}
 
 \subsection{Existence and persistence of the core}\label{sec:exist}
@@ -166,7 +175,7 @@ Every one of the \tmp{27 models} has one large correlated group in each of its 8
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{figs/corr_matrix.pdf}
-\caption{Correlation between the neurons of encoder layer 3 in two models after phase \old{40}, in the format of \citet{jhunjhunwala2026self}. (a) A model trained on Hindi only. (b) A model trained on Hindi, Chinese and Arabic in rotation. The neurons are reordered so that the core comes first, inside the box. Each cell is the mean absolute correlation over 8 by 8 neurons. The lower panels show the persistence of every neuron to the next phase, in the same order, with lines at the group means. \old{Values from earlier models, to be replaced.}}\label{fig:corr}
+\caption{Correlation between the neurons of encoder layer 3 in two models after phase \weak{40}, in the format of \citet{jhunjhunwala2026self}. (a) A model trained on Hindi only. (b) A model trained on Hindi, Chinese and Arabic in rotation. The neurons are reordered so that the core comes first, inside the box. Each cell is the mean absolute correlation over 8 by 8 neurons. The lower panels show the persistence of every neuron to the next phase, in the same order, with lines at the group means. \todo{TODO: rerun on the main models and replace these values.}}\label{fig:corr}
 \end{figure*}
 
 Core neurons persist more than non-core neurons in every model (Figure~\ref{fig:pers}a). In one-language models almost nothing changes between phases, and the two groups are close (0.95 against 0.93). In three-language models all neurons change more and the difference is larger, for example 0.73 against 0.64 in the Hindi, Gujarati, Punjabi models. The persistence gap is about 0.02 for one language and 0.06 to 0.09 for three languages (Table~\ref{tab:main}). It is present from the first cycles and remains for all \tmp{30 phases} (Figure~\ref{fig:pers}b). The larger gap partly reflects that all neurons change more when the model switches languages. Relative to the change of the other neurons, the core changes 27\% less in one-language models and 14\% to 24\% less in three-language models.
@@ -210,9 +219,9 @@ Spanish, Chinese, Arabic & 5.0 & 2.9 & 2.1 & 1.7 & $-1.9$ & $-1.0$ & 0.7 & 2.9 &
 
 \textbf{Encoder-only and decoder-only lesions.} We repeated the test with the lesion restricted to the four encoder layers or to the four decoder layers, in \tmp{9 models} \tmp{with one seed} per set (Table~\ref{tab:side}). The encoder lesion costs more than the decoder lesion in every case. Most of the importance of the core for learning a new language therefore lies in the encoder. Part of this is expected, because the English side transfers directly to a new target language while the decoder must adapt in any case. The core still costs more than random neurons on both sides. In the decoder, random neurons cost almost nothing and the core costs about five times more.
 
-\textbf{Freezing compared with lesioning.} Freezing the core does not slow later learning. We froze or re-initialised \old{half} of each layer (Appendix~\ref{app:trials}). Freezing costs \old{under 1\%} on the next language, and the core and the non-core neurons do not differ. Re-initialising the same neurons costs more for the core than for the non-core neurons in \old{every model}. The model therefore needs what these neurons already compute, and it does not need to change them.
+\textbf{Freezing compared with lesioning.} Freezing the core does not slow later learning. We froze or re-initialised \weak{half} of each layer (Appendix~\ref{app:trials}). Freezing costs \weak{\mbox{under 1\%}} on the next language, and the core and the non-core neurons do not differ. Re-initialising the same neurons costs more for the core than for the non-core neurons in \weak{every model}. The model therefore needs what these neurons already compute, and it does not need to change them.
 
-\textbf{Recovery with longer training.} The cost of a lesion is slower learning and not permanent damage. In the main experiment the cost of both lesions is highest near step 500 and falls by step 1{,}500 (Figure~\ref{fig:lesion}a). We also followed lesioned models for 5{,}000 steps on Indonesian (Figure~\ref{fig:recovery}, Appendix~\ref{app:trials}). The cost of the core lesion peaks at \old{4\% to 7\%} in the first few hundred steps and falls to \old{between 1\% and 2\%} by step 5{,}000, where it is still falling. The non-core lesion follows the same course at a lower level.
+\textbf{Recovery with longer training.} The cost of a lesion is slower learning and not permanent damage. In the main experiment the cost of both lesions is highest near step 500 and falls by step 1{,}500 (Figure~\ref{fig:lesion}a). We also followed lesioned models for 5{,}000 steps on Indonesian (Figure~\ref{fig:recovery}, Appendix~\ref{app:trials}). The cost of the core lesion peaks at \weak{\mbox{4\% to 7\%}} in the first few hundred steps and falls to \weak{\mbox{between 1\% and 2\%}} by step 5{,}000, where it is still falling. The non-core lesion follows the same course at a lower level.
 
 \subsection{Importance of the core and language relatedness}\label{sec:related}
 
@@ -228,7 +237,7 @@ Spanish, Chinese, Arabic & 5.0 & 2.9 & 2.1 & 1.7 & $-1.9$ & $-1.0$ & 0.7 & 2.9 &
 
 The two costs show why (Table~\ref{tab:main}). With more distant languages every lesion costs more, and the non-core cost rises faster than the core cost. In the Spanish ladder the non-core cost rises from 1.8\% to 2.9\% and the core cost from 3.9\% to 5.0\%. The ratio of the two costs therefore falls with distance in both ladders (Figure~\ref{fig:rel}c) and is highest in the one-language models. A possible explanation is that distant languages leave less of the network redundant, so that neurons outside the core carry more of what a new language needs.
 
-\textbf{Forgetting of the previous language.} One measure does grow with distance. After a core lesion the model forgets the previous language more than after a non-core lesion. This difference is about 1 point for the closest sets and about 3 points for the most distant sets (Figure~\ref{fig:rel}b). We examined eight measures against eight distances, so this single positive trend needs confirmation on new seeds.
+\textbf{Forgetting of the previous language.} One measure does grow with distance. After a core lesion the model forgets the previous language more than after a non-core lesion. This difference is about 1 point for the closest sets and about 3 points for the most distant sets (Figure~\ref{fig:rel}b). \weak{We examined eight measures against eight distances, so this single positive trend needs confirmation on new seeds.}
 
 \textbf{Distance of the new language.} We also asked whether the result depends on how far the new language is from the training languages (Figure~\ref{fig:rel}d). The four new languages belong to other families than every training language, so their URIEL genetic distance is 1 in every case, and we use the featural distance. The difference between the core cost and the non-core cost does not grow with this distance either (Spearman $\rho=-0.23$, $p=0.17$, \tmp{36 combinations} of language set and new language).
 
@@ -250,11 +259,11 @@ Core neurons are more active than non-core neurons, so activity could explain bo
 
 A one-language model differs from a continual model in two ways at once. It sees one task, and it never switches between tasks. A multi-task model trained on all languages mixed together \citep{caruana1997} sees every task but never switches, and so it separates the two differences.
 
-We trained multi-task models on the three-language sets, with the languages mixed in every batch. Table~\ref{tab:mt} places \old{one of them, trained on Hindi, Chinese and Arabic,} next to comparable models. Its persistence gap is \old{0.027}, which is close to the one-language model (\old{0.025}) and far from the continual models (\old{0.071 and 0.079}). This suggests that the persistence gap comes from switching between languages and not from knowing several languages. A large correlated group with a larger lesion cost exists in all four kinds of model, so the group itself is not specific to continual training.
+We trained multi-task models on the three-language sets, with the languages mixed in every batch. Table~\ref{tab:mt} places \weak{one of them, trained on Hindi, Chinese and Arabic,} next to comparable models. Its persistence gap is \weak{0.027}, which is close to the one-language model (\weak{0.025}) and far from the continual models (\weak{0.071 and 0.079}). \weak{This suggests that the persistence gap comes from switching between languages and not from knowing several languages.} \todo{TODO: multi-task models for every set, not yet agreed.} A large correlated group with a larger lesion cost exists in all four kinds of model, so the group itself is not specific to continual training.
 
 \begin{table}[!t]
 \centering\small
-\caption{A multi-task model next to comparable models. The lesion column gives the immediate loss increase for the core lesion and for the non-core lesion. \old{Values from earlier models, to be replaced.}}\label{tab:mt}
+\caption{A multi-task model next to comparable models. The lesion column gives the immediate loss increase for the core lesion and for the non-core lesion. \todo{TODO: rerun on the main models and replace these values.}}\label{tab:mt}
 \begin{tabular}{@{}lccc@{}}
 \toprule
 Model & Core size & Pers.\ gap & Lesion \\
@@ -275,7 +284,7 @@ Training stops at \tmp{30 phases}, which is \tmp{10 cycles} through a set of thr
 
 We trained translation transformers on several languages in rotation and asked whether a stable part appears and whether later learning depends on it. Three findings hold in \tmp{all 27 models}. Each MLP layer contains a large group of correlated neurons, the core. The core changes less between training phases than the other neurons, and the absolute difference is three to four times larger in models that switch between languages than in models trained on one language. Later learning also depends more on the core, since lesioning it slows the learning of a new language about twice as much as lesioning the same number of other neurons. This holds in cross-entropy and in chrF, and at a stricter threshold.
 
-The evidence shows where the core matters but not yet why. Most of the lesion effect lies in the encoder, which reads the same English input for every language, and core neurons depend more on the current token. The core therefore appears to carry low-level processing that all tasks share. Distant languages make the whole network more important, and not the core in particular. \old{The comparison with multi-task training rests on one model and is the weakest evidence.}
+The evidence shows where the core matters but not yet why. Most of the lesion effect lies in the encoder, which reads the same English input for every language, and core neurons depend more on the current token. The core therefore appears to carry low-level processing that all tasks share. Distant languages make the whole network more important, and not the core in particular. \weak{The comparison with multi-task training rests on one model and is the weakest evidence.}
 
 \section*{AI Use Statement}
 % TO CONFIRM BY THE AUTHORS BEFORE SUBMISSION, against the ICML 2027 Generative AI Policy for Authors.
@@ -331,7 +340,7 @@ Figure~\ref{fig:tau} shows how the size of the largest correlated group depends 
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.75\textwidth]{figs/threshold.pdf}
-\caption{(a) Size of the largest correlated group against the threshold, for trained and untrained models (mean of 8 layers). The dotted line marks $\tau=0.2$. \old{Panel (a) uses earlier models and will be replaced.} (b) Persistence gap at four thresholds in the \tmp{27 models}. The bars show the spread over models.}\label{fig:tau}
+\caption{(a) Size of the largest correlated group against the threshold, for trained and untrained models (mean of 8 layers). The dotted line marks $\tau=0.2$. \todo{TODO: redo panel (a) on the main models.} (b) Persistence gap at four thresholds in the \tmp{27 models}. The bars show the spread over models.}\label{fig:tau}
 \end{figure}
 
 \begin{table}[h]
@@ -359,13 +368,13 @@ Core size (range over sets) & 81 to 87\% & 47 to 58\% & 22 to 31\% & 7 to 13\% \
 \FloatBarrier
 \section{Lesion and Freeze Trials}\label{app:trials}
 
-\old{These trials use 13 models. Four are trained on Hindi only, five on Hindi, Gujarati, Punjabi, and four on Hindi, Chinese, Arabic.} \old{Half} of each MLP layer is re-initialised or frozen, once for core neurons and once for the same number of non-core neurons. Table~\ref{tab:trials} reports the lesion cost $c$ after 1{,}000 training steps. For the new language, the cost is averaged from step 100 to step 1{,}500. Figure~\ref{fig:recovery} follows the cost of the re-initialisation lesion over 5{,}000 training steps.
+\weak{These trials use 13 models. Four are trained on Hindi only, five on Hindi, Gujarati, Punjabi, and four on Hindi, Chinese, Arabic.} \weak{Half} of each MLP layer is re-initialised or frozen, once for core neurons and once for the same number of non-core neurons. Table~\ref{tab:trials} reports the lesion cost $c$ after 1{,}000 training steps. For the new language, the cost is averaged from step 100 to step 1{,}500. Figure~\ref{fig:recovery} follows the cost of the re-initialisation lesion over 5{,}000 training steps.
 
-We repeated the new-language trial with shuffling in place of re-initialisation. The core still costs more in \old{all 13 models}. The costs $c_{\text{core}}$ and $c_{\text{non}}$ are \old{11.5 and 5.8} for Hindi only, \old{12.5 and 7.2} for Hindi, Gujarati, Punjabi, and \old{16.8 and 10.2} for Hindi, Chinese, Arabic. The non-core costs are far from zero, so non-core neurons also contribute to learning.
+We repeated the new-language trial with shuffling in place of re-initialisation. The core still costs more in \weak{all 13 models}. The costs $c_{\text{core}}$ and $c_{\text{non}}$ are \weak{11.5 and 5.8} for Hindi only, \weak{12.5 and 7.2} for Hindi, Gujarati, Punjabi, and \weak{16.8 and 10.2} for Hindi, Chinese, Arabic. The non-core costs are far from zero, so non-core neurons also contribute to learning.
 
 \begin{table}[h]
 \centering\small
-\caption{Lesion cost in percent. Each entry gives $c_{\text{core}}$ and then $c_{\text{non}}$. \old{Values from earlier models, to be replaced.}}\label{tab:trials}
+\caption{Lesion cost in percent. Each entry gives $c_{\text{core}}$ and then $c_{\text{non}}$. \todo{TODO: rerun on the main models and replace these values.}}\label{tab:trials}
 \begin{tabular}{lccc}
 \toprule
 Trial & Hindi only & Hindi, Gujarati, Punjabi & Hindi, Chinese, Arabic \\
@@ -384,7 +393,7 @@ Freeze, then same language & $-0.9$ / $-0.8$ & $-0.6$ / $-0.6$ & $-0.6$ / $-0.5$
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.8\textwidth]{figs/recovery.pdf}
-\caption{Lesion cost $c$ on a new language (Indonesian) at each training step after re-initialising \old{half} of each MLP layer. The bands cover the middle half of the checkpoints. \old{Values from earlier models, to be replaced.}}\label{fig:recovery}
+\caption{Lesion cost $c$ on a new language (Indonesian) at each training step after re-initialising \weak{half} of each MLP layer. The bands cover the middle half of the checkpoints. \todo{TODO: rerun on the main models and replace these values.}}\label{fig:recovery}
 \end{figure}
 
 \FloatBarrier
@@ -681,7 +690,7 @@ Blocks 2 to 5 can start on the 27 trained models while block 1 trains. With 4 GP
 \item To clarify with Adi: ``core task delta relative to average persistence'' for the relatedness section.
 \item Figure comments, applied on 26 Dec from saved results: recovery curves and the cost per language set in the main text (Figure~\ref{fig:lesion}), the distance of the new language from the training languages (Figure~\ref{fig:rel}d), Figure~\ref{fig:pers} (diverse sets, phase axis from 0, core size per set, legend moved) and Figure~\ref{fig:corr} in the format of the robot paper (one-language model next to a continual model).
 \item Figure comments still open: persistence for the transitions before phase 4 was not computed and needs a short GPU job, Figure~\ref{fig:corr} still uses pilot models, and Table~\ref{tab:layers} should report one example set.
-\item Counts of models, checkpoints and cells that will change are highlighted in yellow with the macro \texttt{\textbackslash tmp}. The word pilot is removed from the paper, and the text is phrased as if every result came from the main models. Text and values that still come from the earlier pilot models are marked in orange with the macro \texttt{\textbackslash old}: the correlation maps, the freezing and re-initialisation trials, the recovery over 5{,}000 steps, panel (a) of the threshold figure and the multi-task comparison. Each must be rerun and replaced before submission. The untrained-model result (95\% of a layer at the default threshold) is already confirmed in the 27 main models.
+\item Colour codes in the paper: \tmp{yellow} is a count of models, seeds, checkpoints or cells that will change, \weak{orange} is a weak or questionable result, and \todo{blue} is something still to do. The word pilot is removed from the paper, and the text is phrased as if every result came from the main models. Values that still come from the earlier pilot models are orange, with a blue note in the caption: the correlation maps, the freezing and re-initialisation trials, the recovery over 5{,}000 steps, panel (a) of the threshold figure and the multi-task comparison. Each must be rerun and replaced before submission. The untrained-model result (95\% of a layer at the default threshold) is already confirmed in the 27 main models.
 \end{itemize}
 
 \textbf{No compute needed, before 14 Jan.}
