@@ -58,7 +58,7 @@ Our contributions are the following.
 \item A comparison of single-task, multi-task and continual training. The core appears under all three, and continual training makes the absolute persistence difference three to four times larger (Section~\ref{sec:paradigm}).
 \item A first description of the core. Its importance lies mostly in the encoder, its neurons depend more on the current token than other neurons do, and about two thirds of its neurons remain in the core over the whole of training (Sections~\ref{sec:exist} and \ref{sec:lesion}, Appendix~\ref{app:layers}).
 \item Robustness analyses that cover the correlation threshold and lesions against neurons matched on activity and weight norm (Section~\ref{sec:robust}).
-\item A negative result. Across two series of language sets ordered by distance, the importance of the core does not rise with language distance (Section~\ref{sec:related}).
+\item A negative result. Across two series of language sets ordered by distance, the importance of the core does not rise with language distance (Section~\ref{sec:related}, Appendix~\ref{app:related}).
 \end{itemize}
 
 \section{Related Work}
@@ -252,19 +252,7 @@ A one-language model differs from a continual model in two ways at once. It sees
 
 \subsection{Importance of the core and language relatedness}\label{sec:related}
 
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=\textwidth]{figs/relatedness.pdf}
-\caption{Importance of the core against language distance. (a) to (c) Each point is one three-language model, plotted against the token distance between its training languages. Lines join the means of the sets, and dashed lines mark the one-language model with the same first language. (d) Each point is one language set and one new language (mean of 3 seeds), plotted against the URIEL featural distance of the new language from the training languages.}\label{fig:rel}
-\end{figure*}
-
-\textbf{Language distance among three-language sets.} Translation gives a measurable distance between tasks, and we expected the core to matter more when the languages of a model are less related. Our measure is the difference between the core cost and the non-core cost on a new language (the column diff.\ in Table~\ref{tab:main}). This difference does not grow as the languages become less related. It falls with distance in the Hindi ladder (Spearman $\rho=-0.84$, $p=0.004$, \tmp{9 models}) and shows no trend in the Spanish ladder ($\rho=-0.02$, Figure~\ref{fig:rel}a). The sets do differ strongly in how much their languages disturb each other. By the end of training, chrF on Hindi has fallen from 52 to 28 when Hindi is trained with Marathi and Nepali, and from 51 to 6 when it is trained with Chinese and Arabic (Table~\ref{tab:sets}). The importance of the core does not follow this difference.
-
-With more distant languages every lesion costs more, and the non-core cost rises faster than the core cost (Table~\ref{tab:main}). The ratio of the two costs therefore falls with distance in both ladders (Figure~\ref{fig:rel}c).
-
-\textbf{Forgetting of the previous language.} One measure does grow with distance. After a core lesion the model forgets the previous language more than after a non-core lesion. This difference is about 1 point for the closest sets and about 3 points for the most distant sets (Figure~\ref{fig:rel}b). \weak{We examined eight measures against eight distances, so this single positive trend needs confirmation on new seeds.}
-
-\textbf{Distance of the new language.} The result is the same when the distance is measured from the new language to the training languages (Figure~\ref{fig:rel}d). The difference between the core cost and the non-core cost does not grow with the URIEL featural distance (Spearman $\rho=-0.23$, $p=0.17$, \tmp{36 combinations} of language set and new language).
+Translation gives a measurable distance between tasks, and we expected the core to matter more when the languages of a model are less related. The nine language sets form two ladders that go from close languages to unrelated ones (Table~\ref{tab:sets}). The core is found in every set, and the lesion result holds in every set. The importance of the core does not grow with distance. The difference between the core cost and the non-core cost on a new language falls with distance in the Hindi ladder and shows no trend in the Spanish ladder. The same holds for the distance of the new language from the training languages (Appendix~\ref{app:related}). With more distant languages every lesion costs more, and the non-core cost rises faster than the core cost, so the ratio of the two costs falls. Distant languages therefore make the whole network more important, and not the core in particular.
 
 \section{Robustness to Threshold and Activity}\label{sec:robust}
 
@@ -308,7 +296,7 @@ This paper studies the internal structure of small translation models under cont
 {\Large\bfseries Appendix}
 \end{center}
 
-The appendix has seven parts. Appendix~\ref{app:config} lists the experimental configuration. Appendix~\ref{app:tau} gives the threshold analysis. Appendix~\ref{app:trials} reports the lesion and freeze trials. Appendix~\ref{app:layers} gives the results by layer and after matching on activity. Appendix~\ref{app:v20} reports the checks on the lesion effect and on the persistence score. Appendix~\ref{app:chrf} gives the main experiment in raw loss and chrF. Appendix~\ref{app:mech} reports the encoder-only and decoder-only lesions and the per-neuron statistics.
+The appendix has eight parts. Appendix~\ref{app:config} lists the experimental configuration. Appendix~\ref{app:tau} gives the threshold analysis. Appendix~\ref{app:trials} reports the lesion and freeze trials. Appendix~\ref{app:layers} gives the results by layer and after matching on activity. Appendix~\ref{app:v20} reports the checks on the lesion effect and on the persistence score. Appendix~\ref{app:chrf} gives the main experiment in raw loss and chrF. Appendix~\ref{app:mech} reports the encoder-only and decoder-only lesions and the per-neuron statistics. Appendix~\ref{app:related} gives the details on language distance.
 
 \section{Experimental Configuration}\label{app:config}
 
@@ -586,6 +574,25 @@ Script specificity of direct output effect & decoder & three & 0.332 & 0.308 & $
 \end{tabular}
 \end{table}
 
+\FloatBarrier
+\section{Importance of the Core and Language Distance}\label{app:related}
+
+This appendix gives the details behind Section~\ref{sec:related}. Our measure is the difference between the core cost and the non-core cost on a new language (the column diff.\ in Table~\ref{tab:main}).
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=\textwidth]{figs/relatedness.pdf}
+\caption{Importance of the core against language distance. (a) to (c) Each point is one three-language model, plotted against the token distance between its training languages. Lines join the means of the sets, and dashed lines mark the one-language model with the same first language. (d) Each point is one language set and one new language (mean of 3 seeds), plotted against the URIEL featural distance of the new language from the training languages.}\label{fig:rel}
+\end{figure*}
+
+\textbf{Language distance among three-language sets.} The difference does not grow as the languages become less related. It falls with distance in the Hindi ladder (Spearman $\rho=-0.84$, $p=0.004$, \tmp{9 models}) and shows no trend in the Spanish ladder ($\rho=-0.02$, Figure~\ref{fig:rel}a). The sets do differ strongly in how much their languages disturb each other. By the end of training, chrF on Hindi has fallen from 52 to 28 when Hindi is trained with Marathi and Nepali, and from 51 to 6 when it is trained with Chinese and Arabic (Table~\ref{tab:sets}). The importance of the core does not follow this difference.
+
+\textbf{Core cost and non-core cost.} With more distant languages every lesion costs more, and the non-core cost rises faster than the core cost (Table~\ref{tab:main}). In the Spanish ladder the non-core cost rises from 1.8\% to 2.9\% and the core cost from 3.9\% to 5.0\%. The ratio of the two costs therefore falls with distance in both ladders (Figure~\ref{fig:rel}c) and is highest in the one-language models. A possible explanation is that distant languages leave less of the network redundant, so that neurons outside the core carry more of what a new language needs.
+
+\textbf{Forgetting of the previous language.} One measure does grow with distance. After a core lesion the model forgets the previous language more than after a non-core lesion. This difference is about 1 point for the closest sets and about 3 points for the most distant sets (Figure~\ref{fig:rel}b). \weak{We examined eight measures against eight distances, so this single positive trend needs confirmation on new seeds.}
+
+\textbf{Distance of the new language.} We also asked whether the result depends on how far the new language is from the training languages (Figure~\ref{fig:rel}d). The four new languages belong to other families than every training language, so their URIEL genetic distance is 1 in every case, and we use the featural distance. The difference between the core cost and the non-core cost does not grow with this distance either (Spearman $\rho=-0.23$, $p=0.17$, \tmp{36 combinations} of language set and new language).
+
 % The internal PENDING TODO section is active below. Remove it before submission.
 % ============================================================================================
 % INTERNAL: PENDING TODO. REMOVE THIS WHOLE SECTION BEFORE SUBMISSION (it is not anonymous-safe and is not part of the paper).
@@ -690,7 +697,7 @@ Blocks 2 to 5 can start on the 27 trained models while block 1 trains. With 4 GP
 \item Empire AI details: GPU type and count, maximum job time, internet on compute nodes, storage quota, whose allocation.
 \end{itemize}
 
-\textbf{Framing (28 Dec).} The paper now presents the diagnostic as independent of the kind of training. The title no longer says continual. The abstract, the introduction and the conclusion lead with the result that a core appears under single-task, multi-task and continual training, and that continual training is where it stands out most. Section~\ref{sec:paradigm} is new and holds the comparison of the three kinds of training. The relatedness result is shorter and comes last. Open points for this framing: how the robot paper can be cited, a comparison with a standard importance score, and the multi-task models for the main set.
+\textbf{Framing (28 Dec).} The paper now presents the diagnostic as independent of the kind of training. The title no longer says continual. The abstract, the introduction and the conclusion lead with the result that a core appears under single-task, multi-task and continual training, and that continual training is where it stands out most. Section~\ref{sec:paradigm} is new and holds the comparison of the three kinds of training. The relatedness result is one paragraph in the main text, and its figure and details are in Appendix~\ref{app:related}. This leaves about half a page free in the main text. Open points for this framing: how the robot paper can be cited, a comparison with a standard importance score, and the multi-task models for the main set.
 
 \textbf{Comments from Adi on the draft (23 Dec).} The writing comments were applied on 26 Dec (shorter abstract, fewer numbers in the text, lesion cost in plain words, freezing separated from lesions, shorter Sections 5.3 and 6). The following are open.
 \begin{itemize}\setlength\itemsep{0pt}
