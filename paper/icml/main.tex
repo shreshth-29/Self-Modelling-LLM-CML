@@ -8,7 +8,7 @@
 \usepackage{hyperref}
 \usepackage{placeins}
 \usepackage{icml2027}
-\icmltitlerunning{A Persistent Core of Co-Firing Neurons in Continual Translation Models}
+\icmltitlerunning{A Persistent Core of Co-Firing Neurons in Translation Transformers}
 
 \usepackage{xcolor}
 % Highlights counts of models, checkpoints and cells that will change when the remaining runs are done. To remove the highlights, redefine \tmp as \newcommand{\tmp}[1]{#1}.
@@ -26,7 +26,7 @@
 \makeatother
 \begin{document}
 \twocolumn[
-\icmltitle{A Persistent Core of Co-Firing Neurons in\\Continually Trained Translation Transformers}
+\icmltitle{A Persistent Core of Co-Firing Neurons in\\Translation Transformers}
 \begin{icmlauthorlist}
 \icmlauthor{Anonymous Author}{inst}
 \end{icmlauthorlist}
@@ -38,31 +38,34 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-Continual learning requires a network to change for each new task and to keep what it already knows. We ask whether a stable part appears by itself when nothing is protected by design. We train encoder-decoder translation transformers from scratch on one language at a time in rotation. In each MLP layer we define the \emph{core} as the largest group of neurons with correlated activations, and we compare it with the other neurons of the same layer. Four results hold across language sets and seeds. (1) Core neurons change less between training phases than other neurons. (2) After a lesion of the core, the model learns a new language more slowly, and the loss rises about twice as much as after a lesion of the same number of other neurons. Most of this effect comes from the encoder. (3) The absolute persistence difference is three to four times larger when the model switches between languages than when it trains on one language. (4) Contrary to our hypothesis, the core does not become more important as the languages become less related.
+A trained network does not use all of its neurons in the same way. We study a simple diagnostic for the neurons that matter most. In each MLP layer we define the \emph{core} as the largest group of neurons with correlated activations. We compare the core with the other neurons of the same layer by how much each group changes during training and by how much later learning suffers when each group is lesioned. We apply the diagnostic to encoder-decoder translation transformers trained from scratch on one language, on three languages in rotation, \weak{and on three languages mixed in every batch}. Four results follow. (1) A core appears under every kind of training. (2) Core neurons change less between training phases than other neurons. (3) After a lesion of the core, the model learns a new language more slowly, and the loss rises about twice as much as after a lesion of the same number of other neurons. This holds for models trained on one language as much as for models trained continually. (4) Continual training is where the core stands out most. The absolute persistence difference is three to four times larger when the model switches between languages. The core does not become more important as the languages become less related.
 \end{abstract}
 
 \section{Introduction}
 
-Continual learning asks a network to learn tasks one after another. Plain training forgets earlier tasks \citep{mccloskey1989}, and long training on changing data can remove the ability to learn at all \citep{dohare2024}. Most methods respond by protecting some part of the network by design. Some penalise important weights for moving \citep{kirkpatrick2017}, and others reserve a sub-network for each task \citep{mallya2018}.
+A trained network does not use all of its neurons in the same way, and finding the neurons that matter most is a common goal of network analysis \citep{morcos2018,bau2019}. The question is of particular interest in continual learning, where a network learns tasks one after another. Most methods respond by protecting some part of the network by design. Some penalise important weights for moving \citep{kirkpatrick2017}, and others reserve a sub-network for each task \citep{mallya2018}.
 
-We ask a descriptive question instead. When a network is trained continually with no protection at all, does a stable part appear by itself, and does later learning depend on that part? A recent study of legged robots reports such a stable sub-network under alternating locomotion tasks \citep{jhunjhunwala2026self}. We study the question in machine translation, where the similarity between tasks can be measured and varied.
+We ask a descriptive question instead. With no protection at all, does a stable part appear by itself, does later learning depend on that part, and does this require a particular kind of training? A recent study of legged robots reports such a stable sub-network under alternating locomotion tasks \citep{jhunjhunwala2026self}. We apply the same kind of diagnostic to machine translation and to three kinds of training.
 
-Our models translate English into other languages. A model trains on Hindi until its validation loss stops improving, then on Marathi, then on Nepali, then on Hindi again, and so on. Each language is a task. The tasks share the English input, general translation ability, and sometimes a script. Languages also come with a measurable notion of how related two tasks are. Spanish and Portuguese are close, and Spanish and Chinese are not. We use this to test a specific hypothesis. A model that switches between very different tasks should rely more on a stable shared part than a model that switches between similar tasks. If this is true, the stable part should matter more when the languages of a model are less related.
+Our models translate English into other languages. A single-task model trains on one language. A continual model trains on one language until its validation loss stops improving, then on a second, then on a third, then on the first again, and so on. A multi-task model trains on the same three languages mixed in every batch. The diagnostic is the same in all three cases. In each MLP layer we find the largest group of neurons with correlated activations, which we call the core. We then measure how much the core and the other neurons change between checkpoints, and how much the learning of a new language slows down when each group is lesioned.
+
+The main result is that the diagnostic does not depend on the kind of training. A core appears in every model, it changes less than the other neurons, and later learning depends on it about twice as much. This is as true for a model trained on one language as for a model trained continually. Continual training is the setting in which the core stands out most, because all neurons change more when the model switches languages and the core changes less than the rest. Translation also provides a measurable distance between tasks. We use it to test whether the core matters more when the languages of a model are less related, and it does not.
 
 Our contributions are the following.
 \begin{itemize}\setlength\itemsep{0pt}
-\item A definition of a \emph{core} of MLP neurons from activation correlations, a persistence score, and a measure of importance based on lesions of equal size and held-out cross-entropy (Section~\ref{sec:method}).
-\item Evidence from \tmp{27 models and 837 checkpoints} that the core persists more than other neurons, that lesioning it costs about twice as much as lesioning other neurons, and that the absolute persistence difference is three to four times larger under language switching than under single-language training (Sections~\ref{sec:exist} and \ref{sec:lesion}).
+\item A diagnostic for a \emph{core} of MLP neurons. It consists of a definition from activation correlations, a persistence score, and a measure of importance based on lesions of equal size and held-out cross-entropy (Section~\ref{sec:method}).
+\item Evidence from \tmp{27 models and 837 checkpoints} that the core persists more than other neurons and that lesioning it costs about twice as much as lesioning other neurons (Sections~\ref{sec:exist} and \ref{sec:lesion}).
+\item A comparison of single-task, multi-task and continual training. The core appears under all three, and continual training makes the absolute persistence difference three to four times larger (Section~\ref{sec:paradigm}).
 \item A first description of the core. Its importance lies mostly in the encoder, its neurons depend more on the current token than other neurons do, and about two thirds of its neurons remain in the core over the whole of training (Sections~\ref{sec:exist} and \ref{sec:lesion}, Appendix~\ref{app:layers}).
+\item Robustness analyses that cover the correlation threshold and lesions against neurons matched on activity and weight norm (Section~\ref{sec:robust}).
 \item A negative result. Across two series of language sets ordered by distance, the importance of the core does not rise with language distance (Section~\ref{sec:related}).
-\item Robustness analyses that cover the correlation threshold, lesions against neurons matched on activity and weight norm, and a multi-task baseline next to the single-task baseline (Section~\ref{sec:robust}).
 \end{itemize}
 
 \section{Related Work}
 
 \textbf{Continual learning.} Forgetting under sequential training has long been known \citep{mccloskey1989}, and regularisation methods protect important weights against it \citep{kirkpatrick2017}. Forgetting is commonly measured as the change in performance on earlier tasks after later tasks are learned \citep{lopezpaz2017}. Loss of plasticity is the opposite failure \citep{dohare2024}. We apply none of these methods and study what plain training produces.
 
-\textbf{Sub-networks and stable neurons.} Several continual learning methods assign a sub-network to each task. The sub-network can be found by pruning \citep{mallya2018}, by learned masks \citep{serra2018,kang2022}, or by masks on a fixed random network \citep{wortsman2020}. These methods create the sub-networks by design. Other work finds groups of neurons after ordinary training. In multilingual models, sub-networks can be assigned to individual language pairs \citep{lin2021lass}, and analyses find sub-networks that are similar across languages \citep{foroutan2022} as well as neurons that are specific to one language \citep{tang2024}. In GPT-2, a small share of neurons have correlated activations across models trained from different seeds \citep{gurnee2024}. These neurons are stable across training checkpoints and have a large effect on the loss when ablated \citep{nandan2025}. The closest work to ours reports a persistent sub-network in a robot policy trained on alternating tasks \citep{jhunjhunwala2026self}. We ask a similar question for translation models, add a measure of the distance between tasks, and compare the stable group with the rest of the same layer.
+\textbf{Sub-networks and stable neurons.} Several continual learning methods assign a sub-network to each task. The sub-network can be found by pruning \citep{mallya2018}, by learned masks \citep{serra2018,kang2022}, or by masks on a fixed random network \citep{wortsman2020}. These methods create the sub-networks by design. Other work finds groups of neurons after ordinary training. In multilingual models, sub-networks can be assigned to individual language pairs \citep{lin2021lass}, and analyses find sub-networks that are similar across languages \citep{foroutan2022} as well as neurons that are specific to one language \citep{tang2024}. In GPT-2, a small share of neurons have correlated activations across models trained from different seeds \citep{gurnee2024}. These neurons are stable across training checkpoints and have a large effect on the loss when ablated \citep{nandan2025}. The closest work to ours reports a persistent sub-network in a robot policy trained on alternating tasks \citep{jhunjhunwala2026self}. We apply a similar diagnostic to translation models, compare three kinds of training, and add a measure of the distance between tasks.
 
 \textbf{Analysis and ablation of neurons.} \citet{li2016convergent} introduced the use of activation correlations to compare and match neurons across networks. We use the same one-to-one matching across checkpoints of one network. Ablation is the standard test of whether a unit matters. The change in a task metric is measured after neurons \citep{morcos2018,bau2019,dalvi2019} or attention heads \citep{michel2019} are removed. Standard controls compare against randomly chosen units and against shuffled or re-initialised weights that keep the weight distribution \citep{frankle2019,zhou2019}. Thresholding a correlation matrix to obtain a graph and reading off its groups is common in the analysis of gene co-expression networks \citep{zhang2005wgcna}.
 
@@ -83,6 +86,8 @@ Table~\ref{tab:config} in Appendix~\ref{app:config} lists the full configuration
 \textbf{Continual protocol.} Training is divided into \emph{phases}. In one phase the model trains on one language until its validation loss stops improving. The stopping rule is an improvement of less than 0.5\% between two consecutive windows of four evaluations. A learning-rate cooldown follows. The next phase uses the next language of the set. With three languages, \tmp{30 phases} are \tmp{10 full cycles} through the set. A one-language model trains for \tmp{30 phases} on the same language with the same schedule. A checkpoint is saved at initialisation and after every phase, which gives \tmp{31 checkpoints} per model.
 
 \textbf{Language sets and seeds.} Table~\ref{tab:sets} lists the nine language sets. They form two series, which we call ladders. Each ladder goes from one language to three closely related languages and then to three unrelated languages, and every set of a ladder starts with the same language. Each set is trained with 3 random seeds that change the initialisation and the data order. This gives \tmp{27 models and 837 checkpoints}. Four further languages from four different families (Indonesian, Turkish, Finnish and Korean) are never used in training. They serve as new tasks in the lesion experiments.
+
+\textbf{Multi-task models.} A multi-task model trains on the three languages of a set mixed in every batch \citep{caruana1997}. It sees every language and never switches between them. \todo{TODO: describe the multi-task runs once they are agreed.}
 
 \begin{table*}[!t]
 \centering\small
@@ -159,7 +164,7 @@ Values are averaged over the tested checkpoints of a model and then over the 3 s
 
 \section{Results}
 
-The results address three questions in order. Does a core exist and persist more than other neurons (Section~\ref{sec:exist})? Does later learning depend on it more than on other neurons (Section~\ref{sec:lesion})? Does this dependence grow as the languages become less related (Section~\ref{sec:related})?
+The results address four questions in order. Does a core exist and persist more than other neurons (Section~\ref{sec:exist})? Does later learning depend on it more than on other neurons (Section~\ref{sec:lesion})? Do these results depend on the kind of training (Section~\ref{sec:paradigm})? Does the dependence grow as the languages become less related (Section~\ref{sec:related})?
 
 \begin{figure*}[!t]
 \centering
@@ -178,11 +183,11 @@ Every one of the \tmp{27 models} has one large correlated group in each of its 8
 \caption{Correlation between the neurons of encoder layer 3 in two models after phase \weak{40}, in the format of \citet{jhunjhunwala2026self}. (a) A model trained on Hindi only. (b) A model trained on Hindi, Chinese and Arabic in rotation. The neurons are reordered so that the core comes first, inside the box. Each cell is the mean absolute correlation over 8 by 8 neurons. The lower panels show the persistence of every neuron to the next phase, in the same order, with lines at the group means. \todo{TODO: rerun on the main models and replace these values.}}\label{fig:corr}
 \end{figure*}
 
-Core neurons persist more than non-core neurons in every model (Figure~\ref{fig:pers}a). In one-language models almost nothing changes between phases, and the two groups are close (0.95 against 0.93). In three-language models all neurons change more and the difference is larger, for example 0.73 against 0.64 in the Hindi, Gujarati, Punjabi models. The persistence gap is about 0.02 for one language and 0.06 to 0.09 for three languages (Table~\ref{tab:main}). It is present from the first cycles and remains for all \tmp{30 phases} (Figure~\ref{fig:pers}b). The larger gap partly reflects that all neurons change more when the model switches languages. Relative to the change of the other neurons, the core changes 27\% less in one-language models and 14\% to 24\% less in three-language models.
+Core neurons persist more than non-core neurons in every model (Figure~\ref{fig:pers}a). In one-language models almost nothing changes between phases, and the two groups are close (0.95 against 0.93). In three-language models all neurons change more and the difference is larger, for example 0.73 against 0.64 in the Hindi, Gujarati, Punjabi models. The persistence gap is about 0.02 for one language and 0.06 to 0.09 for three languages (Table~\ref{tab:main}). It is present from the first cycles and remains for all \tmp{30 phases} (Figure~\ref{fig:pers}b).
 
 \textbf{Persistence by layer.} The gap is positive in every layer. In three-language models it is largest in the upper encoder layers and smaller in the decoder (Table~\ref{tab:layers}). The encoder as a whole also changes much less between phases than the decoder. The stable group therefore stands out most in the encoder, which reads English in every task.
 
-\textbf{Response properties of core neurons.} We compared core and non-core neurons of similar activity in \tmp{9 models} (\tmp{one seed per set}, Appendix~\ref{app:mech}). The identity of the current token explains more of the activity of core neurons than of other neurons (34\% of the variance against 27\% in encoder layers of three-language models). Decoder core neurons are not more general across languages. Core neurons therefore depend more on the token than on the sentence.
+\textbf{Response properties of core neurons.} In \tmp{9 models} (\tmp{one seed per set}, Appendix~\ref{app:mech}), the identity of the current token explains more of the activity of core neurons than of other neurons of similar activity. Decoder core neurons are not more general across languages. Core neurons therefore depend more on the token than on the sentence.
 
 \subsection{Importance of the core in lesion experiments}\label{sec:lesion}
 
@@ -217,11 +222,33 @@ Spanish, Chinese, Arabic & 5.0 & 2.9 & 2.1 & 1.7 & $-1.9$ & $-1.0$ & 0.7 & 2.9 &
 
 \textbf{Main lesion experiment.} In this experiment we lesion a checkpoint, train it on a language that the model has never seen, and measure the loss on that language during this training. The comparison is always with the same checkpoint trained in the same way without a lesion. Figure~\ref{fig:lesion} and Table~\ref{tab:main} give the result for the \tmp{27 models}. In every set the core lesion costs about twice as much as the non-core lesion, with a ratio of 1.7 to 2.4. The core lesion is above the non-core lesion in \tmp{all 756 combinations of model, checkpoint and new language}. The translation metric agrees. At step 1{,}500 the core lesion lowers chrF on the new language by 2.2 points and the non-core lesion by 1.1 points (Table~\ref{tab:chrfles}). The core lesion also costs more in every set directly after the lesion, before any training (136\% to 570\% against 93\% to 473\%).
 
-\textbf{Encoder-only and decoder-only lesions.} We repeated the test with the lesion restricted to the four encoder layers or to the four decoder layers, in \tmp{9 models} \tmp{with one seed} per set (Table~\ref{tab:side}). The encoder lesion costs more than the decoder lesion in every case. Most of the importance of the core for learning a new language therefore lies in the encoder. Part of this is expected, because the English side transfers directly to a new target language while the decoder must adapt in any case. The core still costs more than random neurons on both sides. In the decoder, random neurons cost almost nothing and the core costs about five times more.
+\textbf{Encoder-only and decoder-only lesions.} We repeated the test with the lesion restricted to the four encoder layers or to the four decoder layers, in \tmp{9 models} \tmp{with one seed} per set (Table~\ref{tab:side}). The encoder lesion costs more than the decoder lesion in every case. Most of the importance of the core for learning a new language therefore lies in the encoder. Part of this is expected, because the English side transfers directly to a new target language while the decoder must adapt in any case. The core still costs more than random neurons on both sides.
 
-\textbf{Freezing compared with lesioning.} Freezing the core does not slow later learning. We froze or re-initialised \weak{half} of each layer (Appendix~\ref{app:trials}). Freezing costs \weak{\mbox{under 1\%}} on the next language, and the core and the non-core neurons do not differ. Re-initialising the same neurons costs more for the core than for the non-core neurons in \weak{every model}. The model therefore needs what these neurons already compute, and it does not need to change them.
+\textbf{Freezing compared with lesioning.} \weak{Freezing the core does not slow later learning, while re-initialising it does} (Appendix~\ref{app:trials}). The model therefore needs what these neurons already compute, and it does not need to change them.
 
-\textbf{Recovery with longer training.} The cost of a lesion is slower learning and not permanent damage. In the main experiment the cost of both lesions is highest near step 500 and falls by step 1{,}500 (Figure~\ref{fig:lesion}a). We also followed lesioned models for 5{,}000 steps on Indonesian (Figure~\ref{fig:recovery}, Appendix~\ref{app:trials}). The cost of the core lesion peaks at \weak{\mbox{4\% to 7\%}} in the first few hundred steps and falls to \weak{\mbox{between 1\% and 2\%}} by step 5{,}000, where it is still falling. The non-core lesion follows the same course at a lower level.
+\textbf{Recovery with longer training.} The cost of a lesion is slower learning and not permanent damage. The cost of both lesions is highest near step 500 and falls by step 1{,}500 (Figure~\ref{fig:lesion}a). \weak{Over 5{,}000 steps it falls further and is still falling at the end} (Figure~\ref{fig:recovery}, Appendix~\ref{app:trials}).
+
+\subsection{The core under single-task, multi-task and continual training}\label{sec:paradigm}
+
+\begin{table}[!t]
+\centering\small
+\caption{The core under three kinds of training. Core size is in percent of the active neurons. The lesion ratio is $c_{\text{core}}/c_{\text{non}}$ on a new language. Ranges are over language sets. \weak{The multi-task row comes from one earlier model, and its lesion ratio is the immediate loss increase.} \todo{TODO: rerun on the main models and replace these values.}}\label{tab:mt}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lcccc@{}}
+\toprule
+Training & Models & Core size & Pers.\ gap & Lesion ratio \\
+\midrule
+One language & \tmp{6} & 46 to 48\% & 0.017 to 0.020 & 2.0 to 2.4 \\
+Continual & \tmp{21} & 51 to 58\% & 0.060 to 0.086 & 1.7 to 2.1 \\
+Multi-task & \weak{1} & \weak{\mbox{57\%}} & \weak{0.027} & \weak{1.6} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The core is not a product of continual training. Table~\ref{tab:mt} places the three kinds of training side by side. A model trained on one language never switches between tasks, and it still has a core of nearly the same size. Its core neurons persist more than its other neurons, and a lesion of its core costs 2.0 to 2.4 times as much as a lesion of other neurons. This is the highest ratio of all models.
+
+Continual training changes how far the core stands out. With one language almost no neuron changes between phases, so the persistence gap is about 0.02. With three languages in rotation all neurons change more, and the gap is three to four times larger. The difference between the core cost and the non-core cost on a new language is also larger in every three-language set than in the one-language model with the same first language (3.0 to 3.5 against 2.5, and 2.0 to 2.3 against 1.5). The larger gap is an absolute difference. Relative to the change of the other neurons, the core changes 27\% less in one-language models and 14\% to 24\% less in three-language models.
+
+A one-language model differs from a continual model in two ways at once. It sees one task, and it never switches between tasks. A multi-task model sees every task and never switches, so it separates the two. \weak{Its persistence gap is 0.027, which is close to the one-language models and far from the continual models.} \weak{This suggests that the larger gap comes from switching between languages and not from knowing several languages.} \todo{TODO: multi-task models for the main set, with 3 seeds.} The diagnostic therefore finds a core under all three kinds of training, and continual training is the setting in which the persistence of the core stands out most.
 
 \subsection{Importance of the core and language relatedness}\label{sec:related}
 
@@ -231,60 +258,37 @@ Spanish, Chinese, Arabic & 5.0 & 2.9 & 2.1 & 1.7 & $-1.9$ & $-1.0$ & 0.7 & 2.9 &
 \caption{Importance of the core against language distance. (a) to (c) Each point is one three-language model, plotted against the token distance between its training languages. Lines join the means of the sets, and dashed lines mark the one-language model with the same first language. (d) Each point is one language set and one new language (mean of 3 seeds), plotted against the URIEL featural distance of the new language from the training languages.}\label{fig:rel}
 \end{figure*}
 
-\textbf{One-language and three-language models.} We now test the hypothesis that the core matters more when the languages of a model are less related. Our measure is the difference between the core cost and the non-core cost on a new language (the column diff.\ in Table~\ref{tab:main}). The first comparison supports the hypothesis. The difference is larger in every three-language set than in the one-language model of the same ladder. It is 3.0 to 3.5 against 2.5 in the Hindi ladder, and 2.0 to 2.3 against 1.5 in the Spanish ladder.
+\textbf{Language distance among three-language sets.} Translation gives a measurable distance between tasks, and we expected the core to matter more when the languages of a model are less related. Our measure is the difference between the core cost and the non-core cost on a new language (the column diff.\ in Table~\ref{tab:main}). This difference does not grow as the languages become less related. It falls with distance in the Hindi ladder (Spearman $\rho=-0.84$, $p=0.004$, \tmp{9 models}) and shows no trend in the Spanish ladder ($\rho=-0.02$, Figure~\ref{fig:rel}a). The sets do differ strongly in how much their languages disturb each other. By the end of training, chrF on Hindi has fallen from 52 to 28 when Hindi is trained with Marathi and Nepali, and from 51 to 6 when it is trained with Chinese and Arabic (Table~\ref{tab:sets}). The importance of the core does not follow this difference.
 
-\textbf{Language distance among three-language sets.} The second comparison does not support the hypothesis. Among the three-language sets, the difference does not grow as the languages become less related. It falls with distance in the Hindi ladder (Spearman $\rho=-0.84$, $p=0.004$, \tmp{9 models}) and shows no trend in the Spanish ladder ($\rho=-0.02$, Figure~\ref{fig:rel}a). The sets do differ strongly in how much their languages disturb each other. By the end of training, chrF on Hindi has fallen from 52 to 28 when Hindi is trained with Marathi and Nepali, and from 51 to 6 when it is trained with Chinese and Arabic (Table~\ref{tab:sets}). The importance of the core does not follow this difference.
-
-The two costs show why (Table~\ref{tab:main}). With more distant languages every lesion costs more, and the non-core cost rises faster than the core cost. In the Spanish ladder the non-core cost rises from 1.8\% to 2.9\% and the core cost from 3.9\% to 5.0\%. The ratio of the two costs therefore falls with distance in both ladders (Figure~\ref{fig:rel}c) and is highest in the one-language models. A possible explanation is that distant languages leave less of the network redundant, so that neurons outside the core carry more of what a new language needs.
+With more distant languages every lesion costs more, and the non-core cost rises faster than the core cost (Table~\ref{tab:main}). The ratio of the two costs therefore falls with distance in both ladders (Figure~\ref{fig:rel}c).
 
 \textbf{Forgetting of the previous language.} One measure does grow with distance. After a core lesion the model forgets the previous language more than after a non-core lesion. This difference is about 1 point for the closest sets and about 3 points for the most distant sets (Figure~\ref{fig:rel}b). \weak{We examined eight measures against eight distances, so this single positive trend needs confirmation on new seeds.}
 
-\textbf{Distance of the new language.} We also asked whether the result depends on how far the new language is from the training languages (Figure~\ref{fig:rel}d). The four new languages belong to other families than every training language, so their URIEL genetic distance is 1 in every case, and we use the featural distance. The difference between the core cost and the non-core cost does not grow with this distance either (Spearman $\rho=-0.23$, $p=0.17$, \tmp{36 combinations} of language set and new language).
+\textbf{Distance of the new language.} The result is the same when the distance is measured from the new language to the training languages (Figure~\ref{fig:rel}d). The difference between the core cost and the non-core cost does not grow with the URIEL featural distance (Spearman $\rho=-0.23$, $p=0.17$, \tmp{36 combinations} of language set and new language).
 
-\section{Robustness to Threshold and Baseline}\label{sec:robust}
+\section{Robustness to Threshold and Activity}\label{sec:robust}
 
 \subsection{The threshold $\tau$}
 
 \textbf{Core size and untrained models.} The size of the largest group depends strongly on $\tau$ (Figure~\ref{fig:tau}a, Appendix~\ref{app:tau}). At $\tau=0.2$ the group is about half a layer. This default has a weakness. In untrained models the largest group at $\tau=0.2$ contains 95\% of the layer, so a large group at this threshold is not evidence of learned structure by itself. A threshold at which untrained models have no large group lies between 0.30 and 0.40 and gives a core of 5\% to 9\% of a layer. We therefore repeat the main tests at other thresholds.
 
-\textbf{Persistence at other thresholds.} We recomputed the core of \tmp{all 27 models} at $\tau=0.15$, 0.25 and 0.30. The persistence gap is positive in every set at every threshold, and the gap in three-language sets remains three to four times the gap in one-language models (Figure~\ref{fig:tau}b and Table~\ref{tab:tau}). The gap is also positive when either of the two terms of the persistence score is used alone (Table~\ref{tab:halves}).
+\textbf{Persistence at other thresholds.} We recomputed the core of \tmp{all 27 models} at $\tau=0.15$, 0.25 and 0.30. The persistence gap is positive in every set at every threshold, and the gap in three-language sets remains three to four times the gap in one-language models (Figure~\ref{fig:tau}b and Table~\ref{tab:tau}).
 
 \textbf{Lesions at a stricter threshold.} We repeated the new-language lesion test with the core found at $\tau=0.30$. At this threshold untrained models have no large group, and the core is 6\% to 11\% of a layer. In \tmp{9 models} \tmp{with one seed} per set, the core lesion costs 2.2 to 3.1 times as much as a lesion of the same number of random non-core neurons (Table~\ref{tab:v20}). The lesion effect is therefore not a product of the loose default threshold.
 
 \subsection{Is the core only the most active neurons?}
 
-Core neurons are more active than non-core neurons, so activity could explain both of our results. We tested this in two ways. For persistence, we compared core and non-core neurons inside ten bins of equal activity in \tmp{all 27 models} (Table~\ref{tab:matched}). This removes about a third of the persistence gap, and the gap stays positive in every set. For lesions, we paired each lesioned core neuron with a non-core neuron of similar mean activation, firing rate, activation standard deviation and outgoing weight norm (Table~\ref{tab:v20}, \tmp{9 models} \tmp{with one seed} per set). At the default threshold the core lesion costs 2.65 percentage points more than the matched lesion, with a 95\% confidence interval of 2.04 to 3.25 over the \tmp{9 models}, and it costs more in \tmp{all 9 models}. At $\tau=0.30$ the difference is 0.40 points (0.27 to 0.53), again in \tmp{all 9 models}. Activity therefore explains about a third of the persistence gap and, at the strict threshold only, about half of the lesion effect.
-
-\subsection{Single-task and multi-task baselines}
-
-A one-language model differs from a continual model in two ways at once. It sees one task, and it never switches between tasks. A multi-task model trained on all languages mixed together \citep{caruana1997} sees every task but never switches, and so it separates the two differences.
-
-We trained multi-task models on the three-language sets, with the languages mixed in every batch. Table~\ref{tab:mt} places \weak{one of them, trained on Hindi, Chinese and Arabic,} next to comparable models. Its persistence gap is \weak{0.027}, which is close to the one-language model (\weak{0.025}) and far from the continual models (\weak{0.071 and 0.079}). \weak{This suggests that the persistence gap comes from switching between languages and not from knowing several languages.} \todo{TODO: multi-task models for every set, not yet agreed.} A large correlated group with a larger lesion cost exists in all four kinds of model, so the group itself is not specific to continual training.
-
-\begin{table}[!t]
-\centering\small
-\caption{A multi-task model next to comparable models. The lesion column gives the immediate loss increase for the core lesion and for the non-core lesion. \todo{TODO: rerun on the main models and replace these values.}}\label{tab:mt}
-\begin{tabular}{@{}lccc@{}}
-\toprule
-Model & Core size & Pers.\ gap & Lesion \\
-\midrule
-One language (Hindi) & 42\% & 0.025 & 3.95 / 1.40 \\
-Multi-task (Hi, Zh, Ar) & 57\% & 0.027 & 1.60 / 0.97 \\
-Continual (Hi, Zh, Ar) & 46\% & 0.071 & 3.16 / 1.40 \\
-Continual (Hi, Gu, Pa) & 53\% & 0.079 & 2.31 / 0.89 \\
-\bottomrule
-\end{tabular}
-\end{table}
+Core neurons are more active than non-core neurons, so activity alone could explain both results. We therefore compared the core with non-core neurons of the same activity (Appendices~\ref{app:layers} and \ref{app:v20}). The core still persists more in every language set, and a lesion of the core still costs more in \tmp{all 9 models} tested. Activity explains about a third of the persistence gap and, at the strict threshold only, about half of the lesion effect.
 
 \section{Limitations}
 
-Training stops at \tmp{30 phases}, which is \tmp{10 cycles} through a set of three languages, and no three-language model had lost plasticity by then, so effects that appear only late in training are not visible. The core at $\tau=0.2$ is about half of a layer and is not densely connected (mean absolute correlation 0.016 between core neurons, against 0.011 for other pairs), so it may be better described as the well-connected half of a layer than as a module. Cores computed on two halves of the probe sentences share 65\% of their neurons. The checks with a stricter threshold, matched lesions, encoder-only and decoder-only lesions and per-neuron statistics use \tmp{one seed per set}, and the encoder-only and decoder-only lesions were tested on new languages only. Each lesion uses one random sample of neurons per checkpoint. Lesions cost about twice as much in the Hindi ladder as in the Spanish ladder, for a reason we do not know. The persistence gap grows under switching only in absolute terms. The models are small and trained from scratch, and we did not test pretrained language models, attention heads or the residual stream.
+Training stops at \tmp{30 phases}, which is \tmp{10 cycles} through a set of three languages, and no three-language model had lost plasticity by then, so effects that appear only late in training are not visible. The core at $\tau=0.2$ is about half of a layer and is not densely connected (mean absolute correlation 0.016 between core neurons, against 0.011 for other pairs), so it may be better described as the well-connected half of a layer than as a module. Cores computed on two halves of the probe sentences share 65\% of their neurons. The checks with a stricter threshold, matched lesions, encoder-only and decoder-only lesions and per-neuron statistics use \tmp{one seed per set}, and the encoder-only and decoder-only lesions were tested on new languages only. Each lesion uses one random sample of neurons per checkpoint. The persistence gap grows under switching only in absolute terms. \weak{The multi-task comparison rests on one model.} We tested one architecture, one model size and one task. The models are small and trained from scratch, and we did not test pretrained language models, attention heads or the residual stream.
 
 \section{Conclusion}
 
-We trained translation transformers on several languages in rotation and asked whether a stable part appears and whether later learning depends on it. Three findings hold in \tmp{all 27 models}. Each MLP layer contains a large group of correlated neurons, the core. The core changes less between training phases than the other neurons, and the absolute difference is three to four times larger in models that switch between languages than in models trained on one language. Later learning also depends more on the core, since lesioning it slows the learning of a new language about twice as much as lesioning the same number of other neurons. This holds in cross-entropy and in chrF, and at a stricter threshold.
+We applied one diagnostic to translation transformers trained on one language, on three languages in rotation, \weak{and on three languages mixed in every batch}. Three findings hold in \tmp{all 27 models} of the first two kinds. Each MLP layer contains a large group of correlated neurons, the core. The core changes less between training phases than the other neurons. Later learning depends more on the core, since lesioning it slows the learning of a new language about twice as much as lesioning the same number of other neurons. This holds in cross-entropy and in chrF, and at a stricter threshold. None of the three findings requires continual training. Continual training is where the core stands out most, because the absolute persistence difference is three to four times larger when the model switches between languages.
 
-The evidence shows where the core matters but not yet why. Most of the lesion effect lies in the encoder, which reads the same English input for every language, and core neurons depend more on the current token. The core therefore appears to carry low-level processing that all tasks share. Distant languages make the whole network more important, and not the core in particular. \weak{The comparison with multi-task training rests on one model and is the weakest evidence.}
+The evidence shows where the core matters but not yet why. Most of the lesion effect lies in the encoder, which reads the same English input for every language, and core neurons depend more on the current token. The core therefore appears to carry low-level processing that all tasks share, which may be why it is found under every kind of training. Distant languages make the whole network more important, and not the core in particular.
 
 \section*{AI Use Statement}
 % TO CONFIRM BY THE AUTHORS BEFORE SUBMISSION, against the ICML 2027 Generative AI Policy for Authors.
@@ -449,7 +453,9 @@ Spanish, Chinese, Arabic & 0.071 & 0.058 & 0.070 & 0.047 \\
 \FloatBarrier
 \section{Checks on the Lesion Effect and the Persistence Score}\label{app:v20}
 
-These checks use \tmp{one model} per language set (\tmp{seed 1}). Lesions start from the checkpoints after phases 20 and 28 and are followed by 1{,}500 steps on Indonesian or Turkish. This gives 4 cells per set and \tmp{36 cells} in total. The persistence analysis uses the 16 phase transitions after phase 14. Table~\ref{tab:v20} compares the core lesion with random and matched non-core neurons at two thresholds. Table~\ref{tab:halves} gives the persistence gap for each of the two terms of the persistence score.
+These checks use \tmp{one model} per language set (\tmp{seed 1}). Lesions start from the checkpoints after phases 20 and 28 and are followed by 1{,}500 steps on Indonesian or Turkish. This gives 4 cells per set and \tmp{36 cells} in total. The persistence analysis uses the 16 phase transitions after phase 14. Table~\ref{tab:v20} compares the core lesion with random and matched non-core neurons at two thresholds. Table~\ref{tab:halves} gives the persistence gap for each of the two terms of the persistence score, and the gap is positive for each term alone.
+
+For the matched lesion, each lesioned core neuron is paired with a non-core neuron of similar mean activation, firing rate, activation standard deviation and outgoing weight norm. At the default threshold the core lesion costs 2.65 percentage points more than the matched lesion, with a 95\% confidence interval of 2.04 to 3.25 over the \tmp{9 models}, and it costs more in \tmp{all 9 models}. At $\tau=0.30$ the difference is 0.40 points (0.27 to 0.53), again in \tmp{all 9 models}. For persistence, core and non-core neurons are compared inside ten bins of equal activity in \tmp{all 27 models} (Table~\ref{tab:matched}). This removes about a third of the gap, and the gap stays positive in every set.
 
 \begin{table}[h]
 \centering\small
@@ -630,7 +636,7 @@ Deadlines: abstract 14 Jan 2027, full paper 22 Jan 2027. The main body limit is 
 \item Recovery over 5{,}000 steps (one checkpoint after phase 28, Indonesian).
 \item Core size against threshold, untrained-model check and split-half check (checkpoint at initialisation and after phase 28, analysis only).
 \item Correlation heatmap (Figure~\ref{fig:corr}): redraw from two of the 48 models.
-\item Single-task and multi-task comparison (Section~\ref{sec:robust}): replace the single pilot multi-task model with the 21 new models.
+\item Single-task and multi-task comparison (Section~\ref{sec:paradigm}): replace the single pilot multi-task model with the 21 new models.
 \end{itemize}
 
 \textbf{New results, on the same design.}
@@ -683,6 +689,8 @@ Blocks 2 to 5 can start on the 27 trained models while block 1 trains. With 4 GP
 \item Save all 31 multi-task checkpoints per model, or only 7.
 \item Empire AI details: GPU type and count, maximum job time, internet on compute nodes, storage quota, whose allocation.
 \end{itemize}
+
+\textbf{Framing (28 Dec).} The paper now presents the diagnostic as independent of the kind of training. The title no longer says continual. The abstract, the introduction and the conclusion lead with the result that a core appears under single-task, multi-task and continual training, and that continual training is where it stands out most. Section~\ref{sec:paradigm} is new and holds the comparison of the three kinds of training. The relatedness result is shorter and comes last. Open points for this framing: how the robot paper can be cited, a comparison with a standard importance score, and the multi-task models for the main set.
 
 \textbf{Comments from Adi on the draft (23 Dec).} The writing comments were applied on 26 Dec (shorter abstract, fewer numbers in the text, lesion cost in plain words, freezing separated from lesions, shorter Sections 5.3 and 6). The following are open.
 \begin{itemize}\setlength\itemsep{0pt}
