@@ -179,7 +179,7 @@ Every one of the \tmp{27 models} has one large correlated group in each of its 8
 % TODO: this figure uses two pilot models (seed 0, earlier tokenizer). Replace it with the same heatmaps from the 27 main-run models (for example Hindi, Chinese, Arabic and Hindi, Gujarati, Punjabi, seed 1, phase 28). Needs a short GPU job on two checkpoints.
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{figs/corr_matrix.pdf}
+\includegraphics[width=0.93\textwidth]{figs/corr_matrix.pdf}
 \caption{Correlation between the neurons of encoder layer 3 in two models after phase \weak{40}, in the format of \citet{jhunjhunwala2026self}. (a) A model trained on Hindi only. (b) A model trained on Hindi, Chinese and Arabic in rotation. The neurons are reordered so that the core comes first, inside the box. Each cell is the mean absolute correlation over 8 by 8 neurons. The lower panels show the persistence of every neuron to the next phase, in the same order, with lines at the group means. \todo{TODO: rerun on the main models and replace these values.}}\label{fig:corr}
 \end{figure*}
 
@@ -233,7 +233,7 @@ Spanish, Chinese, Arabic & 5.0 & 2.9 & 2.1 & 1.7 & $-1.9$ & $-1.0$ & 0.7 & 2.9 &
 \begin{table}[!t]
 \centering\small
 \caption{The core under three kinds of training. Core size is in percent of the active neurons. The lesion ratio is $c_{\text{core}}/c_{\text{non}}$ on a new language. Ranges are over language sets. \weak{The multi-task row comes from one earlier model, and its lesion ratio is the immediate loss increase.} \todo{TODO: rerun on the main models and replace these values.}}\label{tab:mt}
-\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lcccc@{}}
+\setlength{\tabcolsep}{2.5pt}\begin{tabular}{@{}lcccc@{}}
 \toprule
 Training & Models & Core size & Pers.\ gap & Lesion ratio \\
 \midrule
